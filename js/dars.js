@@ -8,7 +8,9 @@ A.asos = t => t.e.find(p => t.l && A.yalang(p[0]) && !/^(va_|fa_|bi$|li$|li_t$|k
 
 /* Матндаги сўз. «Эъроб» режимида фақат эъроб белгиси рангли */
 A.sozYoz = (x, t, yal) => { const b = S.e && A.belgi(t); if (b) x.innerHTML = A.bezak(t.s, b.i, b, yal); else x.textContent = yal ? A.yalang(t.s) : t.s; };
+/* Яширин замир (mz: 2) матнда чиқмайди: эъроби феълининг карточкасида */
 A.soz = (t, g) => {
+  if (t.mz === 2) return "";
   return `<span class="s${t.mz ? " mz" : ""}" role="button" tabindex="0" data-g="${g.id}" data-s="${t.id}" data-d="${g.d}">${esc(t.s)}</span>` +
     (t.p ? `<span class="tb">${t.p}</span>` : "") + (t.f != null ? `<button class="yul" data-farq="${t.f}" aria-label="${esc(z("farq"))}">✱</button>` : "") + " ";
 };
