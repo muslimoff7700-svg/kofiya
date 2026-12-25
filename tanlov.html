@@ -25,13 +25,24 @@ a.kitob:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .izoh { display: block; color: var(--mut); font-size: 14px; }
 /* арабча номи йўқ тугма (видео қисмлари): бир қаторли, ихчам */
 .qator { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; margin-bottom: 8px; padding: 10px 16px; }
+/* бир нечта видеоли қисм: босилса, дарслари очилади */
+details.kitob { padding: 0; }
+details .qator { margin: 0; cursor: pointer; list-style: none; }
+details .qator::-webkit-details-marker { display: none; }
+details .qator::after { content: "⌄"; color: var(--mut); font-size: 20px; line-height: 1; }
+details[open] .qator::after { transform: rotate(180deg); }
+details .qator .izoh { margin-left: auto; }
+summary:focus-visible, .dars:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 12px; }
+.dars { display: flex; align-items: center; min-height: 48px; padding: 8px 16px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.dars::before { content: "▶\FE0E"; margin-right: 12px; color: var(--red); font-size: 13px; }
 .kutish .ar, .kutish .nom { color: var(--mut); }
 </style>
 </head>
 <body>
 <main><h1>Дарслар</h1><div id="royxat"></div></main>
 <script>
-/* tayyor: false бўлса, тугма босилмайди ва «тез кунда» деб туради */
+/* tayyor: false бўлса, тугма босилмайди ва «тез кунда» деб туради.
+   Бир нечта видеоли қисм: url ўрнига darslar: [{ nom: "1-дарс", url: "https://t.me/канал/рақам?single" }, …] */
 const BOLIMLAR = [
   { nom: "Китоблар", royxat: [
     { ar: "مَبْدَأُ الْقِرَاءَةِ", nom: "Мабдаъул қироат", izoh: "Ўқиш китоби", url: "https://muslimoff7700-svg.github.io/Qiroat/", tayyor: true },
@@ -61,12 +72,18 @@ mavzu();
 if (TG) { try { TG.ready(); TG.expand(); if (TG.isVersionAtLeast("6.1")) TG.BackButton.hide(); TG.onEvent("themeChanged", mavzu); } catch (e) {} }
 
 function tugma(k) {
+  if (k.tayyor && k.darslar) return `<details class="kitob"><summary class="qator"><span class="nom">${k.nom}</span><span class="izoh">${k.darslar.length} та дарс</span></summary>${k.darslar.map((d) => `<a class="dars" href="${d.url}">${d.nom}</a>`).join("")}</details>`;
   const izoh = [k.izoh, k.tayyor ? "" : "тез кунда"].filter(Boolean).join(" · ");
   const ich = (k.ar ? `<span class="ar" dir="rtl" lang="ar">${k.ar}</span>` : "") + `<span class="nom">${k.nom}</span>` + (izoh ? `<span class="izoh">${izoh}</span>` : "");
   const sinf = "kitob" + (k.ar ? "" : " qator");
   return k.tayyor ? `<a class="${sinf}" href="${k.url}${k.url.startsWith(OZIMIZ) ? TG_HASH : ""}">${ich}</a>` : `<div class="${sinf} kutish" aria-disabled="true">${ich}</div>`;
 }
 document.getElementById("royxat").innerHTML = BOLIMLAR.map((b) => `<section><h2>${b.nom}</h2>${b.royxat.map(tugma).join("")}</section>`).join("");
+/* Telegram пости илова ойнасида эмас, Telegram'нинг ўзида очилсин */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="https://t.me/"]');
+  if (a && TG && TG.isVersionAtLeast("6.1")) { e.preventDefault(); TG.openTelegramLink(a.href); }
+});
 </script>
 </body>
 </html>
