@@ -13,12 +13,18 @@ function chiz(p) {
 const eslab = () => { const p = sahifa(); if (p) p.y = scrollY; };
 A.bor = (n, a) => { while (ST.length && oxirgi().p) { oxirgi().p.remove(); ST.pop(); } document.body.classList.remove("qulf"); eslab(); const p = Object.assign({ n }, a); ST.push(p); history.pushState({ c: ST.length }, ""); chiz(p); return p; };
 A.kir_varaq = p => { ST.push({ p }); history.pushState({ c: ST.length }, ""); A.tgOrqa(); };
-addEventListener("popstate", e => {
-  const c = (e.state && e.state.c) || 1; if (c >= ST.length) return;
+function tush(c) { /* c та саҳифа/варақ қолгунча ёпади */
+  if (c >= ST.length) return;
   let sahifami = false; while (ST.length > c) { const x = ST.pop(); if (x.p) x.p.remove(); else sahifami = true; }
   if (!ST.some(x => x.p)) document.body.classList.remove("qulf"); if (sahifami) chiz(sahifa()); A.tgOrqa();
-});
-A.tgOrqa = () => { if (A.tg) ST.length > 1 ? A.tg.BackButton.show() : A.tg.BackButton.hide(); };
+}
+addEventListener("popstate", e => tush((e.state && e.state.c) || 1));
+/* Ҳамма «орқага» ва «ёпиш» шу ердан ўтади. Бош саҳифадан — A.UY га. Тарих жавоб бермаса, ўзи қайтаради */
+A.orqaga = () => {
+  if (ST.length < 2) { if (A.UY) location.replace(A.UY + (/tgWebApp/.test(location.hash) ? location.hash : "")); return; }
+  const o = oxirgi(); history.back(); setTimeout(() => { if (oxirgi() === o) tush(ST.length - 1); }, 400);
+};
+A.tgOrqa = () => { if (A.tg) ST.length > 1 || A.UY ? A.tg.BackButton.show() : A.tg.BackButton.hide(); };
 A.qayta = () => { const p = sahifa(); if (!p || !ST.length || oxirgi().p || p.n === "mashq" || p.n === "sinovda") return; p.y = scrollY; chiz(p); };
 /* "китоб/дарс|элемент" жойини очади */
 A.joyga = j => { const [k, id] = j.split("|"); const p = A.bor("dars", { k, v: "matn" }); A.yukla(k).then(() => requestAnimationFrame(() => {
@@ -34,13 +40,13 @@ document.addEventListener("click", e => {
   if (t.dataset.lug) return A.kartochka(null, null, t.dataset.lug);
   if (t.dataset.dars) { S.ox = t.dataset.dars; A.saqla(); return A.bor("dars", { k: t.dataset.dars }); }
   if (t.dataset.joy) return A.joyga(t.dataset.joy);
-  if (t.classList.contains("orq")) return history.back();
+  if (t.classList.contains("orq")) return A.orqaga();
   if (t.classList.contains("szl")) return sozlama();
   const g = A.DARS[t.dataset.d].G[t.dataset.g], w = g.W[t.dataset.s];
   if (t.classList.contains("s") && !S.h && !t.classList.contains("och")) { t.classList.add("och"); t.textContent = w.s; return; }
   A.kartochka(g, w, null, S.e && t.classList.contains("s") ? "nahv" : "mano");
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && ST.length && oxirgi().p) history.back(); if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".s")) { e.preventDefault(); e.target.click(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ST.length && oxirgi().p) A.orqaga(); if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".s")) { e.preventDefault(); e.target.click(); } });
 
 /* ---------- созлама ---------- */
 function sozlama() {
@@ -49,7 +55,7 @@ function sozlama() {
     ${qt("olcham", "olcham", [[26, "26"], [30, "30"], [34, "34"], [40, "40"]])}<p class="ar nam" dir="rtl" lang="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>${qt("tezlik", "tezlik", [[0.6, "0,6"], [0.8, "0,8"], [1, "1"]])}
     <button class="ik yq2">${T(["Йўл кўрсатгични очиш", "Открыть путеводитель"])}</button>`, "soz");
   $$(".tn button", p).forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k, x = b.dataset.x; S[k] = isNaN(x) ? x : +x; A.saqla(); A.korinish(); $$("button", b.parentElement).forEach(y => y.setAttribute("aria-pressed", y === b)); const s = sahifa(); s.y = scrollY; if (s.n !== "mashq" && s.n !== "sinovda") { A["sahifa_" + s.n](sah, s); scrollTo(0, s.y); } });
-  $(".yq2", p).onclick = () => { history.back(); setTimeout(yol, 80); };
+  $(".yq2", p).onclick = () => { A.orqaga(); setTimeout(yol, 80); };
 }
 /* ---------- биринчи очилиш ---------- */
 function yol() {
@@ -57,13 +63,13 @@ function yol() {
     [["Матн устидаги тўртта тугма", "Четыре кнопки над текстом"], ["Тинглаш, ҳаракатни яшириш, эъробни ранг билан кўрсатиш, таржимани ёпиш.", "Слушать, скрыть огласовки, показать иъраб цветом, убрать перевод."]],
     [["Манба тугмаси", "Кнопка источника"], ["Изоҳ охиридаги «Жомий, 25» каби ёзув китобдан иқтибосни ва саҳифасини очади.", "Надпись вроде «Джами, 25» в конце пояснения открывает цитату и страницу книги."]],
     [["Кейин машқ ва такрор", "Затем упражнения и повторение"], ["Машқлар ҳар дарснинг ичида. Луғатдан қўшган сўзларингиз бош саҳифада қайта сўралади.", "Упражнения — внутри урока. Слова, добавленные из словаря, повторяются на главной."]]];
-  const p = A.varaq(`<h2>${T(["Иловадан фойдаланиш", "Как пользоваться"])}</h2><ol class="yk">${q.map(x => `<li><b>${H(x[0])}</b><br>${H(x[1])}</li>`).join("")}</ol><button class="tm">${z("boshla")}</button>`); $(".tm", p).onclick = () => history.back(); S.yo = 1; A.saqla();
+  const p = A.varaq(`<h2>${T(["Иловадан фойдаланиш", "Как пользоваться"])}</h2><ol class="yk">${q.map(x => `<li><b>${H(x[0])}</b><br>${H(x[1])}</li>`).join("")}</ol><button class="tm">${z("boshla")}</button>`); $(".tm", p).onclick = () => A.orqaga(); S.yo = 1; A.saqla();
 }
 
 /* ---------- бош саҳифа ---------- */
 A.sahifa_bosh = (joy, q) => {
   const k = q.kt || (S.ox && S.ox.split("/")[0]) || A.KITOB[0].k, b = A.kitob(k) || A.KITOB[0], nv = A.navbat().length, ox = S.ox && A.band(S.ox) && A.band(S.ox).t ? S.ox : A.tayyor()[0], od = A.band(ox);
-  joy.innerHTML = `<header class="bosh bb"><div><p class="nar" dir="rtl" lang="ar">${esc(A.NOM.ar)}</p><h1>${H(A.NOM.n)}</h1></div><button class="szl" aria-label="${z("sozlama")}">${A.B.soz}</button></header>
+  joy.innerHTML = `<header class="bosh bb">${A.UY ? `<button class="orq" aria-label="${z("orqa")}">‹</button>` : ""}<div><p class="nar" dir="rtl" lang="ar">${esc(A.NOM.ar)}</p><h1>${H(A.NOM.n)}</h1></div><button class="szl" aria-label="${z("sozlama")}">${A.B.soz}</button></header>
     <button class="qt">${z("qidir")}: ${T(["сўз, қоида, машқ", "слово, правило, упражнение"])}</button>
     ${od ? `<button class="dv" data-dars="${ox}"><span class="xr">${z(S.ox ? "davom" : "boshla")}</span>${ar(od.ar)}<span>${H(A.kitob(ox.split("/")[0]).qi)}, ${A.darsN(od.d)}: ${H(od.n)}</span></button>` : ""}
     <ul class="mv uch"><li><button data-n="takror"><span>${z("takror")}</span><span class="nat${nv ? " bor" : ""}">${nv || ""}</span></button></li><li><button data-n="sinov"><span>${z("sinov")}</span></button></li><li><button data-n="xato"><span>${z("xatolar")}</span></button></li></ul>

@@ -72,7 +72,12 @@ const xato = []; const X = s => { xato.push(s); };
     const p = await c.newPage(); p.on("pageerror", e => X("Telegram, JS хатоси: " + e.message)); await p.goto(uy); await p.click(".vq .tm"); await p.click(".dv"); await p.waitForSelector(".mas"); if (tugma !== "1") X("Telegram орқага тугмаси чиқмади");
     if (await p.evaluate(() => document.documentElement.dataset.mavzu) !== "tun") X("Telegram мавзуси олинмади");
     await p.evaluate(() => { for (let i = 0; i < 300; i++) AK.S.m["sinov/1#" + i] = { j: 1, x: 0, t: 5 }; AK.S.til = "ru"; AK.saqla(); }); await p.waitForTimeout(2000); if (!ombor.arkitob_n || Object.keys(ombor).some(k => !k.startsWith("arkitob_"))) X("булут калитлари: " + Object.keys(ombor)); if (Object.keys(ombor).length < 4) X("булут бўлинмади");
-    await p.evaluate(() => window.__b()); await p.waitForSelector(".kt"); if (tugma !== "0") X("бош саҳифада орқага тугмаси қолди");
+    await p.evaluate(() => window.__b()); await p.waitForSelector(".kt"); if (tugma !== "1") X("бош саҳифада орқага тугмаси йўқ");
+    /* тарих жавоб бермаса ҳам қайтади */
+    await p.click(".dv"); await p.waitForSelector(".mas"); await p.evaluate(() => { history.back = () => { }; window.__b(); }); await p.waitForSelector(".kt").catch(() => X("тарихсиз орқага қайтмади"));
+    /* бош саҳифадан «Дарслар»га: Telegram тугмаси ва саҳифадаги ‹ */
+    await p.evaluate(() => window.__b()); await p.waitForURL(/tanlov\.html/).catch(() => X("Telegram тугмаси «Дарслар»га қайтармади")); await p.waitForFunction(() => document.querySelector(".kitob")); if (tugma !== "0") X("«Дарслар»да орқага тугмаси қолди");
+    await p.goto(uy); await p.click(".orq"); await p.waitForURL(/tanlov\.html/).catch(() => X("‹ «Дарслар»га қайтармади")); await p.goto(uy); await p.waitForSelector(".kt");
     await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800); const t = await p.evaluate(() => [AK.S.til, Object.keys(AK.S.m).length, Object.keys(localStorage)]); if (t[0] !== "ru" || t[1] < 300) X("булутдан тикланмади: " + t); await c.close(); }
   await br.close(); srv.close();
   console.log(`Карточка ${kart}, машқ синови ${mq}`); [...new Set(xato)].forEach(s => console.log("  ✗", s)); console.log(xato.length ? "ХАТО: " + xato.length : "Экран: ҳаммаси жойида"); process.exit(xato.length ? 1 : 0);

@@ -58,7 +58,7 @@ function mavzu() {
   try { const c = tun ? "#141416" : "#ffffff"; if (TG && TG.isVersionAtLeast("6.1")) { TG.setHeaderColor(c); TG.setBackgroundColor(c); } } catch (e) {}
 }
 mavzu();
-if (TG) { try { TG.ready(); TG.expand(); TG.onEvent("themeChanged", mavzu); } catch (e) {} }
+if (TG) { try { TG.ready(); TG.expand(); if (TG.isVersionAtLeast("6.1")) TG.BackButton.hide(); TG.onEvent("themeChanged", mavzu); } catch (e) {} }
 
 function tugma(k) {
   const izoh = [k.izoh, k.tayyor ? "" : "тез кунда"].filter(Boolean).join(" · ");
