@@ -23,6 +23,8 @@ a.kitob:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .ar { display: block; font: 700 30px/1.7 Amiri, serif; text-align: right; unicode-bidi: isolate; }
 .nom { display: block; font-weight: 600; font-size: 18px; }
 .izoh { display: block; color: var(--mut); font-size: 14px; }
+/* арабча номи йўқ тугма (видео қисмлари): бир қаторли, ихчам */
+.qator { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; margin-bottom: 8px; padding: 10px 16px; }
 .kutish .ar, .kutish .nom { color: var(--mut); }
 </style>
 </head>
@@ -36,7 +38,11 @@ const BOLIMLAR = [
     { ar: "الْكَافِيَةُ", nom: "ал-Кофия", izoh: "Наҳв матни, Ибн ал-Ҳожиб", url: "https://muslimoff7700-svg.github.io/kofiya/", tayyor: false },
   ] },
   { nom: "Видеодарслар", royxat: [
-    { nom: "Араб тили дарслари", izoh: "", url: "", tayyor: false },
+    { nom: "1-қисм", izoh: "", url: "", tayyor: false },
+    { nom: "2-қисм", izoh: "", url: "", tayyor: false },
+    { nom: "3-қисм", izoh: "", url: "", tayyor: false },
+    { nom: "4-қисм", izoh: "", url: "", tayyor: false },
+    { nom: "5-қисм", izoh: "", url: "", tayyor: false },
   ] },
 ];
 
@@ -57,7 +63,8 @@ if (TG) { try { TG.ready(); TG.expand(); TG.onEvent("themeChanged", mavzu); } ca
 function tugma(k) {
   const izoh = [k.izoh, k.tayyor ? "" : "тез кунда"].filter(Boolean).join(" · ");
   const ich = (k.ar ? `<span class="ar" dir="rtl" lang="ar">${k.ar}</span>` : "") + `<span class="nom">${k.nom}</span>` + (izoh ? `<span class="izoh">${izoh}</span>` : "");
-  return k.tayyor ? `<a class="kitob" href="${k.url}${k.url.startsWith(OZIMIZ) ? TG_HASH : ""}">${ich}</a>` : `<div class="kitob kutish" aria-disabled="true">${ich}</div>`;
+  const sinf = "kitob" + (k.ar ? "" : " qator");
+  return k.tayyor ? `<a class="${sinf}" href="${k.url}${k.url.startsWith(OZIMIZ) ? TG_HASH : ""}">${ich}</a>` : `<div class="${sinf} kutish" aria-disabled="true">${ich}</div>`;
 }
 document.getElementById("royxat").innerHTML = BOLIMLAR.map((b) => `<section><h2>${b.nom}</h2>${b.royxat.map(tugma).join("")}</section>`).join("");
 </script>
