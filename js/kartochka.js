@@ -55,9 +55,9 @@ function mano(lk, t) {
   </dl>`;
 }
 function nahv(g, t) {
-  const j = g.j[t.j || 0], qd = [...new Set(t.e.flatMap(p => p[1].split("+")).map(k => A.IR[k].q).filter(Boolean))].filter(k => A.band(k) && k !== g.d);
+  const b = A.belgi(t), j = g.j[t.j || 0], qd = [...new Set(t.e.flatMap(p => p[1].split("+")).map(k => A.IR[k].q).filter(Boolean))].filter(k => A.band(k) && k !== g.d);
   return `${t.mz ? `<p class="mzx">${z(t.mz === 1 ? "mahzuf" : "yashirin")}</p>` : ""}
-    <div class="ir">${t.e.map(p => `<div${A.holat(p[1]) ? ` data-h="${A.holat(p[1])}"` : ""}><p class="irs" dir="rtl">${ar(p[0], "kat")}</p><p class="ira" dir="rtl" lang="ar">${esc(A.irobAr(p[1]))}</p><p class="irt">${H(A.irobT(p[1]))}</p></div>`).join("")}</div>
+    <div class="ir">${t.e.map((p, i) => `<div><p class="irs" dir="rtl">${b && b.p === i && p[1].split("+").some(k => A.IR[k].b) ? `<bdi class="a kat" dir="rtl" lang="ar">${A.bezak(p[0], b.k, b)}</bdi>` : ar(p[0], "kat")}</p><p class="ira" dir="rtl" lang="ar">${esc(A.irobAr(p[1]))}</p><p class="irt">${H(A.irobT(p[1]))}</p></div>`).join("")}</div>
     ${t.ix ? `<p class="iz">${H(t.ix)}</p>` : ""}
     <h3>${z("bog")}</h3>${chizma(g, t) || `<p class="xr">${T(["Бу сўз бошқа сўзга боғланмаган.", "Это слово ни к чему не привязано."])}</p>`}
     <h3>${z("jumla")}</h3><p class="jl a1" dir="rtl" lang="ar">${esc(j[0])}</p><p class="ira" dir="rtl" lang="ar">${esc(A.JM[j[1]].a)}</p><p class="irt">${H(A.JM[j[1]].t)}</p>
@@ -83,7 +83,7 @@ A.kartochka = (g, t, lk, v0) => {
   const p = A.varaq(`<header class="kb"><p class="kbs" dir="rtl" lang="ar">${esc(t ? t.s : L.a)}</p><p class="kbl">${t && L && A.yalang(L.a) !== A.yalang(t.s) ? ar(L.a) : ""}</p>
       <div class="kba"><button class="ov" aria-label="${z("tingla")}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button>${L && !["hf"].includes(L.t) ? `<button class="tkr" aria-pressed="${!!qo}">${T(qo ? ["Такрорда", "В повторении"] : ["Такрорга қўшиш", "В повторение"])}</button>` : ""}</div></header>
     <nav class="vr" role="tablist">${bor.map(x => `<button role="tab" data-v="${x}">${z(x)}</button>`).join("")}</nav><div class="ki"></div>`, "kr");
-  const ki = $(".ki", p), och = x => { v = x; $$(".vr button", p).forEach(b => b.setAttribute("aria-selected", b.dataset.v === x)); ki.innerHTML = x === "mano" ? mano(l, t) : x === "nahv" ? nahv(g, t) : sarf(l); $(".vq", p).scrollTop = 0; if (x === "nahv") { chiz(ki); document.fonts && document.fonts.ready.then(() => chiz(ki)); } };
+  const ki = $(".ki", p), och = x => { v = x; $$(".vr button", p).forEach(b => b.setAttribute("aria-selected", b.dataset.v === x)); ki.innerHTML = x === "mano" ? mano(l, t) : x === "nahv" ? nahv(g, t) : sarf(l); $(".vq", p).scrollTop = 0; if (x === "nahv") { A.olcha(ki); chiz(ki); document.fonts && document.fonts.ready.then(() => chiz(ki)); } };
   $$(".vr button", p).forEach(b => b.onclick = () => och(b.dataset.v)); och(v);
   $(".ov", p).onclick = () => A.ayt(t ? t.s : L.a);
   const tk = $(".tkr", p); if (tk) tk.onclick = () => { if (S.s[l] && !S.s[l].o) { S.s[l] = { o: 1, t: Date.now() }; } else S.s[l] = { q: 0, k: A.kun(), t: Date.now() }; const b = !S.s[l].o; A.saqla(); tk.setAttribute("aria-pressed", b); tk.textContent = T(b ? ["Такрорда", "В повторении"] : ["Такрорга қўшиш", "В повторение"]); };

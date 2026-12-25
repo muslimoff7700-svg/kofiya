@@ -29,6 +29,7 @@ A.qayta = () => { const p = sahifa(); if (!p || !ST.length || oxirgi().p || p.n 
 /* "китоб/дарс|элемент" жойини очади */
 A.joyga = j => { const [k, id] = j.split("|"); const p = A.bor("dars", { k, v: "matn" }); A.yukla(k).then(() => requestAnimationFrame(() => {
   const e = $("#" + id); if (!e || sahifa() !== p) return; for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+  const y = e.closest(".tjy"); if (y) y.classList.add("och2"); /* таржима ўчиқ бўлса ҳам қидирилган шарҳ кўринади */
   e.scrollIntoView({ block: "center" }); e.classList.add("yon"); setTimeout(() => e.classList.remove("yon"), 2200);
 })); };
 
@@ -43,7 +44,7 @@ document.addEventListener("click", e => {
   if (t.classList.contains("orq")) return A.orqaga();
   if (t.classList.contains("szl")) return sozlama();
   const g = A.DARS[t.dataset.d].G[t.dataset.g], w = g.W[t.dataset.s];
-  if (t.classList.contains("s") && !S.h && !t.classList.contains("och")) { t.classList.add("och"); t.textContent = w.s; return; }
+  if (t.classList.contains("s") && !S.h && !t.classList.contains("och")) { t.classList.add("och"); A.sozYoz(t, w, 0); A.olcha(t); return; }
   A.kartochka(g, w, null, S.e && t.classList.contains("s") ? "nahv" : "mano");
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && ST.length && oxirgi().p) A.orqaga(); if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".s")) { e.preventDefault(); e.target.click(); } });
@@ -60,7 +61,7 @@ function sozlama() {
 /* ---------- биринчи очилиш ---------- */
 function yol() {
   const q = [[["Сўзни босинг", "Нажмите на слово"], ["Маъноси, эъроби ва сарфи пастдан чиқади. Стрелка сўз нимага боғланганини кўрсатади.", "Снизу откроются значение, иъраб и сарф. Стрелка показывает, с чем связано слово."]],
-    [["Матн устидаги тўртта тугма", "Четыре кнопки над текстом"], ["Тинглаш, ҳаракатни яшириш, эъробни ранг билан кўрсатиш, таржимани ёпиш.", "Слушать, скрыть огласовки, показать иъраб цветом, убрать перевод."]],
+    [["Матн устидаги тўртта тугма", "Четыре кнопки над текстом"], ["Тинглаш, ҳаракатни яшириш, эъробни ранг билан кўрсатиш, таржима ва шарҳни ёпиш.", "Слушать, скрыть огласовки, показать иъраб цветом, убрать перевод и пояснения."]],
     [["Манба тугмаси", "Кнопка источника"], ["Изоҳ охиридаги «Жомий, 25» каби ёзув китобдан иқтибосни ва саҳифасини очади.", "Надпись вроде «Джами, 25» в конце пояснения открывает цитату и страницу книги."]],
     [["Кейин машқ ва такрор", "Затем упражнения и повторение"], ["Машқлар ҳар дарснинг ичида. Луғатдан қўшган сўзларингиз бош саҳифада қайта сўралади.", "Упражнения — внутри урока. Слова, добавленные из словаря, повторяются на главной."]]];
   const p = A.varaq(`<h2>${T(["Иловадан фойдаланиш", "Как пользоваться"])}</h2><ol class="yk">${q.map(x => `<li><b>${H(x[0])}</b><br>${H(x[1])}</li>`).join("")}</ol><button class="tm">${z("boshla")}</button>`); $(".tm", p).onclick = () => A.orqaga(); S.yo = 1; A.saqla();

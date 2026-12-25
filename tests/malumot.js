@@ -32,7 +32,7 @@ for (const k in A.MN) { if (!A.MK[A.MN[k].k]) X("китоб йўқ:", k); kez(A.
 Object.values(A.DARS).forEach(d => kez(oddiy(d), d.k));
 
 /* 2. Токенлар, нишонлар */
-const son = {}; let tok = 0; const ish = new Set();
+const son = {}; let tok = 0, rang = 0; const ish = new Set();
 Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => {
   const jo = g.d + " " + g.id;
   if (new Set(g.w.map(t => t.id)).size !== g.w.length) X("такрор id:", jo);
@@ -50,7 +50,10 @@ Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => {
     const TAL = { xab: "xb", xabm: "xb", xabh: "", fo: "fo", nf: "nf", mf: "mf", mm: "mm", tm: "tm", mi: "mi", mj: "mj|jr", nt_r: "nt", nt_j: "nt", nt2_j: "nt", bd_j: "bd", mt_r: "mt", mt_n: "mt", mt_j: "mt", fz_n: "ns", fz_z: "jz", fz_mt: "mt", y_fo: "fo", mo_j: "mj|jr", y_fov: "fo", y_nf: "nf", mo_x: "xb", mv_nt: "nt", is_f: "fo", is_h: "fo", z_ik: "rj", z_id: "rj", z_is: "rj", ms_x: "xb", ms_xa: "xa", bi: "jr", li: "jr", jar: "jr", jarf: "jr", z_jk: "rj", z_js: "rj", z_mub: "rj", nt2_r: "nt", zf: "zf", fz_l: "jr", li_t: "jr", ka: "jr", is_mh: "", hol: "hl", xab2: "xb", bd_r: "bd", zfm: "zf", zft: "zf", iza_z: "zf", mfl: "ml", mst: "ms", isk: "ik", y_is: "ik", xabk: "xk", xabi: "xi", is_l: "il", xabl: "xl", fo_k: "fo", fz_nk: "ns", fz_zm: "jz", mo_l: "jr", mo_f: "mf", is_l1: "jr", is_s: "mj", z_anu: "rj", z_mubs: "rj", fa_j: "jv|xb|rj", anna_m: "mj", jark: "jr" };
     t.e.forEach(p => p[1].split("+").forEach(k => { const q = TAL[k]; if (q && !t.n.some(n => q.split("|").includes(n.k))) X("боғланиш керак:", T, k, "→", q); }));
     /* рафъ/насб/жарр ҳаракати матнга мосми */
-    const pr = t.e.find(p => /\+?(r1|n1|j1)(\+|$)/.test(p[1])); if (pr) { const h = /(^|\+)(r1|n1|j1)(\+|$)/.exec(pr[1])[2], ox = (pr[0].match(/[\u064B-\u0650]/g) || []).pop(), ku = { r1: "\u064F\u064C", n1: "\u064E\u064B", j1: "\u0650\u064D" }[h]; if (!ku.includes(ox)) { if (!(h === "r1" && /هُ$/.test(pr[0]))) X("белги ҳаракатга мос эмас:", T, pr[0], h); } }
+    const pr = t.e.find(p => /\+?(r1|n1|j1)(\+|$)/.test(p[1])); if (pr) { const h = /(^|\+)(r1|n1|j1)(\+|$)/.exec(pr[1])[2], ox = (pr[0].match(/[\u064B-\u0650]/g) || []).pop(), ku = { r1: "\u064F\u064C", n1: "\u064E\u064B", j1: "\u0650\u064D" }[h]; if (!ku.includes(ox)) X("белги ҳаракатга мос эмас:", T, pr[0], h); }
+    /* эъроб белгисининг ўрни: ҳар мўърабда бор, ҳолати маълум, замирга тушмайди */
+    const bl = A.belgi(t), kb = t.e.flatMap(p => p[1].split("+")).find(k => A.IR[k] && /عَلَامَةُ/.test(A.IR[k].a)); if (kb && !A.IR[kb].b) X("эъробда b йўқ:", kb);
+    if (!!kb !== !!bl) X("эъроб белгисининг ўрни топилмади:", T, t.s, kb || ""); if (bl) { rang++; if (!/^[rnjz]$/.test(bl.h || "")) X("белгининг ҳолати йўқ:", T, t.s); if (t.e.length === 1 && !bl.x && /[\u064F\u064E\u0650]هُ$/.test(t.s) && !/ه$/.test(A.yalang((A.LG[t.l] || {}).a || ""))) X("замир алоҳида бўлак эмас:", T, t.s); }
     /* наът ва бадал ҳолати мавсуфга мос */
     t.n.filter(n => ["nt", "bd", "mt"].includes(n.k)).forEach(n => { const q = A.nishon(g, n.t); if (!q) return; const hh = w => { const o = w.e.map(p => p[1].split("+").map(k => A.IR[k] && A.IR[k].h).filter(Boolean)[0]).filter(Boolean); return o; }; const a = hh(t), b = hh(q.w); if (a.length && b.length && !a.some(x => b.includes(x)) ) X("ҳолати мос эмас:", T, "→", n.t, a, b); });
   });

@@ -4,27 +4,26 @@
 const A = AK, S = A.S, { $, $$, el, H, T, z, ar, esc } = A;
 
 /* Сўзнинг асосий эъроби — охирги бўлакдаги замир эмас, луғатдаги сўзники: жарр ҳарфи ва замирлар четлаб ўтилади */
-A.asos = t => t.e.find(p => t.l && A.yalang(p[0]) && !/^(va_|fa_|bi$|li$|z_i|z_j|z_ta|z_niy|z_an)/.test(p[1])) || t.e.find(p => !/^(va_|fa_)/.test(p[1])) || t.e[0];
-A.holat = e => { for (const k of e.split("+")) if (A.IR[k].h) return A.IR[k].h; return ""; };
+A.asos = t => t.e.find(p => t.l && A.yalang(p[0]) && !/^(va_|fa_|bi$|li$|li_t$|ka$|z_i|z_j|z_ta|z_niy|z_an)/.test(p[1])) || t.e.find(p => !/^(va_|fa_)/.test(p[1])) || t.e[0];
 
-/* Матндаги сўз. Рангни асосий бўлак ҳолати беради */
+/* Матндаги сўз. «Эъроб» режимида фақат эъроб белгиси рангли */
+A.sozYoz = (x, t, yal) => { const b = S.e && A.belgi(t); if (b) x.innerHTML = A.bezak(t.s, b.i, b, yal); else x.textContent = yal ? A.yalang(t.s) : t.s; };
 A.soz = (t, g) => {
-  const h = A.holat(A.asos(t)[1]);
-  return `<span class="s${t.mz ? " mz" : ""}" role="button" tabindex="0" data-g="${g.id}" data-s="${t.id}" data-d="${g.d}"${h ? ` data-h="${h}"` : ""}>${esc(t.s)}</span>` +
+  return `<span class="s${t.mz ? " mz" : ""}" role="button" tabindex="0" data-g="${g.id}" data-s="${t.id}" data-d="${g.d}">${esc(t.s)}</span>` +
     (t.p ? `<span class="tb">${t.p}</span>` : "") + (t.f != null ? `<button class="yul" data-farq="${t.f}" aria-label="${esc(z("farq"))}">✱</button>` : "") + " ";
 };
 A.gap = (g, c) => `<p class="ar${c ? " " + c : ""}" dir="rtl" lang="ar" data-gap="${g.id}">${g.w.map(t => A.soz(t, g)).join("")}</p>`;
 
 const parda = (nom, ich) => ich ? `<details class="prd"><summary>${typeof nom === "string" ? z(nom) : H(nom)}</summary><div class="pi">${ich}</div></details>` : "";
-const jadval = j => j ? `<div class="jd"><table><thead><tr>${j.b.map(x => `<th>${H(x)}</th>`).join("")}</tr></thead><tbody>${j.q.map(q => `<tr>${q.map((x, i) => i ? `<td>${H(x)}</td>` : `<th>${H(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+const jadval = j => j ? `<div class="jd tjy"><table><thead><tr>${j.b.map(x => `<th>${H(x)}</th>`).join("")}</tr></thead><tbody>${j.q.map(q => `<tr>${q.map((x, i) => i ? `<td>${H(x)}</td>` : `<th>${H(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
 A.farqHtml = f => `<div class="fq">${ar(f.s, "kat")}<dl><dt>${z("kitobda")}</dt><dd>${H(f.k)}</dd><dt>${z("ilovada")}</dt><dd>${H(f.i)}</dd><dt>${z("sabab")}</dt><dd>${H(f.n)}</dd></dl></div>`;
 
 function masala(m, d) {
-  const mis = g => `<div class="ms" id="g-${g.id}">${A.gap(g, "kich")}<p class="tj2">${H(g.t)}</p>${g.iz ? `<p class="iz">${H(g.iz)}</p>` : ""}</div>`;
+  const mis = g => `<div class="ms" id="g-${g.id}">${A.gap(g, "kich")}<p class="tj tj2">${H(g.t)}</p>${g.iz ? `<p class="iz tj">${H(g.iz)}</p>` : ""}</div>`;
   return `<section class="mas" id="m-${m.i}">
     <h2><span class="rq">${m.i + 1}</span>${H(m.n)}</h2>
     <div class="asl">${m.gap.map(g => `<div id="g-${g.id}">${A.gap(g)}<p class="tj">${H(g.t)}</p>${g.iz ? `<p class="iz tj">${H(g.iz)}</p>` : ""}</div>`).join("")}</div>
-    <div class="shr">${m.sharh.map(x => `<p>${H(x)}</p>`).join("")}</div>
+    <div class="shr tjy">${m.sharh.map(x => `<p>${H(x)}</p>`).join("")}</div>
     ${jadval(m.jadval)}
     ${parda(m.qn || "qayd", m.qayd && `<dl class="qd">${m.qayd.map(q => `<dt>${ar(q.a)}</dt><dd>${H(q.t)}</dd>`).join("")}</dl>`)}
     ${parda("misol", m.misol.length ? m.misol.map(mis).join("") : "")}
@@ -32,7 +31,7 @@ function masala(m, d) {
     ${parda("chuqur", m.chuqur && m.chuqur.map(x => `<p>${H(x)}</p>`).join(""))}
   </section>`;
 }
-const tahlil = d => d.masala.map(m => `<h3>${m.i + 1}. ${H(m.n)}</h3><ul class="th">${m.gap.map(g => g.j.map(j => `<li><p dir="rtl" lang="ar">${esc(j[0])}</p><p dir="rtl" lang="ar">${esc(A.JM[j[1]].a)}</p><p>${H(A.JM[j[1]].t)}</p></li>`).join("")).join("")}</ul>`).join("");
+const tahlil = d => d.masala.map(m => `<h3>${m.i + 1}. ${H(m.n)}</h3><ul class="th">${m.gap.map(g => g.j.map(j => `<li><p dir="rtl" lang="ar">${esc(j[0])}</p><p dir="rtl" lang="ar">${esc(A.JM[j[1]].a)}</p><p class="tj">${H(A.JM[j[1]].t)}</p></li>`).join("")).join("")}</ul>`).join("");
 const boglik = d => `<ul class="bg">${d.boglik.map(k => { const b = A.band(k); return b ? `<li>${A.darsHavola(k)}</li>` : ""; }).join("")}</ul>`;
 A.darsHavola = k => { const b = A.band(k); if (!b) return ""; const kt = A.kitob(k.split("/")[0]); return b.t ? `<button class="hv" data-dars="${k}">${H(kt.qi)}, ${A.darsN(b.d)}: ${H(b.n)}</button>` : `<span class="hvy">${H(kt.qi)}, ${A.darsN(b.d)}: ${H(b.n)} <i>(${z("tayyorlan")})</i></span>`; };
 
@@ -59,13 +58,13 @@ function matnVaraq(ich, d) {
   const korsat = () => {
     ich.classList.toggle("hy", !S.h); ich.classList.toggle("er", !!S.e); ich.classList.toggle("ty", !S.tj);
     $(".rng", ich).hidden = !S.e;
-    $$(".s", ich).forEach(x => { const t = d.G[x.dataset.g].W[x.dataset.s]; const o = !S.h && !x.classList.contains("och"); x.textContent = o ? A.yalang(t.s) : t.s; });
+    $$(".s", ich).forEach(x => { const t = d.G[x.dataset.g].W[x.dataset.s]; const o = !S.h && !x.classList.contains("och"); A.sozYoz(x, t, o); }); if (S.e) A.olcha(ich);
   };
   korsat();
   $$(".asb button", ich).forEach(b => b.onclick = () => {
     const o = b.dataset.o;
     if (o === "ting") return tingla(b, d);
-    S[o] = S[o] ? 0 : 1; b.setAttribute("aria-pressed", !!S[o]); if (o === "h") $$(".och", ich).forEach(x => x.classList.remove("och")); A.saqla(); korsat();
+    S[o] = S[o] ? 0 : 1; b.setAttribute("aria-pressed", !!S[o]); if (o === "h") $$(".och", ich).forEach(x => x.classList.remove("och")); if (o === "tj") $$(".och2", ich).forEach(x => x.classList.remove("och2")); A.saqla(); korsat();
   });
 }
 let tq = 0;

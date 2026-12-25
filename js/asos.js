@@ -110,8 +110,58 @@ A.H = (x, manbasiz) => esc(T(x)).split(/(\[[a-z]+_[a-z0-9_]+\])/i).map(b => {
 }).join("");
 A.manbaTugma = k => { const q = A.MN[k], b = A.MK[q.k]; return `<button class="mnb" data-manba="${k}">${esc(T(b.q))}, ${q.b}</button>`; };
 
-const HAR = /[\u064B-\u0652\u0670\u0640]/g;
+const HAR = /[\u064B-\u0652\u0670\u0640]/g, HAR1 = /[\u064B-\u0652\u0670]/;
 A.yalang = s => s.replace(/\u0671/g, "ا").replace(HAR, "");
+/* Эъроб белгиси: { i: сўздаги ўрни, p: бўлаги, k: бўлакдаги ўрни, h: ҳолати, x: 1 — белги ҳарф }. Мабний сўзда белги йўқ */
+A.belgi = t => {
+  let bosh = 0;
+  for (let p = 0; p < t.e.length; p++) {
+    const s = t.e.length > 1 ? t.e[p][0] : t.s, ks = t.e[p][1].split("+"), kb = ks.find(k => A.IR[k].b);
+    if (kb) {
+      const b = A.IR[kb].b, h = ks.map(k => A.IR[k].h).find(Boolean), L = [...s]; let k, q = p, d = 0;
+      const oxirgi = f => { for (let i = L.length - 1; i >= 0; i--) if (f(L[i])) return i; return -1; }, harf = c => /[\u0621-\u063A\u0641-\u064A]/.test(c);
+      if (b === "h") k = oxirgi(c => /[\u064B-\u0650\u0652]/.test(c));
+      else if (b === "t") k = oxirgi(harf);
+      else if (b === "l") { k = oxirgi(c => /[\u064B-\u0650]/.test(c)); while (k > 0 && !harf(L[k])) k--; }
+      else if (b === "yy" || (b === "ي" && !s.includes("ي") && t.e[p + 1])) { q = p + 1; d = s.length; k = t.e[q][0].indexOf("ي"); }
+      else k = s.lastIndexOf(b);
+      return k < 0 ? null : { i: bosh + d + k, p: q, k, h, x: b === "h" ? 0 : 1 };
+    }
+    bosh += s.length;
+  }
+  return null;
+};
+/* Сўзда фақат эъроб белгиси рангли. Арабча ҳарфлар узилмаслиги учун сўз бўлинмайди, устига иккинчи қават қўйилади:
+   ҳаракатда — рангли сўз устида ўша ҳаракатсиз қора сўз; ҳарфда — қора сўз устида рангли сўзнинг шу ҳарфга кесилгани (ёнидаги ҳаракатнинг учи бўялмасин деб у олиб ташланади) */
+A.bezak = (s, k, b, yal) => {
+  const L = [...s]; let e = k + 1; while (b.x && e < L.length && HAR1.test(L[e])) e++;
+  const bir = (a, z) => L.slice(a, z).map((c, i) => yal && (b.x || a + i !== k) ? A.yalang(c) : c).join("");
+  const o = bir(0, k), m = bir(k, e), y = bir(e);
+  /* Amiri: لَمُ каби сўз охирида «мим» шакли ҳаракатга боғлиқ, шунинг учун қора сўз устида рангли сўзнинг ҳаракат турган бурчаги (ebm).
+     رِك да ҳарф оралиғи ҳаракатга боғлиқ (ebk) */
+  const mim = !b.x && !y && (/[\u0650\u064D]/.test(m) ? /[لك]\u0651?\u0650م$/ : /[لك]\u0651?[\u064E\u064F\u0652]م$/).test(o), kaf = y[0] === "ك" && /[دذرزو]$/.test(A.yalang(o)) ? " ebk" : "";
+  return b.x ? `<span class="eb ebx" data-h="${b.h}" data-u="${esc((L[k] === "ا" && !/ل[\u064B-\u0652]*$/.test(o) ? o : o.replace(/[\u064B-\u0652]+$/, "")) + A.yalang(m) + y)}" data-j="${o.length},${o.length + m.length}">${esc(o + m + y)}</span>`
+    : `<span class="eb ${mim ? "ebm" + (m === "\u0650" || m === "\u064D" ? " ebp" : "") : "ebh" + kaf}" data-h="${b.h}" data-u="${esc(mim ? o + m : o + y)}">${esc(o + m + y)}</span>`;
+};
+/* Ҳарфнинг сўздаги ўрни (em да): шрифт юкланганда бир марта ўлчанади */
+const joyi = {}; let shrift;
+A.olcha = r => {
+  const x = A.$$(".ebx", r); if (!x.length) return;
+  shrift = shrift || (document.fonts ? document.fonts.load("100px Amiri", "با").catch(() => { }) : Promise.resolve());
+  shrift.then(() => {
+    let q = A.$(".olch"); if (!q) { q = A.el('<span class="olch" dir="rtl" lang="ar" aria-hidden="true"></span>'); document.body.append(q); }
+    x.forEach(e => {
+      const s = e.textContent, kl = s + e.dataset.j;
+      if (!joyi[kl]) {
+        q.textContent = s; const [a, z] = e.dataset.j.split(",").map(Number), g = document.createRange(); g.setStart(q.firstChild, a); g.setEnd(q.firstChild, z);
+        const w = q.getBoundingClientRect(), c = g.getBoundingClientRect();
+        joyi[kl] = [a ? (w.right - c.right) / 100 : -.5, z < s.length ? (c.left - w.left) / 100 : -.5].map(n => n.toFixed(3) + "em");
+      }
+      e.style.setProperty("--o", joyi[kl][0]); e.style.setProperty("--c", joyi[kl][1]);
+    });
+    q.textContent = "";
+  });
+};
 /* Қидирув ва жавоб солиштириш учун */
 A.tekis = s => A.yalang(s).replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/[ؤ]/g, "و").replace(/ئ/g, "ي").replace(/[^\u0621-\u064A ]/g, " ").replace(/ +/g, " ").trim();
 A.kir = s => s.toLowerCase().replace(/ҳ/g, "х").replace(/қ/g, "к").replace(/ғ/g, "г").replace(/ў/g, "у").replace(/ё/g, "е").replace(/[ʻʼ'‘’`ъь]/g, "");
