@@ -33,6 +33,8 @@ const xato = []; const X = s => { xato.push(s); };
       await p.evaluate(() => scrollTo(0, 0));
       /* режимлар */
       for (const o of ["h", "e", "tj"]) { await p.click(`[data-o=${o}]`); await ens(p, "режим " + o); } if (til === "uz") { const y = await p.textContent(".asl .s:not(.mz)"); if (/[\u064B-\u0652]/.test(y)) X("ҳаракат яширилмади"); await p.click(".asl .s:not(.mz)"); if (await p.$(".qop")) X("биринчи босиш карточка очди"); await p.click(".asl .s:not(.mz)"); if (!await p.$(".qop")) X("иккинчи босиш карточка очмади"); await p.goBack(); }
+      /* таржима ўчиқ: матн, шарҳ, жадвал, мисол ва таҳлилда таржима қолмайди (пардалар очиқ) */
+      const qol = await p.evaluate(() => [...document.querySelectorAll(".asl, .shr, .jd, .ms, .th li")].filter(e => e.getClientRects().length && /[А-яЎўҚқҒғҲҳA-Za-z]/.test(e.innerText)).map(e => e.className + ": " + e.innerText.replace(/[\u0600-\u06FF\s]+/g, " ").slice(0, 60))); if (qol.length) X(`таржима ўчиқ, лекин ${qol.length} жойда қолди (${til}, ${k}): ${qol[0]}`);
       await p.click("[data-o=h]"); await surat(p, til + "-irob"); await p.click("[data-o=e]"); await p.click("[data-o=tj]");
       /* луғат */
       await p.click("[data-v=lugat]"); await ens(p, "луғат"); await kichik(p, "луғат"); await surat(p, til + "-lugat"); await p.click(".lq"); await p.waitForSelector(".qop"); await p.goBack(); if (await p.$(".qop")) X("варақ ёпилмади"); if (!await p.$(".lg")) X("орқага: варақ ўрни йўқолди");
@@ -51,6 +53,9 @@ const xato = []; const X = s => { xato.push(s); };
           const r = j.querySelector(".mqn"); if (!r.classList.contains(togri ? "tg" : "xt")) y.push((togri ? "тўғри жавоб қабул қилинмади: " : "нотўғри жавоб ўтиб кетди: ") + nom); else if (!togri && !r.querySelector("p")) y.push("сабаб йўқ: " + nom); if (/undefined|NaN/.test(r.innerText)) y.push("изоҳ матни: " + nom); }
         j.remove(); return [n, y]; }, k); mq += m[0]; m[1].forEach(X);
     }
+    /* таржима ўчиқ бўлса ҳам қидирувдан очилган шарҳ кўринади, тугма уни яна ёпади */
+    { await p.evaluate(k => { AK.S.tj = 0; AK.joyga(k + "|m-1 .shr"); }, dl[0]); await p.waitForSelector("#m-1 .shr.yon"); const s = () => p.evaluate(() => [0, 1].map(i => document.querySelector(`#m-${i} .shr`).getClientRects().length > 0).join()); if (await s() !== "false,true") X("қидирилган шарҳ: " + await s());
+      await p.click("[data-o=tj]"); if (await s() !== "true,true") X("таржима ёқилмади"); await p.click("[data-o=tj]"); if (await s() !== "false,false") X("шарҳ ёпилмади"); await p.click("[data-o=tj]"); await p.goBack(); }
     /* қолган саҳифалар */
     for (const s of ["takror", "sinov", "xato", "qidiruv"]) { await p.evaluate(s => AK.hammasi().then(() => AK.bor(s, {})), s); await p.waitForTimeout(60); await ens(p, s); await kichik(p, s); if (til !== "lat") await surat(p, til + "-" + s); }
     if (til === "uz") for (const [s, k] of [["معنى", 3], ["الكلام", 3], ["феъл", 3], ["ҳарф", 2], ["харф", 2], ["musnad", 1], ["استعان", 1]]) { await p.fill("[type=search]", s); const n = await p.locator(".qr li").count(); if (n < k) X(`қидирув «${s}»: ${n}`); }

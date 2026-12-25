@@ -50,7 +50,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .er .s[data-h=r], [data-h=r] > .irs, .rng [data-h=r] { color: var(--rf); } .er .s[data-h=n], [data-h=n] > .irs, .rng [data-h=n] { color: var(--ns); }
 .er .s[data-h=j], [data-h=j] > .irs, .rng [data-h=j] { color: var(--jr); } .er .s[data-h=z], [data-h=z] > .irs, .rng [data-h=z] { color: var(--jz); }
 .yul { min-width: 30px; margin-inline-end: -8px !important; min-height: 30px; padding: 0 8px; margin: -8px 0; color: var(--qz); font-size: 16px; line-height: 1; vertical-align: super; text-align: center; }
-.tj { margin: 0 0 8px; color: var(--xr); } .ty .tj { display: none; } .tj2 { margin: 0; color: var(--xr); } .iz { font-size: 15px; padding-inline-start: 10px; border-inline-start: 2px solid var(--cz); }
+.tj { margin: 0 0 8px; color: var(--xr); } .ty .tj, .ty .tjy:not(.och2) { display: none; } .tj2 { margin: 0; color: var(--xr); } .iz { font-size: 15px; padding-inline-start: 10px; border-inline-start: 2px solid var(--cz); }
 .shr { margin-top: 12px; } .oq .ar { background: var(--pn); border-radius: 6px; } .yon { animation: yon 2.2s; } @keyframes yon { 0%, 60% { background: var(--pn); box-shadow: 0 0 0 6px var(--pn); } }
 .mnb { min-height: 0; font-size: 13px; line-height: 1.4; color: var(--qz); border-bottom: 1px solid currentColor; position: relative; white-space: nowrap; } .mnb::after { content: ""; position: absolute; inset: -13px -4px; }
 .prd { border-top: 1px solid var(--cz); } .prd:first-of-type { margin-top: 12px; }
