@@ -54,10 +54,13 @@ function mano(lk, t) {
     ${!t && uch.length ? `<dt>${z("uchraydi")}</dt><dd>${uch.slice(0, 12).map(([g, x]) => `<button class="hv" data-joy="${g.d}|g-${g.id}">${ar(x.s)} <small>${g.m + 1}</small></button>`).join(" ")}</dd>` : ""}
   </dl>`;
 }
+/* Феълда яширинган замирлар: матнда кўринмайди, эъроби шу ерда */
+A.yashirin = (g, t) => g.w.filter(x => x.mz === 2 && x.n.some(n => n.k !== "rj" && n.t === t.id));
+const yashirin = (g, x) => `<div class="yz"><p class="mzx">${z("yashirin")}</p><p class="irs" dir="rtl">${ar(x.s, "kat")}</p><p class="ira" dir="rtl" lang="ar">${esc(A.irobAr(x.e[0][1]))}</p><p class="irt">${H(A.irobT(x.e[0][1]))}</p>${x.n.filter(n => n.k === "rj").map(n => { const y = A.nishon(g, n.t); return y ? `<p class="irt">${H(A.BG.rj.t)}: ${ar(y.w.s)}</p>` : ""; }).join("")}${x.ix ? `<p class="iz">${H(x.ix)}</p>` : ""}</div>`;
 function nahv(g, t) {
-  const b = A.belgi(t), j = g.j[t.j || 0], qd = [...new Set(t.e.flatMap(p => p[1].split("+")).map(k => A.IR[k].q).filter(Boolean))].filter(k => A.band(k) && k !== g.d);
+  const b = A.belgi(t), j = g.j[t.j || 0], yz = A.yashirin(g, t), qd = [...new Set(t.e.concat(...yz.map(x => x.e)).flatMap(p => p[1].split("+")).map(k => A.IR[k].q).filter(Boolean))].filter(k => A.band(k) && k !== g.d);
   return `${t.mz ? `<p class="mzx">${z(t.mz === 1 ? "mahzuf" : "yashirin")}</p>` : ""}
-    <div class="ir">${t.e.map((p, i) => `<div><p class="irs" dir="rtl">${b && b.p === i && p[1].split("+").some(k => A.IR[k].b) ? `<bdi class="a kat" dir="rtl" lang="ar">${A.bezak(p[0], b.k, b)}</bdi>` : ar(p[0], "kat")}</p><p class="ira" dir="rtl" lang="ar">${esc(A.irobAr(p[1]))}</p><p class="irt">${H(A.irobT(p[1]))}</p></div>`).join("")}</div>
+    <div class="ir">${t.e.map((p, i) => `<div><p class="irs" dir="rtl">${b && b.p === i && p[1].split("+").some(k => A.IR[k].b) ? `<bdi class="a kat" dir="rtl" lang="ar">${A.bezak(p[0], b.k, b)}</bdi>` : ar(p[0], "kat")}</p><p class="ira" dir="rtl" lang="ar">${esc(A.irobAr(p[1]))}</p><p class="irt">${H(A.irobT(p[1]))}</p></div>`).join("")}${yz.map(x => yashirin(g, x)).join("")}</div>
     ${t.ix ? `<p class="iz">${H(t.ix)}</p>` : ""}
     <h3>${z("bog")}</h3>${chizma(g, t) || `<p class="xr">${T(["Бу сўз бошқа сўзга боғланмаган.", "Это слово ни к чему не привязано."])}</p>`}
     <h3>${z("jumla")}</h3><p class="jl a1" dir="rtl" lang="ar">${esc(j[0])}</p><p class="ira" dir="rtl" lang="ar">${esc(A.JM[j[1]].a)}</p><p class="irt">${H(A.JM[j[1]].t)}</p>
