@@ -4,13 +4,12 @@
 const A = AK, S = A.S, { $, $$, el, H, T, z, ar, esc } = A;
 
 /* Сўзнинг асосий эъроби — охирги бўлакдаги замир эмас, луғатдаги сўзники: жарр ҳарфи ва замирлар четлаб ўтилади */
-A.asos = t => t.e.find(p => t.l && A.yalang(p[0]) && !/^(va_|fa_|bi$|li$|z_i|z_j|z_ta|z_niy|z_an)/.test(p[1])) || t.e.find(p => !/^(va_|fa_)/.test(p[1])) || t.e[0];
-A.holat = e => { for (const k of e.split("+")) if (A.IR[k].h) return A.IR[k].h; return ""; };
+A.asos = t => t.e.find(p => t.l && A.yalang(p[0]) && !/^(va_|fa_|bi$|li$|li_t$|ka$|z_i|z_j|z_ta|z_niy|z_an)/.test(p[1])) || t.e.find(p => !/^(va_|fa_)/.test(p[1])) || t.e[0];
 
-/* Матндаги сўз. Рангни асосий бўлак ҳолати беради */
+/* Матндаги сўз. «Эъроб» режимида фақат эъроб белгиси рангли */
+A.sozYoz = (x, t, yal) => { const b = S.e && A.belgi(t); if (b) x.innerHTML = A.bezak(t.s, b.i, b, yal); else x.textContent = yal ? A.yalang(t.s) : t.s; };
 A.soz = (t, g) => {
-  const h = A.holat(A.asos(t)[1]);
-  return `<span class="s${t.mz ? " mz" : ""}" role="button" tabindex="0" data-g="${g.id}" data-s="${t.id}" data-d="${g.d}"${h ? ` data-h="${h}"` : ""}>${esc(t.s)}</span>` +
+  return `<span class="s${t.mz ? " mz" : ""}" role="button" tabindex="0" data-g="${g.id}" data-s="${t.id}" data-d="${g.d}">${esc(t.s)}</span>` +
     (t.p ? `<span class="tb">${t.p}</span>` : "") + (t.f != null ? `<button class="yul" data-farq="${t.f}" aria-label="${esc(z("farq"))}">✱</button>` : "") + " ";
 };
 A.gap = (g, c) => `<p class="ar${c ? " " + c : ""}" dir="rtl" lang="ar" data-gap="${g.id}">${g.w.map(t => A.soz(t, g)).join("")}</p>`;
@@ -59,7 +58,7 @@ function matnVaraq(ich, d) {
   const korsat = () => {
     ich.classList.toggle("hy", !S.h); ich.classList.toggle("er", !!S.e); ich.classList.toggle("ty", !S.tj);
     $(".rng", ich).hidden = !S.e;
-    $$(".s", ich).forEach(x => { const t = d.G[x.dataset.g].W[x.dataset.s]; const o = !S.h && !x.classList.contains("och"); x.textContent = o ? A.yalang(t.s) : t.s; });
+    $$(".s", ich).forEach(x => { const t = d.G[x.dataset.g].W[x.dataset.s]; const o = !S.h && !x.classList.contains("och"); A.sozYoz(x, t, o); }); if (S.e) A.olcha(ich);
   };
   korsat();
   $$(".asb button", ich).forEach(b => b.onclick = () => {

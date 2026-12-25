@@ -32,10 +32,15 @@ const xato = []; const X = s => { xato.push(s); };
         return [n, y]; }, [til, k]); kart += n[0]; n[1].forEach(X);
       await p.evaluate(() => scrollTo(0, 0));
       /* режимлар */
-      for (const o of ["h", "e", "tj"]) { await p.click(`[data-o=${o}]`); await ens(p, "режим " + o); } if (til === "uz") { const y = await p.textContent(".asl .s:not(.mz)"); if (/[\u064B-\u0652]/.test(y)) X("ҳаракат яширилмади"); await p.click(".asl .s:not(.mz)"); if (await p.$(".qop")) X("биринчи босиш карточка очди"); await p.click(".asl .s:not(.mz)"); if (!await p.$(".qop")) X("иккинчи босиш карточка очмади"); await p.goBack(); }
+      for (const o of ["h", "e", "tj"]) { await p.click(`[data-o=${o}]`); await ens(p, "режим " + o); } if (til === "uz") { const y = await p.textContent(".asl .s:not(.mz)"); if (/[\u064B-\u0652].*[\u064B-\u0652]/.test(y)) X("ҳаракат яширилмади"); /* эъроб режимида фақат эъроб ҳаракати қолади */ await p.click(".asl .s:not(.mz)"); if (await p.$(".qop")) X("биринчи босиш карточка очди"); await p.click(".asl .s:not(.mz)"); if (!await p.$(".qop")) X("иккинчи босиш карточка очмади"); await p.goBack(); }
       /* таржима ўчиқ: матн, шарҳ, жадвал, мисол ва таҳлилда таржима қолмайди (пардалар очиқ) */
       const qol = await p.evaluate(() => [...document.querySelectorAll(".asl, .shr, .jd, .ms, .th li")].filter(e => e.getClientRects().length && /[А-яЎўҚқҒғҲҳA-Za-z]/.test(e.innerText)).map(e => e.className + ": " + e.innerText.replace(/[\u0600-\u06FF\s]+/g, " ").slice(0, 60))); if (qol.length) X(`таржима ўчиқ, лекин ${qol.length} жойда қолди (${til}, ${k}): ${qol[0]}`);
-      await p.click("[data-o=h]"); await surat(p, til + "-irob"); await p.click("[data-o=e]"); await p.click("[data-o=tj]");
+      await p.click("[data-o=h]"); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(60);
+      /* эъроб режими: ранг фақат эъроб белгисида, икки қават устма-уст, ҳарф ўрни ўлчанган */
+      (await p.evaluate(k => { const y = [], d = AK.DARS[k], q = document.createElement("span"); q.className = "olch"; q.dir = "rtl"; q.lang = "ar"; document.body.append(q); const en = (s, n) => { q.style.fontKerning = n ? "none" : "auto"; q.textContent = s; return q.getBoundingClientRect().width; };
+        document.querySelectorAll("#sahifa .s").forEach(x => { const t = d.G[x.dataset.g].W[x.dataset.s], b = AK.belgi(t), e = x.querySelector(".eb"); if (!!b !== !!e) return y.push("ранг: " + t.s); if (x.textContent !== t.s) y.push("сўз ўзгарди: " + t.s); if (!e) return; if (getComputedStyle(x).color === getComputedStyle(e, e.matches(".ebh") ? null : "::after").color) y.push("рангсиз: " + t.s); if (Math.abs(en(t.s, e.matches(".ebk")) - en(e.dataset.u, e.matches(".ebk"))) > .5) y.push("қаватлар тенг эмас: " + t.s); if (b.x && !/em$/.test(e.style.getPropertyValue("--o"))) y.push("ўлчанмаган: " + t.s); });
+        q.remove(); return y; }, k)).forEach(X);
+      await surat(p, til + "-irob"); await p.click("[data-o=e]"); await p.click("[data-o=tj]");
       /* луғат */
       await p.click("[data-v=lugat]"); await ens(p, "луғат"); await kichik(p, "луғат"); await surat(p, til + "-lugat"); await p.click(".lq"); await p.waitForSelector(".qop"); await p.goBack(); if (await p.$(".qop")) X("варақ ёпилмади"); if (!await p.$(".lg")) X("орқага: варақ ўрни йўқолди");
       await p.click("[data-v=mashqlar]"); await ens(p, "машқлар"); await kichik(p, "машқлар"); await surat(p, til + "-mashqlar");
@@ -53,6 +58,12 @@ const xato = []; const X = s => { xato.push(s); };
           const r = j.querySelector(".mqn"); if (!r.classList.contains(togri ? "tg" : "xt")) y.push((togri ? "тўғри жавоб қабул қилинмади: " : "нотўғри жавоб ўтиб кетди: ") + nom); else if (!togri && !r.querySelector("p")) y.push("сабаб йўқ: " + nom); if (/undefined|NaN/.test(r.innerText)) y.push("изоҳ матни: " + nom); }
         j.remove(); return [n, y]; }, k); mq += m[0]; m[1].forEach(X);
     }
+    /* эъроб ранги: ҳаракатсиз қават ҳарф шаклини ўзгартирмайди (акс ҳолда ҳарфнинг ўзи ҳам рангли чиқади) */
+    if (til === "uz") (await p.evaluate(async () => {
+      await document.fonts.load("80px Amiri", "با"); const W = 900, k = document.createElement("canvas"); k.width = W; k.height = 320; const x = k.getContext("2d", { willReadFrequently: true }), bor = new Set(), y = [];
+      const r = (s, n) => { x.font = "80px Amiri"; x.fontKerning = n ? "none" : "auto"; x.direction = "rtl"; x.textAlign = "right"; x.clearRect(0, 0, W, 320); x.fillText(s, W - 60, 180); return x.getImageData(0, 0, W, 320).data; };
+      for (const d of Object.values(AK.DARS)) for (const g of Object.values(d.G)) for (const t of g.w) { const b = AK.belgi(t); if (b) for (const yal of [0, 1]) { const e = AK.el(AK.bezak(t.s, b.i, b, yal)), f = e.textContent, u = e.dataset.u; if (bor.has(f + u)) continue; bor.add(f + u); const n = e.matches(".ebk"), a = r(f, n).slice(), c = r(u, n); let q = 0; for (let i = 3; i < a.length; i += 4) if (c[i] > 160 && a[i] < 60) q++; if (q > 12) y.push("ҳарф шакли ўзгаради: " + f); } }
+      return y; })).forEach(X);
     /* таржима ўчиқ бўлса ҳам қидирувдан очилган шарҳ кўринади, тугма уни яна ёпади */
     { await p.evaluate(k => { AK.S.tj = 0; AK.joyga(k + "|m-1 .shr"); }, dl[0]); await p.waitForSelector("#m-1 .shr.yon"); const s = () => p.evaluate(() => [0, 1].map(i => document.querySelector(`#m-${i} .shr`).getClientRects().length > 0).join()); if (await s() !== "false,true") X("қидирилган шарҳ: " + await s());
       await p.click("[data-o=tj]"); if (await s() !== "true,true") X("таржима ёқилмади"); await p.click("[data-o=tj]"); if (await s() !== "false,false") X("шарҳ ёпилмади"); await p.click("[data-o=tj]"); await p.goBack(); }

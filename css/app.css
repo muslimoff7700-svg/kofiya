@@ -47,8 +47,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .ar { font-size: var(--ar); line-height: 2.05; margin: 6px 0 0; } .ar.kich { font-size: calc(var(--ar) * .87); line-height: 1.9; }
 .s { cursor: pointer; border-radius: 4px; -webkit-tap-highlight-color: transparent; } .s:hover { background: var(--pn); } .s:active { background: var(--cz); }
 .s.mz { display: none; } .er .s.mz { display: inline; color: var(--xr); font-size: .78em; } .er .s.mz::before { content: "("; } .er .s.mz::after { content: ")"; }
-.er .s[data-h=r], [data-h=r] > .irs, .rng [data-h=r] { color: var(--rf); } .er .s[data-h=n], [data-h=n] > .irs, .rng [data-h=n] { color: var(--ns); }
-.er .s[data-h=j], [data-h=j] > .irs, .rng [data-h=j] { color: var(--jr); } .er .s[data-h=z], [data-h=z] > .irs, .rng [data-h=z] { color: var(--jz); }
+[data-h=r] { --rk: var(--rf); } [data-h=n] { --rk: var(--ns); } [data-h=j] { --rk: var(--jr); } [data-h=z] { --rk: var(--jz); } .rng [data-h] { color: var(--rk); }
+.eb { position: relative; white-space: nowrap; } .eb::after { content: attr(data-u); content: attr(data-u) / ""; position: absolute; top: 0; right: 0; line-height: normal; pointer-events: none; }
+.ebh { color: var(--rk); } .ebh::after { color: var(--mt); } .mz .ebh::after { color: var(--xr); } .ebx::after { color: var(--rk); clip-path: inset(-1em var(--o, 100%) -1em var(--c, 0)); }
+.ebk { font-kerning: none; } .ebm::after { color: var(--rk); clip-path: polygon(-.5em -1em, .37em -1em, .37em .29em, -.5em .29em); } .ebp::after { clip-path: polygon(-.5em 1.4em, .47em 1.4em, .47em 3em, -.5em 3em); }
+.olch { position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap; font-size: 100px; line-height: normal; }
 .yul { min-width: 30px; margin-inline-end: -8px !important; min-height: 30px; padding: 0 8px; margin: -8px 0; color: var(--qz); font-size: 16px; line-height: 1; vertical-align: super; text-align: center; }
 .tj { margin: 0 0 8px; color: var(--xr); } .ty .tj, .ty .tjy:not(.och2) { display: none; } .tj2 { margin: 0; color: var(--xr); } .iz { font-size: 15px; padding-inline-start: 10px; border-inline-start: 2px solid var(--cz); }
 .shr { margin-top: 12px; } .oq .ar { background: var(--pn); border-radius: 6px; } .yon { animation: yon 2.2s; } @keyframes yon { 0%, 60% { background: var(--pn); box-shadow: 0 0 0 6px var(--pn); } }

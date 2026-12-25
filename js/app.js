@@ -44,7 +44,7 @@ document.addEventListener("click", e => {
   if (t.classList.contains("orq")) return A.orqaga();
   if (t.classList.contains("szl")) return sozlama();
   const g = A.DARS[t.dataset.d].G[t.dataset.g], w = g.W[t.dataset.s];
-  if (t.classList.contains("s") && !S.h && !t.classList.contains("och")) { t.classList.add("och"); t.textContent = w.s; return; }
+  if (t.classList.contains("s") && !S.h && !t.classList.contains("och")) { t.classList.add("och"); A.sozYoz(t, w, 0); A.olcha(t); return; }
   A.kartochka(g, w, null, S.e && t.classList.contains("s") ? "nahv" : "mano");
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && ST.length && oxirgi().p) A.orqaga(); if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".s")) { e.preventDefault(); e.target.click(); } });
