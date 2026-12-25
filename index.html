@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title></title>
+<script>
+/* Нусха рақами: фақат vosita/nusxa.sh ўзгартиради */
+window.AK = { V: "1" };
+(function () {
+  var v = "?v=" + AK.V, h = '<link rel="stylesheet" href="css/app.css' + v + '">';
+  ["data/sozlama", "data/kitoblar", "data/lugat", "data/irob", "data/manba",
+   "js/asos", "js/dars", "js/kartochka", "js/mashq", "js/takror", "js/qidiruv", "js/app"].forEach(function (f) {
+    h += '<script defer src="' + f + ".js" + v + '"><\/script>';
+  });
+  document.write(h);
+})();
+</script>
+</head>
+<body>
+<main id="sahifa"></main>
+<noscript>JavaScript керак.</noscript>
+</body>
+</html>

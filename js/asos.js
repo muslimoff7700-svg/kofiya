@@ -1,0 +1,192 @@
+/* Тил, матн, хотира, Telegram, ёрдамчилар */
+(function () {
+"use strict";
+const A = AK;
+A.DARS = {}; A.ROYXAT = {};
+
+/* ---------- маълумотни рўйхатга олиш ---------- */
+A.royxat = (k, r) => { A.ROYXAT[k] = r; };
+A.w = (id, s, l, e, n, q) => Object.assign({ id, s, l, e: typeof e === "string" ? [[s, e]] : e,
+  n: (n || "").split(" ").filter(Boolean).map(x => { const [k, t] = x.split(">"); return { k, t }; }), p: "" }, q || {});
+A.dars = (kalit, d) => {
+  d.k = kalit; d.G = {};
+  d.masala.forEach((m, i) => {
+    m.i = i; m.misol = m.misol || [];
+    m.gap.concat(m.misol).forEach(g => { g.m = i; g.d = kalit; g.W = {}; g.w.forEach(t => { t.g = g.id; g.W[t.id] = t; }); d.G[g.id] = g; });
+  });
+  d.mashq.forEach(x => { x.d = kalit; x.id = kalit + "#" + xesh([x.t, x.g, x.w, x.x, x.l, x.z, x.n, x.a, x.s && x.s[0]].join("|")); });
+  A.DARS[kalit] = d;
+};
+function xesh(s) { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); }
+/* Нишон: "id" ёки "гап:id" */
+A.nishon = (g, t) => { const [a, b] = t.includes(":") ? t.split(":") : [g.id, t]; const G = A.DARS[g.d].G[a]; return G && G.W[b] ? { g: G, w: G.W[b] } : null; };
+
+const yuk = {};
+A.skript = (src, ok, yoq) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = yoq || ok; document.head.append(s); };
+A.yukla = kalit => A.DARS[kalit] ? Promise.resolve(A.DARS[kalit]) : yuk[kalit] || (yuk[kalit] = new Promise((ok, no) => {
+  const [k, d] = kalit.split("/");
+  A.skript("data/" + k + "/" + d.padStart(3, "0") + ".js?v=" + A.V, () => A.DARS[kalit] ? ok(A.DARS[kalit]) : no(kalit), () => { delete yuk[kalit]; no(kalit); });
+}));
+A.royxatlar = () => Promise.all(A.KITOB.map(b => A.ROYXAT[b.k] ? 0 : new Promise(ok => A.skript("data/" + b.k + "/royxat.js?v=" + A.V, ok))));
+A.darslar = k => (A.ROYXAT[k] || []).filter(x => x.d);
+A.tayyor = () => A.KITOB.flatMap(b => A.darslar(b.k).filter(x => x.t).map(x => b.k + "/" + x.d));
+A.hammasi = () => Promise.all(A.tayyor().map(A.yukla));
+A.band = kalit => { const [k, d] = kalit.split("/"); return A.darslar(k).find(x => String(x.d) === d); };
+A.kitob = k => A.KITOB.find(b => b.k === k);
+
+/* ---------- хотира ---------- */
+const HK = "arkitob.v1";
+const S = A.S = { til: "uz", mavzu: "auto", olcham: 30, tezlik: 0.8, h: 1, e: 0, tj: 1, s: {}, m: {}, u: 0 };
+const oqi = j => { try { return JSON.parse(j) || {}; } catch (e) { return {}; } };
+let yangiQ = true, bulutOq = false; /* yangiQ: бу қурилмада ҳали созлама йўқ; bulutOq: булут ўқиб бўлинди */
+function qosh(y, ustun) { /* энг янгиси қолади */
+  ["s", "m"].forEach(q => { for (const k in y[q] || {}) if (!S[q][k] || (y[q][k].t || 0) > (S[q][k].t || 0)) S[q][k] = y[q][k]; });
+  if (ustun || (y.u || 0) >= S.u) for (const k in y) if (k !== "s" && k !== "m") S[k] = y[k];
+}
+try { const j = localStorage.getItem(HK); yangiQ = !j; qosh(oqi(j)); } catch (e) { }
+let bt;
+A.saqla = () => {
+  S.u = Date.now(); const j = JSON.stringify(S);
+  try { localStorage.setItem(HK, j); } catch (e) { }
+  clearTimeout(bt); bt = setTimeout(() => bulut(j), 1500);
+};
+const CS = () => A.tg && A.tg.isVersionAtLeast && A.tg.isVersionAtLeast("6.9") && A.tg.CloudStorage;
+/* Булут: 4000 белгилик бўлаклар. Аввал бўлаклар, охирида сони: ярим ёзилган нусха ўқилмайди */
+const BOLAK = 4000;
+function bulut(j) {
+  const c = CS(); if (!c || !bulutOq) return; /* ўқилмаган булут устига ёзилмайди */
+  const a = j.replace(/[\u0080-\uffff]/g, x => "\\u" + x.charCodeAt(0).toString(16).padStart(4, "0")).match(new RegExp(".{1," + BOLAK + "}", "g")) || [];
+  const nv = (S_nav = S_nav ? 0 : 1) ? "a" : "b"; let q = a.length, xato = 0;
+  a.forEach((x, i) => c.setItem("arkitob_" + nv + i, x, er => { xato += er ? 1 : 0; if (!--q && !xato) c.setItem("arkitob_n", nv + a.length); }));
+}
+let S_nav = 0;
+function buluttan() {
+  const c = CS(); if (!c) return;
+  c.getItem("arkitob_n", (er, n) => {
+    if (er) return; if (!n) { bulutOq = true; return; } S_nav = n[0] === "a" ? 1 : 0;
+    const k = Array.from({ length: +n.slice(1) }, (_, i) => "arkitob_" + n[0] + i);
+    c.getItems(k, (er2, r) => { if (er2) return; qosh(oqi(k.map(x => r[x] || "").join("")), yangiQ); bulutOq = true; A.saqla(); A.korinish(); A.qayta && A.qayta(); });
+  });
+}
+
+/* ---------- Telegram ---------- */
+A.skript("https://telegram.org/js/telegram-web-app.js", () => {
+  const t = window.Telegram && Telegram.WebApp; if (!t || !t.initData) return;
+  A.tg = t; t.ready(); t.expand();
+  t.BackButton.onClick(() => history.back());
+  t.onEvent("themeChanged", A.korinish);
+  A.korinish(); A.tgOrqa && A.tgOrqa(); buluttan();
+}, () => { });
+A.havola = u => { if (A.tg) A.tg.openLink(u); else window.open(u, "_blank", "noopener"); };
+A.titra = ok => { try { A.tg && A.tg.HapticFeedback.notificationOccurred(ok ? "success" : "error"); } catch (e) { } };
+A.korinish = () => {
+  const r = document.documentElement, tun = S.mavzu === "tun" || (S.mavzu === "auto" && (A.tg ? A.tg.colorScheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches));
+  r.dataset.mavzu = tun ? "tun" : "kun"; r.style.setProperty("--ar", S.olcham + "px");
+  r.lang = S.til === "ru" ? "ru" : S.til === "lat" ? "uz-Latn" : "uz-Cyrl";
+  document.title = T(A.NOM.n);
+  if (A.tg) try { const f = getComputedStyle(r).getPropertyValue("--fon").trim(); A.tg.setHeaderColor(f); A.tg.setBackgroundColor(f); } catch (e) { }
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => A.korinish());
+
+/* ---------- тил ---------- */
+const LAT = { а: "a", б: "b", в: "v", г: "g", д: "d", ё: "yo", ж: "j", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "x", ц: "s", ч: "ch", ш: "sh", щ: "sh", ъ: "ʼ", ы: "i", ь: "", э: "e", ю: "yu", я: "ya", ў: "oʻ", қ: "q", ғ: "gʻ", ҳ: "h" };
+A.lat = s => s.replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, (c, i) => {
+  const k = c.toLowerCase(), o = s[i - 1] || " "; let r = LAT[k];
+  if (k === "е") r = /[А-Яа-яЁёЎўҚқҒғҲҳ]/.test(o) && !/[аеёиоуэюяўъьАЕЁИОУЭЮЯЎЪЬ]/.test(o) ? "e" : "ye";
+  if (r === undefined) return c;
+  if (c === k) return r;
+  const kat = /[А-ЯЁЎҚҒҲ]/.test(s[i + 1] || "") ; return kat ? r.toUpperCase() : r.charAt(0).toUpperCase() + r.slice(1);
+});
+const T = A.T = x => x == null ? "" : typeof x === "string" ? x : S.til === "ru" ? x[1] : S.til === "lat" ? A.lat(x[0]) : x[0];
+const esc = A.esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const AR = "\\u0600-\\u06FF";
+const ARQ = new RegExp("[" + AR + "](?:[" + AR + " .…]*[" + AR + "…])?", "g");
+A.ar = (s, c) => `<bdi class="a${c ? " " + c : ""}" dir="rtl" lang="ar">${esc(s)}</bdi>`;
+/* Матн: арабча бўлаклар ажратилади, **қалин**, [манба калити] */
+A.H = (x, manbasiz) => esc(T(x)).split(/(\[[a-z]+_[a-z0-9_]+\])/i).map(b => {
+  const m = /^\[([a-z]+_[a-z0-9_]+)\]$/i.exec(b);
+  if (m) return manbasiz ? "" : A.manbaTugma(m[1]);
+  return b.replace(ARQ, z => `<bdi class="a" dir="rtl" lang="ar">${z}</bdi>`).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+}).join("");
+A.manbaTugma = k => { const q = A.MN[k], b = A.MK[q.k]; return `<button class="mnb" data-manba="${k}">${esc(T(b.q))}, ${q.b}</button>`; };
+
+const HAR = /[\u064B-\u0652\u0670\u0640]/g;
+A.yalang = s => s.replace(/\u0671/g, "ا").replace(HAR, "");
+/* Қидирув ва жавоб солиштириш учун */
+A.tekis = s => A.yalang(s).replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/[ؤ]/g, "و").replace(/ئ/g, "ي").replace(/[^\u0621-\u064A ]/g, " ").replace(/ +/g, " ").trim();
+A.kir = s => s.toLowerCase().replace(/ҳ/g, "х").replace(/қ/g, "к").replace(/ғ/g, "г").replace(/ў/g, "у").replace(/ё/g, "е").replace(/[ʻʼ'‘’`ъь]/g, "");
+
+/* Арабчани кирилл ёзувида ўқиш (карточкада) */
+const UN = { ب: "б", ت: "т", ث: "с", ج: "ж", ح: "ҳ", خ: "х", د: "д", ذ: "з", ر: "р", ز: "з", س: "с", ش: "ш", ص: "с", ض: "з", ط: "т", ظ: "з", ع: "ъ", غ: "ғ", ف: "ф", ق: "қ", ك: "к", ل: "л", م: "м", ن: "н", ه: "ҳ", و: "в", ي: "й", ة: "т" };
+const UNR = { ج: "дж", ح: "х", ض: "д", غ: "г", ق: "к", ه: "х" };
+A.oqil = a => {
+  const ru = S.til === "ru", O = ru ? "а" : "о", h = c => (ru && UNR[c]) || UN[c]; let r = "";
+  if (/^الله/.test(A.yalang(a))) return ru ? "Аллах" : T(["Аллоҳ", ""]);
+  let s = a, bosh = "";
+  if (/^ال(?![\u064B-\u0651])/.test(s)) { const q = s.slice(2).replace(/^\u0652/, ""), m = /^(.)([\u064B-\u0652]*)/.exec(q), sh = m[2].includes("\u0651"); bosh = "а" + (sh ? h(q[0]) : "л") + "-"; s = m[1] + m[2].replace("\u0651", "") + q.slice(m[0].length); }
+  const L = [...s];
+  for (let i = 0; i < L.length; i++) {
+    const c = L[i]; let j = i + 1, m = ""; while (j < L.length && /[\u064B-\u0652\u0670]/.test(L[j])) m += L[j++];
+    const old = i ? r : "", v = m.replace("\u0651", "").replace("\u0652", ""), ik = m.includes("\u0651");
+    const V = { "\u064E": "а", "\u0650": "и", "\u064F": "у", "\u064B": "ан", "\u064D": "ин", "\u064C": "ун", "\u0670": O };
+    const uv = [...v].map(x => V[x] || "").join("").replace("а" + O, O);
+    if (c === "آ") r += O;
+    else if (c === "ا" || c === "ى") { if (!i) r += uv || (/^ال/.test(s) ? "а" : "и"); else if (!v) { if (/ан$/.test(old)) { } else r = old.replace(/а$/, "") + O; } else r += uv; }
+    else if (/[ءأإؤئ]/.test(c)) r += (i ? "ъ" : "") + uv;
+    else if (c === "و" && !m && /у$/.test(old)) { }
+    else r += h(c) + (ik ? h(c) : "") + uv;
+    i = j - 1;
+  }
+  r = bosh + r; return S.til === "lat" ? A.lat(r) : r;
+};
+
+/* ---------- DOM ---------- */
+A.$ = (s, r) => (r || document).querySelector(s);
+A.$$ = (s, r) => [...(r || document).querySelectorAll(s)];
+A.el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+A.aral = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let xt; A.xabar = x => { A.$$(".xabar").forEach(e => e.remove()); const e = A.el(`<div class="xabar" role="status">${A.H(x)}</div>`); document.body.append(e); clearTimeout(xt); xt = setTimeout(() => e.remove(), 3200); };
+A.kun = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
+
+/* ---------- тинглаш ---------- */
+const SS = window.speechSynthesis;
+A.ayt = (s, tugadi) => {
+  if (!SS) { A.xabar(["Бу қурилмада овоз йўқ.", "На этом устройстве нет озвучивания."]); return false; }
+  const ov = SS.getVoices(), v = ov.find(x => /^ar/i.test(x.lang));
+  if (ov.length && !v) { A.xabar(["Қурилмада арабча овоз ўрнатилмаган.", "На устройстве не установлен арабский голос."]); return false; }
+  SS.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = "ar-SA"; if (v) u.voice = v; u.rate = S.tezlik; u.onend = tugadi || null; SS.speak(u); return true;
+};
+A.jim = () => SS && SS.cancel();
+
+/* ---------- нусха текшируви ---------- */
+A.nusxa = ochilish => A.skript("nusxa.js?t=" + Date.now(), () => {
+  const n = window.AK_NUSXA; if (!n || n === A.V) return;
+  let bor = null; try { bor = sessionStorage.getItem("arkitob_v"); } catch (e) { bor = n; }
+  const yangila = () => { try { sessionStorage.setItem("arkitob_v", n); } catch (e) { } const u = new URL(location.href); u.searchParams.set("v", n); location.replace(u); };
+  if (ochilish && bor !== n) return yangila();
+  if (!A.$(".yangi")) { const b = A.el(`<button class="yangi">${T(A.Z.yangila)}</button>`); b.onclick = yangila; document.body.append(b); }
+}, () => { });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) A.nusxa(false); else A.jim(); });
+
+/* ---------- интерфейс сўзлари ---------- */
+A.Z = {
+  matn: ["Матн", "Текст"], lugat: ["Луғат", "Словарь"], mashqlar: ["Машқлар", "Упражнения"],
+  tingla: ["Тинглаш", "Слушать"], harakat: ["Ҳаракат", "Огласовка"], irob: ["Эъроб", "Иъраб"], tarjima: ["Таржима", "Перевод"],
+  qayd: ["Таъриф қайдлари", "Условия определения"], misol: ["Мисоллар эъроби билан", "Примеры с иърабом"], ixtilof: ["Ихтилоф: ким нима деган", "Разногласие: кто что сказал"], chuqur: ["Чуқурроқ", "Подробнее"], jadval: ["Жадвал", "Таблица"],
+  tahlil: ["Таҳлил: жумлалар ва ўрни", "Разбор: предложения и их место"], farq: ["Китобдан фарқлар", "Отличия от книги"], boglik: ["Боғлиқ дарслар", "Связанные уроки"],
+  mano: ["Маъно", "Значение"], nahv: ["Наҳв", "Нахв"], sarf: ["Сарф", "Сарф"],
+  koplik: ["Кўплиги", "Множ. число"], oqilish: ["Ўқилиши", "Чтение"], uzakdosh: ["Шу ўзакдан", "Того же корня"], uchraydi: ["Матнда учрайди", "Встречается в тексте"], matnda: ["Матндаги шакли", "Форма в тексте"],
+  uzak: ["Ўзак", "Корень"], vazn: ["Вазн", "Модель"], turi: ["Тури", "Вид"], yasal: ["Ясалиши", "Образование"], tus: ["Тусланиши", "Спряжение"], mozi: ["Мозий", "Прошедшее"], muz: ["Музореъ", "Мудариъ"], amr: ["Амр", "Повеление"],
+  jumla: ["Жумланинг ўрни", "Место предложения"], ikk: ["Бошқача эъроби", "Другой вариант иъраба"], bog: ["Боғланиш", "Связи"], qoida: ["Қоидаси", "Правило"], izoh: ["Изоҳ", "Пояснение"],
+  mahzuf: ["маҳзуф: матнда айтилмаган", "опущено: в тексте не названо"], yashirin: ["яширин замир", "скрытое местоимение"],
+  kitobda: ["Китобда", "В книге"], ilovada: ["Иловада", "В приложении"], sabab: ["Сабаби", "Причина"],
+  manba: ["Манба", "Источник"], och: ["Саҳифани очиш", "Открыть страницу"], yop: ["Ёпиш", "Закрыть"], orqa: ["Орқага", "Назад"],
+  yoq: ["китобда йўқ", "нет в книге"], tekshir: ["Текшириш", "Проверить"], keyin: ["Кейингиси", "Далее"], togri: ["Тўғри", "Верно"], xato: ["Нотўғри", "Неверно"], javob: ["Жавоб", "Ответ"], ochir: ["Ўчириш", "Стереть"],
+  tayyorlan: ["ҳали тайёр эмас", "ещё не готов"], davom: ["Давом эттириш", "Продолжить"], boshla: ["Бошлаш", "Начать"],
+  takror: ["Сўз такрорлаш", "Повторение слов"], sinov: ["Синовлар", "Тесты"], xatolar: ["Хатолар таҳлили", "Разбор ошибок"], qidir: ["Қидириш", "Поиск"], sozlama: ["Созлама", "Настройки"],
+  til: ["Тил", "Язык"], mavzu: ["Мавзу", "Тема"], kun: ["Кундузги", "Светлая"], tun: ["Тунги", "Тёмная"], auto: ["Қурилмадагидек", "Как на устройстве"], olcham: ["Арабча ҳарф ўлчами", "Размер арабского шрифта"], tezlik: ["Ўқиш тезлиги", "Скорость чтения"],
+  yangila: ["Янги нусха чиқди. Янгилаш", "Вышла новая версия. Обновить"], raf: ["рафъ", "раф"], nasb: ["насб", "насб"], jarr: ["жарр", "джарр"], jazm: ["жазм", "джазм"],
+};
+A.z = k => T(A.Z[k]);
+A.darsN = d => T([`${d}-дарс`, `урок ${d}`]); A.betN = b => T([`${b}-бет`, `с. ${b}`]);
+})();
