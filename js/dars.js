@@ -11,7 +11,7 @@ A.holat = e => { for (const k of e.split("+")) if (A.IR[k].h) return A.IR[k].h; 
 A.soz = (t, g) => {
   const h = A.holat(A.asos(t)[1]);
   return `<span class="s${t.mz ? " mz" : ""}" role="button" tabindex="0" data-g="${g.id}" data-s="${t.id}" data-d="${g.d}"${h ? ` data-h="${h}"` : ""}>${esc(t.s)}</span>` +
-    (t.f != null ? `<button class="yul" data-farq="${t.f}" aria-label="${esc(z("farq"))}">✱</button>` : "") + (t.p ? `<span class="tb">${t.p}</span>` : "") + " ";
+    (t.p ? `<span class="tb">${t.p}</span>` : "") + (t.f != null ? `<button class="yul" data-farq="${t.f}" aria-label="${esc(z("farq"))}">✱</button>` : "") + " ";
 };
 A.gap = (g, c) => `<p class="ar${c ? " " + c : ""}" dir="rtl" lang="ar" data-gap="${g.id}">${g.w.map(t => A.soz(t, g)).join("")}</p>`;
 
@@ -34,7 +34,7 @@ function masala(m, d) {
 }
 const tahlil = d => d.masala.map(m => `<h3>${m.i + 1}. ${H(m.n)}</h3><ul class="th">${m.gap.map(g => g.j.map(j => `<li><p dir="rtl" lang="ar">${esc(j[0])}</p><p dir="rtl" lang="ar">${esc(A.JM[j[1]].a)}</p><p>${H(A.JM[j[1]].t)}</p></li>`).join("")).join("")}</ul>`).join("");
 const boglik = d => `<ul class="bg">${d.boglik.map(k => { const b = A.band(k); return b ? `<li>${A.darsHavola(k)}</li>` : ""; }).join("")}</ul>`;
-A.darsHavola = k => { const b = A.band(k); if (!b) return ""; const kt = A.kitob(k.split("/")[0]); return b.t ? `<button class="hv" data-dars="${k}">${b.d}. ${H(b.n)}</button>` : `<span class="hvy">${H(kt.qi)}, ${A.darsN(b.d)}: ${H(b.n)} <i>(${z("tayyorlan")})</i></span>`; };
+A.darsHavola = k => { const b = A.band(k); if (!b) return ""; const kt = A.kitob(k.split("/")[0]); return b.t ? `<button class="hv" data-dars="${k}">${H(kt.qi)}, ${A.darsN(b.d)}: ${H(b.n)}</button>` : `<span class="hvy">${H(kt.qi)}, ${A.darsN(b.d)}: ${H(b.n)} <i>(${z("tayyorlan")})</i></span>`; };
 
 /* Дарс сўзлари: луғат калитлари матндаги тартибда */
 A.sozlari = d => { const k = []; d.masala.forEach(m => m.gap.concat(m.misol).forEach(g => g.w.forEach(t => { if (!t.mz && t.l && !k.includes(t.l)) k.push(t.l); }))); return k; };

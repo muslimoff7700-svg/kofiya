@@ -27,9 +27,9 @@ const xato = []; const X = s => { xato.push(s); };
       if (til === "uz" && sur) await p.screenshot({ path: path.join(sur, "uz-toliq.png"), fullPage: true });
       const bosh = await p.evaluate(() => document.querySelector("#sahifa").innerText.match(/undefined|\[object|NaN|\*\*|\[[a-z]+_/)); if (bosh) X("нотўғри матн: " + bosh[0]);
       /* ҳар сўз карточкаси, ҳамма варағи */
-      const n = await p.evaluate(async til => { const y = [], kut = () => new Promise(o => addEventListener("popstate", o, { once: true })); let n = 0;
-        for (const d of Object.values(AK.DARS)) for (const g of Object.values(d.G)) for (const t of g.w) { const q = AK.kartochka(g, t, null, "nahv"); n++; for (const b of q.querySelectorAll(".vr button")) { b.click(); const s = q.querySelector(".ki").innerText; if (!s.trim() || /undefined|NaN|\[object/.test(s)) y.push(d.k + " " + g.id + ":" + t.id + " " + b.dataset.v); const v = q.querySelector(".vq"); if (v.scrollWidth > v.clientWidth) y.push("энли: " + g.id + ":" + t.id + " " + b.dataset.v); if (b.dataset.v === "nahv") { const c = q.querySelector(".cz"); if (c && JSON.parse(c.dataset.uz).length * 2 !== c.querySelectorAll("path").length) y.push("стрелка: " + g.id + ":" + t.id); } } const w = kut(); history.back(); await w; }
-        return [n, y]; }, til); kart += n[0]; n[1].forEach(X);
+      const n = await p.evaluate(async ([til, k]) => { const y = [], kut = () => new Promise(o => addEventListener("popstate", o, { once: true })); let n = 0;
+        for (const d of [AK.DARS[k]]) for (const g of Object.values(d.G)) for (const t of g.w) { const q = AK.kartochka(g, t, null, "nahv"); n++; for (const b of q.querySelectorAll(".vr button")) { b.click(); const s = q.querySelector(".ki").innerText; if (!s.trim() || /undefined|NaN|\[object/.test(s)) y.push(d.k + " " + g.id + ":" + t.id + " " + b.dataset.v); const v = q.querySelector(".vq"); if (v.scrollWidth > v.clientWidth) y.push("энли: " + g.id + ":" + t.id + " " + b.dataset.v); if (b.dataset.v === "nahv") { const c = q.querySelector(".cz"); if (c && JSON.parse(c.dataset.uz).length * 2 !== c.querySelectorAll("path").length) y.push("стрелка: " + g.id + ":" + t.id); } } const w = kut(); history.back(); await w; }
+        return [n, y]; }, [til, k]); kart += n[0]; n[1].forEach(X);
       await p.evaluate(() => scrollTo(0, 0));
       /* режимлар */
       for (const o of ["h", "e", "tj"]) { await p.click(`[data-o=${o}]`); await ens(p, "режим " + o); } if (til === "uz") { const y = await p.textContent(".asl .s:not(.mz)"); if (/[\u064B-\u0652]/.test(y)) X("ҳаракат яширилмади"); await p.click(".asl .s:not(.mz)"); if (await p.$(".qop")) X("биринчи босиш карточка очди"); await p.click(".asl .s:not(.mz)"); if (!await p.$(".qop")) X("иккинчи босиш карточка очмади"); await p.goBack(); }
@@ -38,9 +38,9 @@ const xato = []; const X = s => { xato.push(s); };
       await p.click("[data-v=lugat]"); await ens(p, "луғат"); await kichik(p, "луғат"); await surat(p, til + "-lugat"); await p.click(".lq"); await p.waitForSelector(".qop"); await p.goBack(); if (await p.$(".qop")) X("варақ ёпилмади"); if (!await p.$(".lg")) X("орқага: варақ ўрни йўқолди");
       await p.click("[data-v=mashqlar]"); await ens(p, "машқлар"); await kichik(p, "машқлар"); await surat(p, til + "-mashqlar");
       /* ҳар машқ: тўғри жавоб қабул қилинади, нотўғрисида сабаб чиқади */
-      const m = await p.evaluate(async () => { const y = []; let n = 0; const j = document.createElement("div"); document.querySelector("#sahifa").append(j);
+      const m = await p.evaluate(async k => { const y = []; let n = 0; const j = document.createElement("div"); document.querySelector("#sahifa").append(j);
         const TX = s => s.replace(/\s+/g, " ").trim();
-        for (const d of Object.values(AK.DARS)) for (const x of d.mashq) for (const togri of [1, 0]) { n++; AK.mashq(x, j, () => { }); const $$ = s => [...j.querySelectorAll(s)], nom = d.k + " " + x.t + " " + (x.g || x.l || (x.s && x.s[0]) || ""); if (/undefined|NaN/.test(j.innerText)) y.push("матн: " + nom);
+        for (const d of [AK.DARS[k]]) for (const x of d.mashq) for (const togri of [1, 0]) { n++; AK.mashq(x, j, () => { }); const $$ = s => [...j.querySelectorAll(s)], nom = d.k + " " + x.t + " " + (x.g || x.l || (x.s && x.s[0]) || ""); if (/undefined|NaN/.test(j.innerText)) y.push("матн: " + nom);
           if (document.documentElement.scrollWidth > innerWidth) y.push("энли: " + nom);
           if (["var", "tus", "yod", "davom"].includes(x.t)) { const b = $$(".vt button"); b.find(e => (e._s === 1) === !!togri).click(); }
           else if (x.t === "omil") $$(".bos button").find(e => !e.disabled && x.x.includes(e.dataset.w) === !!togri).click();
@@ -49,7 +49,7 @@ const xato = []; const X = s => { xato.push(s); };
           else if (x.t === "tart") { const w = togri ? x.w.slice() : x.w.slice().reverse(); w.forEach(s => $$(".tdq button").find(b => TX(b.textContent) === s).click()); $$(".td > .tm")[0].click(); }
           else if (x.t === "har") { const a = (togri ? x.a[x.a.length - 1] : x.a[0]).match(/[\u0621-\u064A][\u064B-\u0652\u0670]*/g); a.forEach((b, i) => { $$(".hrs button")[i].click(); [...b.slice(1)].filter(c => c !== "\u0651").concat(b.includes("\u0651") ? ["\u0651"] : []).forEach(c => { $$(".hrs button")[i].click(); $$(".hrk button").find(e => e.dataset.c === (togri ? c : "\u0652")).click(); }); }); $$(".hr > .tm")[0].click(); }
           const r = j.querySelector(".mqn"); if (!r.classList.contains(togri ? "tg" : "xt")) y.push((togri ? "тўғри жавоб қабул қилинмади: " : "нотўғри жавоб ўтиб кетди: ") + nom); else if (!togri && !r.querySelector("p")) y.push("сабаб йўқ: " + nom); if (/undefined|NaN/.test(r.innerText)) y.push("изоҳ матни: " + nom); }
-        j.remove(); return [n, y]; }); mq += m[0]; m[1].forEach(X);
+        j.remove(); return [n, y]; }, k); mq += m[0]; m[1].forEach(X);
     }
     /* қолган саҳифалар */
     for (const s of ["takror", "sinov", "xato", "qidiruv"]) { await p.evaluate(s => AK.hammasi().then(() => AK.bor(s, {})), s); await p.waitForTimeout(60); await ens(p, s); await kichik(p, s); if (til !== "lat") await surat(p, til + "-" + s); }
