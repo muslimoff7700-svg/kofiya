@@ -86,7 +86,7 @@ function oyin(joy, sarl, r) {
   let i = 0, tg = 0; const kor = () => {
     joy.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button><div><p class="ust">${Math.min(i + 1, r.length)} / ${r.length}</p><h1>${sarl}</h1></div></header><div class="yl"><i style="width:${100 * i / r.length}%"></i></div><div class="mj"></div>`;
     const mj = $(".mj", joy);
-    if (i >= r.length) { mj.innerHTML = `<div class="nt"><p class="ntr">${tg} / ${r.length}</p><p>${T(["тўғри жавоб", "верных ответов"])}</p><button class="tm">${z("orqa")}</button></div>`; $(".tm", mj).onclick = () => history.back(); return; }
+    if (i >= r.length) { mj.innerHTML = `<div class="nt"><p class="ntr">${tg} / ${r.length}</p><p>${T(["тўғри жавоб", "верных ответов"])}</p><button class="tm">${z("orqa")}</button></div>`; $(".tm", mj).onclick = () => A.orqaga(); return; }
     A.mashq(r[i], mj, ok => { tg += ok ? 1 : 0; i++; kor(); scrollTo(0, 0); });
   }; kor();
 }

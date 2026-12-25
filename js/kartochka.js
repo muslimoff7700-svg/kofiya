@@ -5,7 +5,7 @@ const A = AK, S = A.S, { $, $$, el, H, T, z, ar, esc } = A;
 
 A.varaq = (html, c) => { /* ёзувни қайтаради; ёпиш app.js даги тарих орқали */
   const p = el(`<div class="qop"><div class="vq ${c || ""}" role="dialog" aria-modal="true" tabindex="-1"><button class="yq" aria-label="${z("yop")}">×</button><div class="vi">${html}</div></div></div>`);
-  p.onclick = e => { if (e.target === p) history.back(); }; $(".yq", p).onclick = () => history.back();
+  p.onclick = e => { if (e.target === p) A.orqaga(); }; $(".yq", p).onclick = () => A.orqaga();
   document.body.append(p); document.body.classList.add("qulf"); A.kir_varaq(p); $(".vq", p).focus({ preventScroll: true }); return p;
 };
 A.manbaOch = k => { const q = A.MN[k], b = A.MK[q.k];

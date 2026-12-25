@@ -73,7 +73,7 @@ function buluttan() {
 A.skript("https://telegram.org/js/telegram-web-app.js", () => {
   const t = window.Telegram && Telegram.WebApp; if (!t || !t.initData) return;
   A.tg = t; t.ready(); t.expand();
-  t.BackButton.onClick(() => history.back());
+  t.BackButton.onClick(() => A.orqaga());
   t.onEvent("themeChanged", A.korinish);
   A.korinish(); A.tgOrqa && A.tgOrqa(); buluttan();
 }, () => { });
