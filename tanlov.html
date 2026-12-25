@@ -42,14 +42,19 @@ summary:focus-visible, .dars:focus-visible { outline: 2px solid var(--red); outl
 <main><h1>Дарслар</h1><div id="royxat"></div></main>
 <script>
 /* tayyor: false бўлса, тугма босилмайди ва «тез кунда» деб туради.
-   Бир нечта видеоли қисм: url ўрнига darslar: [{ nom: "1-дарс", url: "https://t.me/канал/рақам?single" }, …] */
+   Бир нечта видеоли қисм: url ўрнига darslar: [{ nom: "1-дарс, қоида", url: "https://t.me/канал/рақам?single" }, …] */
 const BOLIMLAR = [
   { nom: "Китоблар", royxat: [
     { ar: "مَبْدَأُ الْقِرَاءَةِ", nom: "Мабдаъул қироат", izoh: "Ўқиш китоби", url: "https://muslimoff7700-svg.github.io/Qiroat/", tayyor: true },
     { ar: "الْكَافِيَةُ", nom: "ал-Кофия", izoh: "Наҳв матни, Ибн ал-Ҳожиб", url: "https://muslimoff7700-svg.github.io/kofiya/", tayyor: true },
   ] },
   { nom: "Видеодарслар", royxat: [
-    { nom: "Мабдаъул қироат 1", izoh: "", url: "", tayyor: false },
+    { nom: "Мабдаъул қироат 1", tayyor: true, darslar: [
+      { nom: "1-дарс, қоида", url: "https://t.me/mabdaulqiroat111/22?single" },
+      { nom: "1-дарс, эъроб", url: "https://t.me/mabdaulqiroat111/23?single" },
+      { nom: "2-дарс, қоида", url: "https://t.me/mabdaulqiroat111/24?single" },
+      { nom: "2-дарс, эъроб", url: "https://t.me/mabdaulqiroat111/25?single" },
+    ] },
     { nom: "Мабдаъул қироат 2", izoh: "", url: "", tayyor: false },
     { nom: "Мабдаъул қироат 3", izoh: "", url: "", tayyor: false },
     { nom: "Мабдаун наҳв", izoh: "", url: "", tayyor: false },
@@ -72,7 +77,7 @@ mavzu();
 if (TG) { try { TG.ready(); TG.expand(); if (TG.isVersionAtLeast("6.1")) TG.BackButton.hide(); TG.onEvent("themeChanged", mavzu); } catch (e) {} }
 
 function tugma(k) {
-  if (k.tayyor && k.darslar) return `<details class="kitob"><summary class="qator"><span class="nom">${k.nom}</span><span class="izoh">${k.darslar.length} та дарс</span></summary>${k.darslar.map((d) => `<a class="dars" href="${d.url}">${d.nom}</a>`).join("")}</details>`;
+  if (k.tayyor && k.darslar) return `<details class="kitob"><summary class="qator"><span class="nom">${k.nom}</span><span class="izoh">${k.darslar.length} та видео</span></summary>${k.darslar.map((d) => `<a class="dars" href="${d.url}">${d.nom}</a>`).join("")}</details>`;
   const izoh = [k.izoh, k.tayyor ? "" : "тез кунда"].filter(Boolean).join(" · ");
   const ich = (k.ar ? `<span class="ar" dir="rtl" lang="ar">${k.ar}</span>` : "") + `<span class="nom">${k.nom}</span>` + (izoh ? `<span class="izoh">${izoh}</span>` : "");
   const sinf = "kitob" + (k.ar ? "" : " qator");
