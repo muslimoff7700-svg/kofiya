@@ -11,7 +11,7 @@ A.holat = e => { for (const k of e.split("+")) if (A.IR[k].h) return A.IR[k].h; 
 A.soz = (t, g) => {
   const h = A.holat(A.asos(t)[1]);
   return `<span class="s${t.mz ? " mz" : ""}" role="button" tabindex="0" data-g="${g.id}" data-s="${t.id}" data-d="${g.d}"${h ? ` data-h="${h}"` : ""}>${esc(t.s)}</span>` +
-    (t.f != null ? `<button class="yul" data-farq="${t.f}" aria-label="${esc(z("farq"))}">✱</button>` : "") + (t.p ? `<span class="tb">${t.p}</span>` : "") + " ";
+    (t.p ? `<span class="tb">${t.p}</span>` : "") + (t.f != null ? `<button class="yul" data-farq="${t.f}" aria-label="${esc(z("farq"))}">✱</button>` : "") + " ";
 };
 A.gap = (g, c) => `<p class="ar${c ? " " + c : ""}" dir="rtl" lang="ar" data-gap="${g.id}">${g.w.map(t => A.soz(t, g)).join("")}</p>`;
 
