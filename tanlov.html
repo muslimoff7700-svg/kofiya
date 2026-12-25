@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Китоблар</title>
+<!-- Ботнинг меню тугмаси шу саҳифани очади. Янги китоб: пастдаги KITOBLAR га бир қатор. -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --bg: #ffffff; --ink: #17140f; --mut: #6a645b; --line: #e6e1d8; --panel: #f7f5f1; --red: #b0122d; }
+:root[data-theme=dark] { color-scheme: dark; --bg: #141416; --ink: #ece7df; --mut: #a39d93; --line: #2c2c31; --panel: #1c1c20; --red: #ff8b97; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Noto Sans", system-ui, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 16px 40px; }
+h1 { margin: 0 0 16px; font: 600 24px/1.3 "Noto Serif", Georgia, serif; color: var(--red); }
+.kitob { display: block; margin: 0 0 12px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: inherit; text-decoration: none; }
+a.kitob:active { border-color: var(--red); }
+a.kitob:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.ar { display: block; font: 700 30px/1.7 Amiri, serif; text-align: right; unicode-bidi: isolate; }
+.nom { display: block; font-weight: 600; font-size: 18px; }
+.izoh { display: block; color: var(--mut); font-size: 14px; }
+.kutish .ar, .kutish .nom { color: var(--mut); }
+</style>
+</head>
+<body>
+<main><h1>Китоблар</h1><div id="royxat"></div></main>
+<script>
+/* tayyor: false бўлса, тугма босилмайди ва «тез кунда» деб туради */
+const KITOBLAR = [
+  { ar: "مَبْدَأُ الْقِرَاءَةِ", nom: "Мабдаъул қироат", izoh: "Ўқиш китоби", url: "https://muslimoff7700-svg.github.io/Qiroat/", tayyor: true },
+  { ar: "الْكَافِيَةُ", nom: "ал-Кофия", izoh: "Наҳв матни, Ибн ал-Ҳожиб", url: "https://muslimoff7700-svg.github.io/kofiya/", tayyor: false },
+];
+
+const TG = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.platform !== "unknown" ? window.Telegram.WebApp : null;
+/* Telegram маълумоти (#tgWebAppData…) китоб иловасига ҳам ўтсин: у ботдан тўғридан-тўғри очилгандек ишлайди */
+const TG_HASH = /tgWebApp/.test(location.hash) ? location.hash : "";
+
+function mavzu() {
+  const tun = TG ? TG.colorScheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = tun ? "dark" : "light";
+  try { const c = tun ? "#141416" : "#ffffff"; if (TG && TG.isVersionAtLeast("6.1")) { TG.setHeaderColor(c); TG.setBackgroundColor(c); } } catch (e) {}
+}
+mavzu();
+if (TG) { try { TG.ready(); TG.expand(); TG.onEvent("themeChanged", mavzu); } catch (e) {} }
+
+document.getElementById("royxat").innerHTML = KITOBLAR.map((k) => {
+  const ich = `<span class="ar" dir="rtl" lang="ar">${k.ar}</span><span class="nom">${k.nom}</span><span class="izoh">${k.izoh}${k.tayyor ? "" : " · тез кунда"}</span>`;
+  return k.tayyor ? `<a class="kitob" href="${k.url}${TG_HASH}">${ich}</a>` : `<div class="kitob kutish" aria-disabled="true">${ich}</div>`;
+}).join("");
+</script>
+</body>
+</html>
