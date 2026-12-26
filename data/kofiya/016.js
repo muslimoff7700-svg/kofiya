@@ -15,7 +15,7 @@ AK.dars("kofiya/16", {
       w("y", "هُوَ", "huwa", "y_fo", "fo>yubayyinu rj>ma", { j: 1, mz: 2 }),
       w("haya", "هَيْئَةَ", "haya", "mf+n1+muz", "mf>yubayyinu", { j: 1 }),
       w("foil", "الْفَاعِلِ", "foil", "mi+j1", "mi>haya", { j: 1 }),
-      w("av", "أَوِ", "av", "av", "", { j: 1 }),
+      w("av", "أَوِ", "av", "avk", "", { j: 1 }),
       w("maful", "الْمَفْعُولِ", "maful", "mt_j+j1", "mt>foil", { j: 1 }),
       w("bihi", "بِهِ", "bi", [["بِ", "bi"], ["هِ", "z_jk"]], "jr>maful nf>maful rj>maful", { j: 1 }),
       w("lafz", "لَفْظًا", "lafz", "tm+n1", "tm>foil", { j: 1 }),
