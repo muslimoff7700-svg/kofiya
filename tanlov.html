@@ -47,6 +47,20 @@ const BOLIMLAR = [
   ] },
 ];
 
+/* Янгиланиш: Telegram бу саҳифани хотирасидан (10 дақиқагача ёки узоқроқ) эски ҳолида кўрсатиши мумкин.
+   Сайтдагиси янгироқ бўлса, бир марта қайта очилади. Фондан қайтганда ҳам текширилади (манзилдаги # сақланади). */
+function yangila() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then((r) => {
+    const lm = r.ok ? Date.parse(r.headers.get("last-modified") || "") : 0;
+    if (!lm || lm <= Date.parse(document.lastModified) + 2000 || sessionStorage.getItem("arkitob_t") === String(lm)) return;
+    sessionStorage.setItem("arkitob_t", lm);
+    return fetch(location.pathname, { cache: "reload" }).then(() => location.reload());
+  }).catch(() => {});
+}
+yangila();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) yangila(); });
+
 const TG = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.platform !== "unknown" ? window.Telegram.WebApp : null;
 /* Telegram маълумоти (#tgWebAppData…) китоб иловасига ҳам ўтсин: у ботдан тўғридан-тўғри очилгандек ишлайди.
    Бегона сайтга (YouTube, канал) берилмайди: унда ўқувчининг Telegram маълумоти бор. */
