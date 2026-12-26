@@ -38,7 +38,11 @@ Object.values(A.DARS).forEach(d => kez(oddiy(d), d.k));
   for (const k in A.Z) if (!A.Z[k][2]) X("қирғизчаси йўқ (A.Z):", k);
   fs.readdirSync(path.join(R, "js")).forEach(f => (fs.readFileSync(path.join(R, "js", f), "utf8").match(/\b(?:T|A\.xabar)\(\["(?:[^"\\]|\\.)*", "(?:[^"\\]|\\.)*"\]\)/g) || []).forEach(m => X("қирғизчаси йўқ:", "js/" + f, m)));
   for (const til in A.TIL_DARS) {
-    yukla(`til/${til}/umumiy.js`); A.TIL_DARS[til].forEach(k => { const [b, d] = k.split("/"); yukla(`til/${til}/${b}/${d.padStart(3, "0")}.js`); });
+    /* дарс ёлғиз очилганда фақат umumiy.js ва ўз файли юкланади: бошқа дарснинг файлидаги матн унда чиқмайди */
+    yukla(`til/${til}/umumiy.js`); const UM = new Set(Object.keys(A.TJ)), OZ = {};
+    A.TIL_DARS[til].forEach(k => { const [b, d] = k.split("/"), bor = A.tj; OZ[k] = new Set(); A.tj = o => { Object.keys(o).forEach(s => OZ[k].add(s)); bor(o); }; yukla(`til/${til}/${b}/${d.padStart(3, "0")}.js`); A.tj = bor; });
+    [A.LG, A.IR, A.BG, A.JM, A.TUR, A.MK, A.MN, A.ROYXAT, A.MAVZU, A.KITOB, A.NOM].forEach(o => yig(o, s => { if (A.TJ[s] && !UM.has(s)) X("умумий матн, umumiy.js га кўчиринг (" + til + "):", s); }));
+    A.TIL_DARS[til].forEach(k => yig({ ...A.DARS[k], G: 0 }, s => { if (A.TJ[s] && !UM.has(s) && !OZ[k].has(s)) X("бошқа дарснинг файлида, umumiy.js га кўчиринг (" + k + "):", s); }));
     const kerak = new Set(), Q = o => yig(o, s => kerak.add(s)); [A.NOM, A.MAVZU, A.KITOB, A.ROYXAT, A.TUR].forEach(Q);
     A.TIL_DARS[til].forEach(k => { const d = A.DARS[k], lg = new Set(), bg = new Set(["rj"]), ir = p => p.split("+").forEach(e => { Q(A.IR[e]); lg.add(A.IR[e].l); }); Q({ ...d, G: 0 });
       Object.values(d.G).forEach(g => { g.j.forEach(j => Q(A.JM[j[1]])); g.w.forEach(t => { lg.add(t.l); t.e.forEach(p => ir(p[1])); t.n.forEach(n => bg.add(n.k)); (t.ikk || []).forEach(i => { ir(i.e); if (i.n) bg.add(i.n.split(">")[0]); }); }); });
