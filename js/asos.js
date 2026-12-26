@@ -23,10 +23,17 @@ A.nishon = (g, t) => { const [a, b] = t.includes(":") ? t.split(":") : [g.id, t]
 
 const yuk = {};
 A.skript = (src, ok, yoq) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = yoq || ok; document.head.append(s); };
-A.yukla = kalit => A.DARS[kalit] ? Promise.resolve(A.DARS[kalit]) : yuk[kalit] || (yuk[kalit] = new Promise((ok, no) => {
+const darsYukla = kalit => A.DARS[kalit] ? Promise.resolve(A.DARS[kalit]) : yuk[kalit] || (yuk[kalit] = new Promise((ok, no) => {
   const [k, d] = kalit.split("/");
   A.skript("data/" + k + "/" + d.padStart(3, "0") + ".js?v=" + A.V, () => A.DARS[kalit] ? ok(A.DARS[kalit]) : no(kalit), () => { delete yuk[kalit]; no(kalit); });
 }));
+/* Қирғизча: til/ky/umumiy.js ва дарсники. Калит — ўзбекча матннинг ўзи (A.TJ) */
+A.TJ = {}; A.tj = o => { Object.assign(A.TJ, o); };
+const tjY = {}, tjFayl = f => tjY[f] || (tjY[f] = new Promise(ok => A.skript("til/" + f + ".js?v=" + A.V, () => ok(), () => { tjY[f] = null; ok(); })));
+/* Дарс шу тилда борми: йўқ бўлса, ўзбекча чиқади */
+A.tilBor = kalit => !A.TIL_DARS[S.til] || A.TIL_DARS[S.til].includes(kalit);
+A.tilYukla = kalit => { const t = S.til; return !A.TIL_DARS[t] ? Promise.resolve() : Promise.all([tjFayl(t + "/umumiy")].concat((kalit ? [kalit] : Object.keys(A.DARS)).filter(A.tilBor).map(k => { const [b, d] = k.split("/"); return tjFayl(t + "/" + b + "/" + d.padStart(3, "0")); }))); };
+A.yukla = kalit => Promise.all([darsYukla(kalit), A.tilYukla(kalit)]).then(r => r[0]);
 A.royxatlar = () => Promise.all(A.KITOB.map(b => A.ROYXAT[b.k] ? 0 : new Promise(ok => A.skript("data/" + b.k + "/royxat.js?v=" + A.V, ok))));
 A.darslar = k => (A.ROYXAT[k] || []).filter(x => x.d);
 A.tayyor = () => A.KITOB.flatMap(b => A.darslar(b.k).filter(x => x.t).map(x => b.k + "/" + x.d));
@@ -65,7 +72,7 @@ function buluttan() {
   c.getItem("arkitob_n", (er, n) => {
     if (er) return; if (!n) { bulutOq = true; return; } S_nav = n[0] === "a" ? 1 : 0;
     const k = Array.from({ length: +n.slice(1) }, (_, i) => "arkitob_" + n[0] + i);
-    c.getItems(k, (er2, r) => { if (er2) return; qosh(oqi(k.map(x => r[x] || "").join("")), yangiQ); if (A.tilT) { S.til = A.tilT; S.tl = 1; } /* ҳозиргина танлангани қолади */ bulutOq = true; A.saqla(); A.korinish(); A.qayta && A.qayta(); });
+    c.getItems(k, (er2, r) => { if (er2) return; qosh(oqi(k.map(x => r[x] || "").join("")), yangiQ); if (A.tilT) { S.til = A.tilT; S.tl = 1; } /* ҳозиргина танлангани қолади */ bulutOq = true; A.saqla(); A.tilYukla().then(() => { A.korinish(); A.qayta && A.qayta(); }); });
   });
 }
 
@@ -82,7 +89,7 @@ A.titra = ok => { try { A.tg && A.tg.HapticFeedback.notificationOccurred(ok ? "s
 A.korinish = () => {
   const r = document.documentElement, tun = S.mavzu === "tun" || (S.mavzu === "auto" && (A.tg ? A.tg.colorScheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches));
   r.dataset.mavzu = tun ? "tun" : "kun"; r.style.setProperty("--ar", S.olcham + "px");
-  r.lang = S.til === "ru" ? "ru" : S.til === "lat" ? "uz-Latn" : "uz-Cyrl";
+  r.lang = (A.TILLAR.find(x => x[0] === S.til) || A.TILLAR[0])[2];
   document.title = T(A.NOM.n);
   if (A.tg) try { const f = getComputedStyle(r).getPropertyValue("--fon").trim(); A.tg.setHeaderColor(f); A.tg.setBackgroundColor(f); } catch (e) { }
 };
@@ -97,7 +104,9 @@ A.lat = s => s.replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, (c, i) => {
   if (c === k) return r;
   const kat = /[А-ЯЁЎҚҒҲ]/.test(s[i + 1] || "") ; return kat ? r.toUpperCase() : r.charAt(0).toUpperCase() + r.slice(1);
 });
-const T = A.T = x => x == null ? "" : typeof x === "string" ? x : S.til === "ru" ? x[1] : S.til === "lat" ? A.lat(x[0]) : x[0];
+/* Қирғизча: ёнида ёзилгани (js/ даги матнлар), бўлмаса til/ky даги, у ҳам йўқ бўлса ўзбекчаси */
+A.ky = x => x[2] || A.TJ[x[0]] || x[0];
+const T = A.T = x => x == null ? "" : typeof x === "string" ? x : S.til === "ru" ? x[1] : S.til === "ky" ? A.ky(x) : S.til === "lat" ? A.lat(x[0]) : x[0];
 const esc = A.esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const AR = "\\u0600-\\u06FF";
 /* Кетма-кет арабча сўзлар (، ← = /) битта бўлак: ўнгдан чапга ўқилади */
@@ -165,14 +174,15 @@ A.olcha = r => {
 };
 /* Қидирув ва жавоб солиштириш учун */
 A.tekis = s => A.yalang(s).replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/[ؤ]/g, "و").replace(/ئ/g, "ي").replace(/[^\u0621-\u064A ]/g, " ").replace(/ +/g, " ").trim();
-A.kir = s => s.toLowerCase().replace(/ҳ/g, "х").replace(/қ/g, "к").replace(/ғ/g, "г").replace(/ў/g, "у").replace(/ё/g, "е").replace(/[ʻʼ'‘’`ъь]/g, "");
+A.kir = s => s.toLowerCase().replace(/ҳ/g, "х").replace(/қ/g, "к").replace(/ғ/g, "г").replace(/ў/g, "у").replace(/ё/g, "е").replace(/ө/g, "о").replace(/ү/g, "у").replace(/ң/g, "н").replace(/[ʻʼ'‘’`ъь]/g, "");
 
 /* Арабчани кирилл ёзувида ўқиш (карточкада) */
 const UN = { ب: "б", ت: "т", ث: "с", ج: "ж", ح: "ҳ", خ: "х", د: "д", ذ: "з", ر: "р", ز: "з", س: "с", ش: "ш", ص: "с", ض: "з", ط: "т", ظ: "з", ع: "ъ", غ: "ғ", ف: "ф", ق: "қ", ك: "к", ل: "л", م: "м", ن: "н", ه: "ҳ", و: "в", ي: "й", ة: "т" };
 const UNR = { ج: "дж", ح: "х", ض: "д", غ: "г", ق: "к", ه: "х" };
+const UNK = { ح: "х", غ: "г", ق: "к", ه: "х" };
 A.oqil = a => {
-  const ru = S.til === "ru", O = ru ? "а" : "о", h = c => (ru && UNR[c]) || UN[c]; let r = "";
-  if (/^الله/.test(A.yalang(a))) return ru ? "Аллах" : T(["Аллоҳ", ""]);
+  const ru = S.til === "ru", ky = S.til === "ky", O = ru ? "а" : ky ? "аа" : "о", h = c => (ru && UNR[c]) || (ky && UNK[c]) || UN[c]; let r = "";
+  if (/^الله/.test(A.yalang(a))) return ru ? "Аллах" : T(["Аллоҳ", "", "Аллах"]);
   let s = a, bosh = "";
   if (/^ال(?![\u064B-\u0651])/.test(s)) { const q = s.slice(2).replace(/^\u0652/, ""), m = /^(.)([\u064B-\u0652]*)/.exec(q), sh = m[2].includes("\u0651"); bosh = "а" + (sh ? h(q[0]) : "л") + "-"; s = m[1] + m[2].replace("\u0651", "") + q.slice(m[0].length); }
   const L = [...s];
@@ -184,7 +194,8 @@ A.oqil = a => {
     if (c === "آ") r += O;
     else if (c === "ا" || c === "ى") { if (!i) r += uv || (/^ال/.test(s) ? "а" : "и"); else if (!v) { if (/ан$/.test(old)) { } else r = old.replace(/а$/, "") + O; } else r += uv; }
     else if (/[ءأإؤئ]/.test(c)) r += (i ? "ъ" : "") + uv;
-    else if (c === "و" && !m && /у$/.test(old)) { }
+    else if (c === "و" && !m && /у$/.test(old)) { if (ky) r += "у"; } /* қирғизчада чўзиқ унли икки ҳарф: аа, ии, уу */
+    else if (ky && c === "ي" && !m && /и$/.test(old)) r += "и";
     else r += h(c) + (ik ? h(c) : "") + uv;
     i = j - 1;
   }
@@ -202,9 +213,9 @@ A.kun = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset
 /* ---------- тинглаш ---------- */
 const SS = window.speechSynthesis;
 A.ayt = (s, tugadi) => {
-  if (!SS) { A.xabar(["Бу қурилмада овоз йўқ.", "На этом устройстве нет озвучивания."]); return false; }
+  if (!SS) { A.xabar(["Бу қурилмада овоз йўқ.", "На этом устройстве нет озвучивания.", "Бул түзмөктө үн жок."]); return false; }
   const ov = SS.getVoices(), v = ov.find(x => /^ar/i.test(x.lang));
-  if (ov.length && !v) { A.xabar(["Қурилмада арабча овоз ўрнатилмаган.", "На устройстве не установлен арабский голос."]); return false; }
+  if (ov.length && !v) { A.xabar(["Қурилмада арабча овоз ўрнатилмаган.", "На устройстве не установлен арабский голос.", "Түзмөктө арабча үн орнотулган эмес."]); return false; }
   SS.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = "ar-SA"; if (v) u.voice = v; u.rate = S.tezlik; u.onend = tugadi || null; SS.speak(u); return true;
 };
 A.jim = () => SS && SS.cancel();
@@ -221,23 +232,23 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) A.nu
 
 /* ---------- интерфейс сўзлари ---------- */
 A.Z = {
-  matn: ["Матн", "Текст"], lugat: ["Луғат", "Словарь"], mashqlar: ["Машқлар", "Упражнения"],
-  tingla: ["Тинглаш", "Слушать"], harakat: ["Ҳаракат", "Огласовка"], irob: ["Эъроб", "Иъраб"], tarjima: ["Таржима", "Перевод"],
-  qayd: ["Таъриф қайдлари", "Условия определения"], misol: ["Мисоллар эъроби билан", "Примеры с иърабом"], ixtilof: ["Ихтилоф: ким нима деган", "Разногласие: кто что сказал"], chuqur: ["Чуқурроқ", "Подробнее"], jadval: ["Жадвал", "Таблица"],
-  tahlil: ["Таҳлил: жумлалар ва ўрни", "Разбор: предложения и их место"], farq: ["Китобдан фарқлар", "Отличия от книги"], boglik: ["Боғлиқ дарслар", "Связанные уроки"],
-  mano: ["Маъно", "Значение"], nahv: ["Наҳв", "Нахв"], sarf: ["Сарф", "Сарф"],
-  koplik: ["Кўплиги", "Множ. число"], oqilish: ["Ўқилиши", "Чтение"], uzakdosh: ["Шу ўзакдан", "Того же корня"], uchraydi: ["Матнда учрайди", "Встречается в тексте"], matnda: ["Матндаги шакли", "Форма в тексте"],
-  uzak: ["Ўзак", "Корень"], vazn: ["Вазн", "Модель"], turi: ["Тури", "Вид"], yasal: ["Ясалиши", "Образование"], tus: ["Тусланиши", "Спряжение"], mozi: ["Мозий", "Прошедшее"], muz: ["Музореъ", "Мудариъ"], amr: ["Амр", "Повеление"],
-  jumla: ["Жумланинг ўрни", "Место предложения"], ikk: ["Бошқача эъроби", "Другой вариант иъраба"], bog: ["Боғланиш", "Связи"], qoida: ["Қоидаси", "Правило"], izoh: ["Изоҳ", "Пояснение"],
-  mahzuf: ["маҳзуф: матнда айтилмаган", "опущено: в тексте не названо"], yashirin: ["яширин замир", "скрытое местоимение"],
-  kitobda: ["Китобда", "В книге"], ilovada: ["Иловада", "В приложении"], sabab: ["Сабаби", "Причина"],
-  manba: ["Манба", "Источник"], och: ["Саҳифани очиш", "Открыть страницу"], yop: ["Ёпиш", "Закрыть"], orqa: ["Орқага", "Назад"],
-  yoq: ["китобда йўқ", "нет в книге"], tekshir: ["Текшириш", "Проверить"], keyin: ["Кейингиси", "Далее"], togri: ["Тўғри", "Верно"], xato: ["Нотўғри", "Неверно"], javob: ["Жавоб", "Ответ"], ochir: ["Ўчириш", "Стереть"],
-  tayyorlan: ["ҳали тайёр эмас", "ещё не готов"], davom: ["Давом эттириш", "Продолжить"], boshla: ["Бошлаш", "Начать"],
-  takror: ["Сўз такрорлаш", "Повторение слов"], sinov: ["Синовлар", "Тесты"], xatolar: ["Хатолар таҳлили", "Разбор ошибок"], qidir: ["Қидириш", "Поиск"], sozlama: ["Созлама", "Настройки"],
-  til: ["Тил", "Язык"], mavzu: ["Мавзу", "Тема"], kun: ["Кундузги", "Светлая"], tun: ["Тунги", "Тёмная"], auto: ["Қурилмадагидек", "Как на устройстве"], olcham: ["Арабча ҳарф ўлчами", "Размер арабского шрифта"], tezlik: ["Ўқиш тезлиги", "Скорость чтения"],
-  yangila: ["Янги нусха чиқди. Янгилаш", "Вышла новая версия. Обновить"], raf: ["рафъ", "раф"], nasb: ["насб", "насб"], jarr: ["жарр", "джарр"], jazm: ["жазм", "джазм"],
+  matn: ["Матн", "Текст", "Текст"], lugat: ["Луғат", "Словарь", "Сөздүк"], mashqlar: ["Машқлар", "Упражнения", "Көнүгүүлөр"],
+  tingla: ["Тинглаш", "Слушать", "Угуу"], harakat: ["Ҳаракат", "Огласовка", "Харакат"], irob: ["Эъроб", "Иъраб", "Иъраб"], tarjima: ["Таржима", "Перевод", "Котормо"],
+  qayd: ["Таъриф қайдлари", "Условия определения", "Аныктаманын кайддары"], misol: ["Мисоллар эъроби билан", "Примеры с иърабом", "Иърабы менен мисалдар"], ixtilof: ["Ихтилоф: ким нима деган", "Разногласие: кто что сказал", "Талаш: ким эмне деген"], chuqur: ["Чуқурроқ", "Подробнее", "Тереңирээк"], jadval: ["Жадвал", "Таблица", "Таблица"],
+  tahlil: ["Таҳлил: жумлалар ва ўрни", "Разбор: предложения и их место", "Талдоо: жумлалар жана орду"], farq: ["Китобдан фарқлар", "Отличия от книги", "Китептен айырмалары"], boglik: ["Боғлиқ дарслар", "Связанные уроки", "Байланыштуу сабактар"],
+  mano: ["Маъно", "Значение", "Мааниси"], nahv: ["Наҳв", "Нахв", "Нахв"], sarf: ["Сарф", "Сарф", "Сарф"],
+  koplik: ["Кўплиги", "Множ. число", "Көптүгү"], oqilish: ["Ўқилиши", "Чтение", "Окулушу"], uzakdosh: ["Шу ўзакдан", "Того же корня", "Ушул уңгудан"], uchraydi: ["Матнда учрайди", "Встречается в тексте", "Текстте кездешет"], matnda: ["Матндаги шакли", "Форма в тексте", "Тексттеги формасы"],
+  uzak: ["Ўзак", "Корень", "Уңгусу"], vazn: ["Вазн", "Модель", "Вазны"], turi: ["Тури", "Вид", "Түрү"], yasal: ["Ясалиши", "Образование", "Жасалышы"], tus: ["Тусланиши", "Спряжение", "Жакталышы"], mozi: ["Мозий", "Прошедшее", "Мазий"], muz: ["Музореъ", "Мудариъ", "Музари"], amr: ["Амр", "Повеление", "Амр"],
+  jumla: ["Жумланинг ўрни", "Место предложения", "Жумланын орду"], ikk: ["Бошқача эъроби", "Другой вариант иъраба", "Башкача иърабы"], bog: ["Боғланиш", "Связи", "Байланышы"], qoida: ["Қоидаси", "Правило", "Эрежеси"], izoh: ["Изоҳ", "Пояснение", "Түшүндүрмө"],
+  mahzuf: ["маҳзуф: матнда айтилмаган", "опущено: в тексте не названо", "махзуф: текстте айтылган эмес"], yashirin: ["яширин замир", "скрытое местоимение", "жашыруун замир"],
+  kitobda: ["Китобда", "В книге", "Китепте"], ilovada: ["Иловада", "В приложении", "Тиркемеде"], sabab: ["Сабаби", "Причина", "Себеби"],
+  manba: ["Манба", "Источник", "Булак"], och: ["Саҳифани очиш", "Открыть страницу", "Баракты ачуу"], yop: ["Ёпиш", "Закрыть", "Жабуу"], orqa: ["Орқага", "Назад", "Артка"],
+  yoq: ["китобда йўқ", "нет в книге", "китепте жок"], tekshir: ["Текшириш", "Проверить", "Текшерүү"], keyin: ["Кейингиси", "Далее", "Кийинкиси"], togri: ["Тўғри", "Верно", "Туура"], xato: ["Нотўғри", "Неверно", "Туура эмес"], javob: ["Жавоб", "Ответ", "Жооп"], ochir: ["Ўчириш", "Стереть", "Өчүрүү"],
+  tayyorlan: ["ҳали тайёр эмас", "ещё не готов", "азырынча даяр эмес"], davom: ["Давом эттириш", "Продолжить", "Улантуу"], boshla: ["Бошлаш", "Начать", "Баштоо"],
+  takror: ["Сўз такрорлаш", "Повторение слов", "Сөз кайталоо"], sinov: ["Синовлар", "Тесты", "Сыноолор"], xatolar: ["Хатолар таҳлили", "Разбор ошибок", "Каталарды талдоо"], qidir: ["Қидириш", "Поиск", "Издөө"], sozlama: ["Созлама", "Настройки", "Жөндөөлөр"],
+  til: ["Тил", "Язык", "Тил"], mavzu: ["Мавзу", "Тема", "Тема"], kun: ["Кундузги", "Светлая", "Жарык"], tun: ["Тунги", "Тёмная", "Караңгы"], auto: ["Қурилмадагидек", "Как на устройстве", "Түзмөктөгүдөй"], olcham: ["Арабча ҳарф ўлчами", "Размер арабского шрифта", "Арабча тамганын өлчөмү"], tezlik: ["Ўқиш тезлиги", "Скорость чтения", "Окуу ылдамдыгы"],
+  yangila: ["Янги нусха чиқди. Янгилаш", "Вышла новая версия. Обновить", "Жаңы нускасы чыкты. Жаңыртуу"], raf: ["рафъ", "раф", "раф"], nasb: ["насб", "насб", "насб"], jarr: ["жарр", "джарр", "жарр"], jazm: ["жазм", "джазм", "жазм"],
 };
 A.z = k => T(A.Z[k]);
-A.darsN = d => T([`${d}-дарс`, `урок ${d}`]); A.betN = b => T([`${b}-бет`, `с. ${b}`]);
+A.darsN = d => T([`${d}-дарс`, `урок ${d}`, `${d}-сабак`]); A.betN = b => T([`${b}-бет`, `с. ${b}`, `${b}-бет`]);
 })();

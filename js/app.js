@@ -7,7 +7,7 @@ const A = AK, S = A.S, { $, $$, el, H, T, z, ar, esc } = A, sah = $("#sahifa");
 const ST = []; const oxirgi = () => ST[ST.length - 1], sahifa = () => [...ST].reverse().find(x => x.n);
 function chiz(p) {
   A.jim(); const f = () => { sah.className = "p-" + p.n; A["sahifa_" + p.n](sah, p); scrollTo(0, p.y || 0); };
-  const k = [p.k].filter(Boolean); if (k.length && !A.DARS[p.k]) { sah.innerHTML = `<p class="bosh2">…</p>`; A.yukla(p.k).then(() => sahifa() === p && f(), () => { sah.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button></header><p class="bosh2">${T(["Дарс юкланмади. Интернетни текшириб, қайта очинг.", "Урок не загрузился. Проверьте интернет и откройте снова."])}</p>`; }); } else f();
+  const k = [p.k].filter(Boolean); if (k.length && !A.DARS[p.k]) { sah.innerHTML = `<p class="bosh2">…</p>`; A.yukla(p.k).then(() => sahifa() === p && f(), () => { sah.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button></header><p class="bosh2">${T(["Дарс юкланмади. Интернетни текшириб, қайта очинг.", "Урок не загрузился. Проверьте интернет и откройте снова.", "Сабак жүктөлгөн жок. Интернетти текшерип, кайра ачыңыз."])}</p>`; }); } else f();
   A.tgOrqa();
 }
 const eslab = () => { const p = sahifa(); if (p) p.y = scrollY; };
@@ -52,32 +52,32 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && ST.length && oxirgi().p) A.orqaga(); if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".s")) { e.preventDefault(); e.target.click(); } });
 
 /* ---------- созлама ---------- */
-const TILLAR = [["uz", "Ўзбекча"], ["lat", "Oʻzbekcha"], ["ru", "Русский"]];
+const TILLAR = A.TILLAR;
 function sozlama() {
   const qt = (k, n, v) => `<h3>${z(n)}</h3><div class="tn" data-k="${k}">${v.map(([x, y]) => `<button data-x="${x}" aria-pressed="${String(S[k]) === String(x)}">${y}</button>`).join("")}</div>`;
   const p = A.varaq(`<h2>${z("sozlama")}</h2>${qt("til", "til", TILLAR)}${qt("mavzu", "mavzu", [["auto", z("auto")], ["kun", z("kun")], ["tun", z("tun")]])}
     ${qt("olcham", "olcham", [[26, "26"], [30, "30"], [34, "34"], [40, "40"]])}<p class="ar nam" dir="rtl" lang="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>${qt("tezlik", "tezlik", [[0.6, "0,6"], [0.8, "0,8"], [1, "1"]])}
-    <button class="ik yq2">${T(["Йўл кўрсатгични очиш", "Открыть путеводитель"])}</button>`, "soz");
-  $$(".tn button", p).forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k, x = b.dataset.x; S[k] = isNaN(x) ? x : +x; if (k === "til") S.tl = 1; A.saqla(); A.korinish(); $$("button", b.parentElement).forEach(y => y.setAttribute("aria-pressed", y === b)); const s = sahifa(); s.y = scrollY; if (s.n !== "mashq" && s.n !== "sinovda") { A["sahifa_" + s.n](sah, s); scrollTo(0, s.y); } });
+    <button class="ik yq2">${T(["Йўл кўрсатгични очиш", "Открыть путеводитель", "Колдонуу жолун көрүү"])}</button>`, "soz");
+  $$(".tn button", p).forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k, x = b.dataset.x; S[k] = isNaN(x) ? x : +x; if (k === "til") S.tl = 1; A.saqla(); $$("button", b.parentElement).forEach(y => y.setAttribute("aria-pressed", y === b)); A.tilYukla().then(() => { A.korinish(); const s = sahifa(); s.y = scrollY; if (s.n !== "mashq" && s.n !== "sinovda") { A["sahifa_" + s.n](sah, s); scrollTo(0, s.y); } }); });
   $(".yq2", p).onclick = () => { A.orqaga(); setTimeout(() => yol(), 80); };
 }
 /* ---------- биринчи очилиш ---------- */
 /* Тил бир марта сўралади (S.tl), кейин созламада ўзгаради. Созламада бошқа тилни танлаб бўлган ўқувчидан сўралмайди */
 let tlv = null; const tilKerak = () => !S.tl && S.til === "uz";
 function tilSor() {
-  const p = tlv = A.varaq(`<h2><span lang="uz-Cyrl">Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span></h2>${TILLAR.map(([k, n]) => `<button class="ik" data-x="${k}">${n}</button>`).join("")}`, "tlq");
+  const p = tlv = A.varaq(`<h2><span lang="uz-Cyrl">Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span><span lang="ky">Тилди тандаңыз</span></h2>${TILLAR.map(([k, n]) => `<button class="ik" data-x="${k}">${n}</button>`).join("")}`, "tlq");
   $$("[data-x]", p).forEach(b => b.onclick = () => {
-    S.til = A.tilT = b.dataset.x; S.tl = 1; A.saqla(); A.korinish(); tlv = null; const s = sahifa(); A["sahifa_" + s.n](sah, s);
-    if (!S.yo) return yol(p); A.orqaga(); A.xabar(["Тилни созламада ўзгартириш мумкин.", "Язык можно изменить в настройках."]);
+    S.til = A.tilT = b.dataset.x; S.tl = 1; A.saqla(); tlv = null; A.tilYukla().then(() => { A.korinish(); const s = sahifa(); A["sahifa_" + s.n](sah, s);
+    if (!S.yo) return yol(p); A.orqaga(); A.xabar(["Тилни созламада ўзгартириш мумкин.", "Язык можно изменить в настройках.", "Тилди жөндөөлөрдөн өзгөртүүгө болот."]); });
   });
 }
 function yol(v) { /* v — очиқ варақ: тил танловидан кейин шунинг ичида чиқади */
-  const q = [[["Сўзни босинг", "Нажмите на слово"], ["Маъноси, эъроби ва сарфи пастдан чиқади. Стрелка сўз нимага боғланганини кўрсатади.", "Снизу откроются значение, иъраб и сарф. Стрелка показывает, с чем связано слово."]],
-    [["Матн устидаги тўртта тугма", "Четыре кнопки над текстом"], ["Тинглаш, ҳаракатни яшириш, эъробни ранг билан кўрсатиш, таржима ва шарҳни ёпиш.", "Слушать, скрыть огласовки, показать иъраб цветом, убрать перевод и пояснения."]],
-    [["Манба тугмаси", "Кнопка источника"], ["Изоҳ охиридаги «Жомий, 25» каби ёзув китобдан иқтибосни ва саҳифасини очади.", "Надпись вроде «Джами, 25» в конце пояснения открывает цитату и страницу книги."]],
-    [["Кейин машқ ва такрор", "Затем упражнения и повторение"], ["Машқлар ҳар дарснинг ичида. Луғатдан қўшган сўзларингиз бош саҳифада қайта сўралади.", "Упражнения — внутри урока. Слова, добавленные из словаря, повторяются на главной."]],
-    [["Созлама тугмаси", "Кнопка настроек"], ["Тил, мавзу, ҳарф ўлчами ва ўқиш тезлиги бош саҳифанинг юқорисида ўзгартирилади.", "Язык, тема, размер шрифта и скорость чтения меняются вверху главной страницы."]]];
-  const h = `<h2>${T(["Иловадан фойдаланиш", "Как пользоваться"])}</h2><ol class="yk">${q.map(x => `<li><b>${H(x[0])}</b><br>${H(x[1])}</li>`).join("")}</ol><button class="tm">${z("boshla")}</button>`, p = v || A.varaq(h);
+  const q = [[["Сўзни босинг", "Нажмите на слово", "Сөздү басыңыз"], ["Маъноси, эъроби ва сарфи пастдан чиқади. Стрелка сўз нимага боғланганини кўрсатади.", "Снизу откроются значение, иъраб и сарф. Стрелка показывает, с чем связано слово.", "Мааниси, иърабы жана сарфы төмөндөн чыгат. Жебе сөз эмнеге байланганын көрсөтөт."]],
+    [["Матн устидаги тўртта тугма", "Четыре кнопки над текстом", "Текст үстүндөгү төрт баскыч"], ["Тинглаш, ҳаракатни яшириш, эъробни ранг билан кўрсатиш, таржима ва шарҳни ёпиш.", "Слушать, скрыть огласовки, показать иъраб цветом, убрать перевод и пояснения.", "Угуу, харакатты жашыруу, иърабды түс менен көрсөтүү, котормо жана түшүндүрмөнү жабуу."]],
+    [["Манба тугмаси", "Кнопка источника", "Булак баскычы"], ["Изоҳ охиридаги «Жомий, 25» каби ёзув китобдан иқтибосни ва саҳифасини очади.", "Надпись вроде «Джами, 25» в конце пояснения открывает цитату и страницу книги.", "Түшүндүрмөнүн аягындагы «Жами, 25» сыяктуу жазуу китептен үзүндүнү жана барагын ачат."]],
+    [["Кейин машқ ва такрор", "Затем упражнения и повторение", "Андан кийин көнүгүү жана кайталоо"], ["Машқлар ҳар дарснинг ичида. Луғатдан қўшган сўзларингиз бош саҳифада қайта сўралади.", "Упражнения — внутри урока. Слова, добавленные из словаря, повторяются на главной.", "Көнүгүүлөр ар бир сабактын ичинде. Сөздүктөн кошкон сөздөрүңүз башкы бетте кайра суралат."]],
+    [["Созлама тугмаси", "Кнопка настроек", "Жөндөөлөр баскычы"], ["Тил, мавзу, ҳарф ўлчами ва ўқиш тезлиги бош саҳифанинг юқорисида ўзгартирилади.", "Язык, тема, размер шрифта и скорость чтения меняются вверху главной страницы.", "Тил, тема, тамга өлчөмү жана окуу ылдамдыгы башкы беттин жогорусунда өзгөртүлөт."]]];
+  const h = `<h2>${T(["Иловадан фойдаланиш", "Как пользоваться", "Тиркемени колдонуу"])}</h2><ol class="yk">${q.map(x => `<li><b>${H(x[0])}</b><br>${H(x[1])}</li>`).join("")}</ol><button class="tm">${z("boshla")}</button>`, p = v || A.varaq(h);
   if (v) { const q = $(".vq", v); $(".vi", v).innerHTML = h; q.classList.remove("tlq"); $(".yq", v).setAttribute("aria-label", z("yop")); q.scrollTop = 0; q.focus({ preventScroll: true }); }
   $(".tm", p).onclick = () => A.orqaga(); S.yo = 1; A.saqla();
 }
@@ -86,16 +86,16 @@ function yol(v) { /* v — очиқ варақ: тил танловидан ке
 A.sahifa_bosh = (joy, q) => {
   const k = q.kt || (S.ox && S.ox.split("/")[0]) || A.KITOB[0].k, b = A.kitob(k) || A.KITOB[0], nv = A.navbat().length, ox = S.ox && A.band(S.ox) && A.band(S.ox).t ? S.ox : A.tayyor()[0], od = A.band(ox);
   joy.innerHTML = `<header class="bosh bb">${A.UY ? `<button class="orq" aria-label="${z("orqa")}">‹</button>` : ""}<div><p class="nar" dir="rtl" lang="ar">${esc(A.NOM.ar)}</p><h1>${H(A.NOM.n)}</h1></div><button class="szl" aria-label="${z("sozlama")}">${A.B.soz}</button></header>
-    <button class="qt">${z("qidir")}: ${T(["сўз, қоида, машқ", "слово, правило, упражнение"])}</button>
+    <button class="qt">${z("qidir")}: ${T(["сўз, қоида, машқ", "слово, правило, упражнение", "сөз, эреже, көнүгүү"])}</button>
     ${od ? `<button class="dv" data-dars="${ox}"><span class="xr">${z(S.ox ? "davom" : "boshla")}</span>${ar(od.ar)}<span>${H(A.kitob(ox.split("/")[0]).qi)}, ${A.darsN(od.d)}: ${H(od.n)}</span></button>` : ""}
     <ul class="mv uch"><li><button data-n="takror"><span>${z("takror")}</span><span class="nat${nv ? " bor" : ""}">${nv || ""}</span></button></li><li><button data-n="sinov"><span>${z("sinov")}</span></button></li><li><button data-n="xato"><span>${z("xatolar")}</span></button></li></ul>
     <section class="kt"><h2><bdi class="a" dir="rtl" lang="ar">${esc(b.ar)}</bdi>${H(b.n)}</h2><p class="xr">${H(b.mu)}</p>
       ${A.ROYXAT[b.k].map(x => x.bob ? `<h3>${H(x.bob)}</h3>` : `<button class="ds" ${x.t ? `data-dars="${b.k}/${x.d}"` : "disabled"}><span class="rq">${x.d}</span><span>${H(x.n)}</span>${ar(x.ar)}</button>`).join("")}</section>
-    <nav class="ktp" aria-label="${T(["Китоблар", "Книги"])}">${A.KITOB.map(x => `<button data-kt="${x.k}" aria-pressed="${x === b}">${ar(x.ar)}<span>${H(x.qi)}</span></button>`).join("")}</nav>`;
+    <nav class="ktp" aria-label="${T(["Китоблар", "Книги", "Китептер"])}">${A.KITOB.map(x => `<button data-kt="${x.k}" aria-pressed="${x === b}">${ar(x.ar)}<span>${H(x.qi)}</span></button>`).join("")}</nav>`;
   $(".qt", joy).onclick = () => A.bor("qidiruv", {}); $$("[data-n]", joy).forEach(x => x.onclick = () => A.hammasi().then(() => A.bor(x.dataset.n, {})));
   $$("[data-kt]", joy).forEach(x => x.onclick = () => { q.kt = x.dataset.kt; A.sahifa_bosh(joy, q); scrollTo(0, 0); });
 };
 
 A.korinish(); history.scrollRestoration = "manual"; history.replaceState({ c: 1 }, "");
-A.royxatlar().then(() => { ST.push({ n: "bosh" }); chiz(ST[0]); if (tilKerak()) tilSor(); else if (!S.yo) yol(); A.nusxa(true); });
+Promise.all([A.royxatlar(), A.tilYukla()]).then(() => { ST.push({ n: "bosh" }); chiz(ST[0]); if (tilKerak()) tilSor(); else if (!S.yo) yol(); A.nusxa(true); });
 })();

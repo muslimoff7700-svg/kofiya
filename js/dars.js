@@ -49,13 +49,14 @@ A.sahifa_dars = (joy, q) => {
     <nav class="vr" role="tablist">${["matn", "lugat", "mashqlar"].map(x => `<button role="tab" data-v="${x}" aria-selected="${x === v}">${z(x)}</button>`).join("")}</nav><div class="ich"></div>`;
   const ich = $(".ich", joy);
   $$(".vr button", joy).forEach(x => x.onclick = () => { q.vy = q.vy || {}; q.vy[q.v || "matn"] = scrollY; q.v = x.dataset.v; A.jim(); A.sahifa_dars(joy, q); scrollTo(0, q.vy[q.v] || 0); });
+  if (!A.tilBor(q.k)) ich.before(el(`<p class="xr izz">Бул сабак кыргызчага азырынча которула элек, өзбекче көрсөтүлөт.</p>`));
   if (v === "matn") matnVaraq(ich, d); else if (v === "lugat") lugatVaraq(ich, d); else A.mashqVaraq(ich, d);
 };
 
 function matnVaraq(ich, d) {
   const tg = (k, n) => `<button data-o="${k}" aria-pressed="${!!S[k]}">${z(n)}</button>`;
   ich.innerHTML = `<div class="asb"><button data-o="ting" aria-pressed="false">${z("tingla")}</button>${tg("h", "harakat")}${tg("e", "irob")}${tg("tj", "tarjima")}</div>
-    <p class="rng" hidden>${["r:raf", "n:nasb", "j:jarr", "z:jazm"].map(x => { const [h, n] = x.split(":"); return `<span data-h="${h}">${z(n)}</span>`; }).join("")}<span class="mz">${ar("( )")} ${T(["матнда айтилмаган", "не названо в тексте"])}</span></p>
+    <p class="rng" hidden>${["r:raf", "n:nasb", "j:jarr", "z:jazm"].map(x => { const [h, n] = x.split(":"); return `<span data-h="${h}">${z(n)}</span>`; }).join("")}<span class="mz">${ar("( )")} ${T(["матнда айтилмаган", "не названо в тексте", "текстте айтылган эмес"])}</span></p>
     ${d.masala.map(m => masala(m, d)).join("")}
     <div class="ox">${parda("tahlil", tahlil(d))}${parda("farq", d.farq.map(A.farqHtml).join(""))}${parda("boglik", boglik(d))}</div>`;
   const korsat = () => {
@@ -86,9 +87,9 @@ function tingla(b, d) {
 function lugatVaraq(ich, d) {
   const k = A.sozlari(d), hf = x => ["hf"].includes(A.LG[x].t), ro = a => `<ul class="lg">${a.map(x => { const l = A.LG[x], b = A.birinchi(d, x); return `<li><button data-g="${b.g.id}" data-s="${b.t.id}" data-d="${d.k}" class="lq">${ar(l.a)}<span>${H(l.m)}</span></button></li>`; }).join("")}</ul>`;
   const yo = k.filter(x => A.LG[x].t !== "hf" && (!S.s[x] || S.s[x].o));
-  ich.innerHTML = `<p class="amal"><button class="tm" ${yo.length ? "" : "disabled"}>${yo.length ? T([`${yo.length} та сўзни такрорга қўшиш`, `Добавить в повторение: ${yo.length}`]) : T(["Ҳамма сўз такрорда", "Все слова уже в повторении"])}</button></p>
-    ${ro(k.filter(x => !hf(x)))}<h2 class="kh">${T(["Ҳарфлар", "Частицы"])}</h2>${ro(k.filter(hf))}`;
-  $(".tm", ich).onclick = () => { yo.forEach(x => { S.s[x] = { q: 0, k: A.kun(), t: Date.now() }; }); A.saqla(); lugatVaraq(ich, d); A.xabar(["Қўшилди. Бош саҳифадаги «Сўз такрорлаш»да чиқади.", "Добавлено. Слова появятся в «Повторении слов» на главной."]); };
+  ich.innerHTML = `<p class="amal"><button class="tm" ${yo.length ? "" : "disabled"}>${yo.length ? T([`${yo.length} та сўзни такрорга қўшиш`, `Добавить в повторение: ${yo.length}`, `${yo.length} сөздү кайталоого кошуу`]) : T(["Ҳамма сўз такрорда", "Все слова уже в повторении", "Бардык сөз кайталоодо"])}</button></p>
+    ${ro(k.filter(x => !hf(x)))}<h2 class="kh">${T(["Ҳарфлар", "Частицы", "Харфтар"])}</h2>${ro(k.filter(hf))}`;
+  $(".tm", ich).onclick = () => { yo.forEach(x => { S.s[x] = { q: 0, k: A.kun(), t: Date.now() }; }); A.saqla(); lugatVaraq(ich, d); A.xabar(["Қўшилди. Бош саҳифадаги «Сўз такрорлаш»да чиқади.", "Добавлено. Слова появятся в «Повторении слов» на главной.", "Кошулду. Башкы беттеги «Сөз кайталоодо» чыгат."]); };
 }
 A.B = { soz: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>' };
 })();
