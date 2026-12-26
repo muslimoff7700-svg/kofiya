@@ -62,7 +62,7 @@ summary::after { content: "+"; margin-inline-start: auto; font-size: 20px; color
 .pi { padding: 0 0 14px; } .pi h3:first-child { margin-top: 4px; }
 .qd dt { color: var(--qz); font-size: 18px; margin: 6px 0 2px; } .qd dd, .kv dd, .fq dd { margin: 0 0 12px; }
 .ix li { padding: 6px 0; } .ms { padding: 4px 0 10px; } .ms + .ms { border-top: 1px dashed var(--cz); }
-.jd { overflow-x: auto; margin: 12px 0; } table { border-collapse: collapse; width: 100%; font-size: 15px; } .jd th, .jd td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--cz); text-align: start; vertical-align: top; font-weight: 400; } .jd thead th { color: var(--xr); font-size: 14px; } .jd td + td { padding-inline-start: 6px; }
+.jd { overflow-x: auto; margin: 12px 0; } table { border-collapse: collapse; width: 100%; font-size: 15px; } .jd th, .jd td { padding: 9px 0; padding-inline-end: 8px; border-bottom: 1px solid var(--cz); text-align: start; vertical-align: top; font-weight: 400; } .jd thead th { color: var(--xr); font-size: 14px; } .jd td + td { padding-inline-start: 6px; }
 .ox { padding-top: 14px; } .ox .prd:last-child { border-bottom: 1px solid var(--cz); } .th li { padding: 8px 0; border-bottom: 1px solid var(--cz); } .th p { margin: 0; color: var(--xr); font-size: 15px; } .th [dir=rtl] { font-size: 19px; line-height: 1.7; } .th [dir=rtl]:first-child { color: var(--mt); font-size: 23px; }
 .hv { color: var(--qz); min-height: 44px; } .hvy { color: var(--xr); display: block; padding: 8px 0; } .hvy i { font-size: 14px; }
 .fq dt, .kv dt { font-size: 13px; color: var(--xr); } .fq dd { margin-top: 2px; }
