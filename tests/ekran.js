@@ -10,7 +10,7 @@ const xato = []; const X = s => { xato.push(s); };
   const br = await chromium.launch();
   const yangi = async (til, mavzu, url) => {
     const c = await br.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: sur ? 2 : 1, hasTouch: true }); await c.route(/telegram\.org/, r => r.abort());
-    await c.addInitScript(([t, m]) => { if (!localStorage.getItem("arkitob.v1")) localStorage.setItem("arkitob.v1", JSON.stringify({ til: t, mavzu: m, yo: 1, u: 1 })); }, [til, mavzu]);
+    await c.addInitScript(([t, m]) => { if (!localStorage.getItem("arkitob.v1")) localStorage.setItem("arkitob.v1", JSON.stringify({ til: t, mavzu: m, yo: 1, tl: 1, u: 1 })); }, [til, mavzu]);
     const p = await c.newPage(); p.setDefaultTimeout(6000); p.on("pageerror", e => X(`JS хатоси (${til}): ${e.message}`)); p.on("console", m => { if (m.type() === "error" && !/telegram|ERR_FAILED/.test(m.text())) X("консоль: " + m.text()); });
     await p.goto(url || uy); await p.waitForSelector(".kt"); return p;
   };
@@ -84,14 +84,23 @@ const xato = []; const X = s => { xato.push(s); };
   })),
   /* file:// ва биринчи очилиш */
   (async () => { const p = await yangi("uz", "kun", "file://" + path.join(R, "index.html")); await p.click(".dv"); await p.waitForSelector(".mas"); await p.context().close(); })(),
-  (async () => { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); await c.route(/telegram\.org/, r => r.abort()); const p = await c.newPage(); await p.goto(uy); await p.waitForSelector(".yk"); await surat(p, "uz-yol"); await p.click(".vq .tm"); await p.click(".szl"); await p.waitForSelector(".soz"); await surat(p, "uz-sozlama"); await c.close(); })(),
+  (async () => { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); await c.route(/telegram\.org/, r => r.abort()); const p = await c.newPage(); await p.goto(uy); await p.waitForSelector(".tlq"); await ens(p, "тил танлаш"); await kichik(p, "тил танлаш"); await surat(p, "uz-til"); await p.click(".tlq [data-x=uz]"); await p.waitForSelector(".yk"); await surat(p, "uz-yol"); await p.click(".vq .tm"); await p.waitForSelector(".qop", { state: "detached" });
+    await p.reload(); await p.waitForSelector(".kt"); await p.waitForTimeout(200); if (await p.$(".qop")) X("тил ёки йўл кўрсатгич иккинчи марта чиқди");
+    await p.click(".szl"); await p.waitForSelector(".soz"); await surat(p, "uz-sozlama"); await p.click(".soz [data-x=lat]"); if (await p.evaluate(() => AK.S.til) !== "lat") X("созламада тил ўзгармади"); await c.close(); })(),
+  /* танланган тил дарров қўлланади */
+  ...["lat", "ru"].map(async t => { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); await c.route(/telegram\.org/, r => r.abort()); const p = await c.newPage(); p.on("pageerror", e => X("тил танлаш: " + e.message)); await p.goto(uy); await p.click(`.tlq [data-x=${t}]`); await p.waitForSelector(".yk"); await surat(p, t + "-yol");
+    if (await p.evaluate(() => AK.S.til) !== t || !(await p.textContent("#sahifa .qt")).includes(t === "ru" ? "Поиск" : "Qidirish") || !(await p.textContent(".vq .tm")).includes(t === "ru" ? "Начать" : "Boshlash")) X("танланган тил қўлланмади: " + t); await c.close(); }),
+  /* эски ўқувчидан ҳам бир марта сўралади; созламада бошқа тил танлаб бўлганидан сўралмайди */
+  ...[[{ yo: 1, u: 1 }, true], [{ yo: 1, u: 1, til: "ru" }, false]].map(async ([s, kerak]) => { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); await c.route(/telegram\.org/, r => r.abort()); const p = await c.newPage(); p.on("pageerror", e => X("тил танлаш: " + e.message)); await p.goto(uy + "nusxa.js"); await p.evaluate(s => localStorage.setItem("arkitob.v1", JSON.stringify(s)), s); await p.goto(uy); await p.waitForSelector(".kt"); await p.waitForTimeout(200);
+    if (!!(await p.$(".tlq")) !== kerak) X("эски ўқувчида тил танлаш: " + JSON.stringify(s));
+    else if (kerak) { await p.click(".tlq [data-x=ru]"); await p.waitForSelector(".qop", { state: "detached" }); await p.waitForSelector(".xabar"); await surat(p, "ru-til-keyin"); if (await p.$(".yk")) X("эски ўқувчига йўл кўрсатгич қайта чиқди"); } await c.close(); }),
   /* янги нусха: бир марта ўзи янгиланади */
   (async () => { const c = await br.newContext(); await c.route(/telegram\.org/, r => r.abort()); await c.route(/nusxa\.js/, r => r.fulfill({ contentType: "text/javascript", body: 'window.AK_NUSXA="999"' })); const p = await c.newPage(); let n = 0; p.on("request", r => { if (r.isNavigationRequest()) n++; }); await p.goto(uy); await p.waitForSelector(".yangi", { timeout: 5000 }).catch(() => X("«Янгилаш» тугмаси чиқмади")); if (n !== 2 || !p.url().includes("v=999")) X("нусха янгиланиши: " + n + " " + p.url()); await c.close(); })(),
   /* Telegram: орқага тугмаси, булутга сақлаш ва тиклаш (сохта WebApp) */
   (async () => { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); let ombor = {}, tugma = "";
     await c.route(/telegram\.org/, r => r.fulfill({ contentType: "text/javascript", body: `window.Telegram={WebApp:{initData:"x",colorScheme:"dark",ready(){},expand(){},isVersionAtLeast(){return true},setHeaderColor(){},setBackgroundColor(){},onEvent(){},openLink(u){window.__l=u},HapticFeedback:{notificationOccurred(){}},BackButton:{onClick(f){window.__b=f},show(){window.__t("1")},hide(){window.__t("0")}},CloudStorage:{setItem(k,v,f){if(v.length>4096)throw Error("узун");window.__s(k,v).then(()=>f&&f(null,true))},getItem(k,f){window.__o(k).then(v=>f(null,v))},getItems(a,f){Promise.all(a.map(window.__o)).then(v=>f(null,Object.fromEntries(a.map((k,i)=>[k,v[i]]))))}}}}` }));
     await c.exposeFunction("__s", (k, v) => { ombor[k] = v; }); await c.exposeFunction("__o", k => ombor[k] || ""); await c.exposeFunction("__t", x => { tugma = x; });
-    const p = await c.newPage(); p.on("pageerror", e => X("Telegram, JS хатоси: " + e.message)); await p.goto(uy); await p.click(".vq .tm"); await p.click(".dv"); await p.waitForSelector(".mas"); if (tugma !== "1") X("Telegram орқага тугмаси чиқмади");
+    const p = await c.newPage(); p.on("pageerror", e => X("Telegram, JS хатоси: " + e.message)); await p.goto(uy); await p.click(".tlq [data-x=uz]"); await p.click(".vq .tm"); await p.click(".dv"); await p.waitForSelector(".mas"); if (tugma !== "1") X("Telegram орқага тугмаси чиқмади");
     if (await p.evaluate(() => document.documentElement.dataset.mavzu) !== "tun") X("Telegram мавзуси олинмади");
     await p.evaluate(() => { for (let i = 0; i < 300; i++) AK.S.m["sinov/1#" + i] = { j: 1, x: 0, t: 5 }; AK.S.til = "ru"; AK.saqla(); }); await p.waitForTimeout(2000); if (!ombor.arkitob_n || Object.keys(ombor).some(k => !k.startsWith("arkitob_"))) X("булут калитлари: " + Object.keys(ombor)); if (Object.keys(ombor).length < 4) X("булут бўлинмади");
     await p.evaluate(() => window.__b()); await p.waitForSelector(".kt"); if (tugma !== "1") X("бош саҳифада орқага тугмаси йўқ");
@@ -100,7 +109,7 @@ const xato = []; const X = s => { xato.push(s); };
     /* бош саҳифадан «Дарслар»га: Telegram тугмаси ва саҳифадаги ‹ */
     await p.evaluate(() => window.__b()); await p.waitForURL(/tanlov\.html/).catch(() => X("Telegram тугмаси «Дарслар»га қайтармади")); await p.waitForFunction(() => document.querySelector(".kitob")); if (tugma !== "0") X("«Дарслар»да орқага тугмаси қолди");
     await p.goto(uy); await p.click(".orq"); await p.waitForURL(/tanlov\.html/).catch(() => X("‹ «Дарслар»га қайтармади")); await p.goto(uy); await p.waitForSelector(".kt");
-    await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800); const t = await p.evaluate(() => [AK.S.til, Object.keys(AK.S.m).length, Object.keys(localStorage)]); if (t[0] !== "ru" || t[1] < 300) X("булутдан тикланмади: " + t); await c.close(); })(),
+    await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800); const t = await p.evaluate(() => [AK.S.til, Object.keys(AK.S.m).length, Object.keys(localStorage)]); if (t[0] !== "ru" || t[1] < 300) X("булутдан тикланмади: " + t); if (await p.$(".qop")) X("булутда тил бор, лекин яна сўралди"); if (!/Повторение слов/.test(await p.textContent("#sahifa"))) X("булутдан келган тил саҳифага қўлланмади"); await c.close(); })(),
   ]);
   await br.close(); srv.close();
   console.log(`Карточка ${kart}, машқ синови ${mq}`); [...new Set(xato)].forEach(s => console.log("  ✗", s)); console.log(xato.length ? "ХАТО: " + xato.length : "Экран: ҳаммаси жойида"); process.exit(xato.length ? 1 : 0);

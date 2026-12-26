@@ -65,7 +65,7 @@ function buluttan() {
   c.getItem("arkitob_n", (er, n) => {
     if (er) return; if (!n) { bulutOq = true; return; } S_nav = n[0] === "a" ? 1 : 0;
     const k = Array.from({ length: +n.slice(1) }, (_, i) => "arkitob_" + n[0] + i);
-    c.getItems(k, (er2, r) => { if (er2) return; qosh(oqi(k.map(x => r[x] || "").join("")), yangiQ); bulutOq = true; A.saqla(); A.korinish(); A.qayta && A.qayta(); });
+    c.getItems(k, (er2, r) => { if (er2) return; qosh(oqi(k.map(x => r[x] || "").join("")), yangiQ); if (A.tilT) { S.til = A.tilT; S.tl = 1; } /* ҳозиргина танлангани қолади */ bulutOq = true; A.saqla(); A.korinish(); A.qayta && A.qayta(); });
   });
 }
 

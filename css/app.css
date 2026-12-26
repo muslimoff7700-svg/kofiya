@@ -86,6 +86,7 @@ summary::after { content: "+"; margin-inline-start: auto; font-size: 20px; color
 .ts th, .ts td { padding: 4px 2px; text-align: right; border-bottom: 1px solid var(--cz); font-size: 19px; font-weight: 400; } .ts tbody th { color: var(--xr); } .ts thead th { font: 13px "Noto Sans", sans-serif; color: var(--xr); }
 .iq { margin: 12px 0; font-size: 23px; line-height: 1.9; padding-inline-start: 12px; border-inline-start: 2px solid var(--qz); } .mk { color: var(--xr); }
 .tn { display: flex; gap: 6px; flex-wrap: wrap; } .tn button { flex: 1; text-align: center; border: 1px solid var(--cz); border-radius: 6px; padding: 6px 8px; } .tn [aria-pressed=true] { border-color: var(--mt); background: var(--pn); font-weight: 600; } .nam { text-align: center; } .yq2 { margin-top: 24px; }
+.tlq h2 span { display: block; } .tlq h2 { margin-bottom: 18px; } .tlq .ik { margin-top: 10px; min-height: 52px; font-weight: 600; }
 .yk { counter-reset: y; margin: 14px 0; } .yk li { counter-increment: y; padding: 10px 0 10px 32px; position: relative; } .yk li::before { content: counter(y); position: absolute; left: 0; color: var(--qz); font: 600 20px "Noto Serif", serif; }
 
 /* машқ */
