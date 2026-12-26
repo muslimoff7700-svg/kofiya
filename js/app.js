@@ -25,7 +25,9 @@ A.orqaga = () => {
   const o = oxirgi(); history.back(); setTimeout(() => { if (oxirgi() === o) tush(ST.length - 1); }, 400);
 };
 A.tgOrqa = () => { if (A.tg) ST.length > 1 || A.UY ? A.tg.BackButton.show() : A.tg.BackButton.hide(); };
-A.qayta = () => { const p = sahifa(); if (!p || !ST.length || oxirgi().p || p.n === "mashq" || p.n === "sinovda") return; p.y = scrollY; chiz(p); };
+A.qayta = () => { const p = sahifa();
+  if (tlv && tlv.isConnected && !tilKerak()) { tlv = null; A["sahifa_" + p.n](sah, p); return A.orqaga(); } /* тил булутда аллақачон танланган */
+  if (!p || !ST.length || oxirgi().p || p.n === "mashq" || p.n === "sinovda") return; p.y = scrollY; chiz(p); };
 /* "китоб/дарс|элемент" жойини очади */
 A.joyga = j => { const [k, id] = j.split("|"); const p = A.bor("dars", { k, v: "matn" }); A.yukla(k).then(() => requestAnimationFrame(() => {
   const e = $("#" + id); if (!e || sahifa() !== p) return; for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
@@ -50,21 +52,34 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && ST.length && oxirgi().p) A.orqaga(); if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".s")) { e.preventDefault(); e.target.click(); } });
 
 /* ---------- созлама ---------- */
+const TILLAR = [["uz", "Ўзбекча"], ["lat", "Oʻzbekcha"], ["ru", "Русский"]];
 function sozlama() {
   const qt = (k, n, v) => `<h3>${z(n)}</h3><div class="tn" data-k="${k}">${v.map(([x, y]) => `<button data-x="${x}" aria-pressed="${String(S[k]) === String(x)}">${y}</button>`).join("")}</div>`;
-  const p = A.varaq(`<h2>${z("sozlama")}</h2>${qt("til", "til", [["uz", "Ўзбекча"], ["lat", "Oʻzbekcha"], ["ru", "Русский"]])}${qt("mavzu", "mavzu", [["auto", z("auto")], ["kun", z("kun")], ["tun", z("tun")]])}
+  const p = A.varaq(`<h2>${z("sozlama")}</h2>${qt("til", "til", TILLAR)}${qt("mavzu", "mavzu", [["auto", z("auto")], ["kun", z("kun")], ["tun", z("tun")]])}
     ${qt("olcham", "olcham", [[26, "26"], [30, "30"], [34, "34"], [40, "40"]])}<p class="ar nam" dir="rtl" lang="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>${qt("tezlik", "tezlik", [[0.6, "0,6"], [0.8, "0,8"], [1, "1"]])}
     <button class="ik yq2">${T(["Йўл кўрсатгични очиш", "Открыть путеводитель"])}</button>`, "soz");
-  $$(".tn button", p).forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k, x = b.dataset.x; S[k] = isNaN(x) ? x : +x; A.saqla(); A.korinish(); $$("button", b.parentElement).forEach(y => y.setAttribute("aria-pressed", y === b)); const s = sahifa(); s.y = scrollY; if (s.n !== "mashq" && s.n !== "sinovda") { A["sahifa_" + s.n](sah, s); scrollTo(0, s.y); } });
-  $(".yq2", p).onclick = () => { A.orqaga(); setTimeout(yol, 80); };
+  $$(".tn button", p).forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k, x = b.dataset.x; S[k] = isNaN(x) ? x : +x; if (k === "til") S.tl = 1; A.saqla(); A.korinish(); $$("button", b.parentElement).forEach(y => y.setAttribute("aria-pressed", y === b)); const s = sahifa(); s.y = scrollY; if (s.n !== "mashq" && s.n !== "sinovda") { A["sahifa_" + s.n](sah, s); scrollTo(0, s.y); } });
+  $(".yq2", p).onclick = () => { A.orqaga(); setTimeout(() => yol(), 80); };
 }
 /* ---------- биринчи очилиш ---------- */
-function yol() {
+/* Тил бир марта сўралади (S.tl), кейин созламада ўзгаради. Созламада бошқа тилни танлаб бўлган ўқувчидан сўралмайди */
+let tlv = null; const tilKerak = () => !S.tl && S.til === "uz";
+function tilSor() {
+  const p = tlv = A.varaq(`<h2><span lang="uz-Cyrl">Тилни танланг</span><span lang="uz-Latn">Tilni tanlang</span><span lang="ru">Выберите язык</span></h2>${TILLAR.map(([k, n]) => `<button class="ik" data-x="${k}">${n}</button>`).join("")}`, "tlq");
+  $$("[data-x]", p).forEach(b => b.onclick = () => {
+    S.til = A.tilT = b.dataset.x; S.tl = 1; A.saqla(); A.korinish(); tlv = null; const s = sahifa(); A["sahifa_" + s.n](sah, s);
+    if (!S.yo) return yol(p); A.orqaga(); A.xabar(["Тилни созламада ўзгартириш мумкин.", "Язык можно изменить в настройках."]);
+  });
+}
+function yol(v) { /* v — очиқ варақ: тил танловидан кейин шунинг ичида чиқади */
   const q = [[["Сўзни босинг", "Нажмите на слово"], ["Маъноси, эъроби ва сарфи пастдан чиқади. Стрелка сўз нимага боғланганини кўрсатади.", "Снизу откроются значение, иъраб и сарф. Стрелка показывает, с чем связано слово."]],
     [["Матн устидаги тўртта тугма", "Четыре кнопки над текстом"], ["Тинглаш, ҳаракатни яшириш, эъробни ранг билан кўрсатиш, таржима ва шарҳни ёпиш.", "Слушать, скрыть огласовки, показать иъраб цветом, убрать перевод и пояснения."]],
     [["Манба тугмаси", "Кнопка источника"], ["Изоҳ охиридаги «Жомий, 25» каби ёзув китобдан иқтибосни ва саҳифасини очади.", "Надпись вроде «Джами, 25» в конце пояснения открывает цитату и страницу книги."]],
-    [["Кейин машқ ва такрор", "Затем упражнения и повторение"], ["Машқлар ҳар дарснинг ичида. Луғатдан қўшган сўзларингиз бош саҳифада қайта сўралади.", "Упражнения — внутри урока. Слова, добавленные из словаря, повторяются на главной."]]];
-  const p = A.varaq(`<h2>${T(["Иловадан фойдаланиш", "Как пользоваться"])}</h2><ol class="yk">${q.map(x => `<li><b>${H(x[0])}</b><br>${H(x[1])}</li>`).join("")}</ol><button class="tm">${z("boshla")}</button>`); $(".tm", p).onclick = () => A.orqaga(); S.yo = 1; A.saqla();
+    [["Кейин машқ ва такрор", "Затем упражнения и повторение"], ["Машқлар ҳар дарснинг ичида. Луғатдан қўшган сўзларингиз бош саҳифада қайта сўралади.", "Упражнения — внутри урока. Слова, добавленные из словаря, повторяются на главной."]],
+    [["Созлама тугмаси", "Кнопка настроек"], ["Тил, мавзу, ҳарф ўлчами ва ўқиш тезлиги бош саҳифанинг юқорисида ўзгартирилади.", "Язык, тема, размер шрифта и скорость чтения меняются вверху главной страницы."]]];
+  const h = `<h2>${T(["Иловадан фойдаланиш", "Как пользоваться"])}</h2><ol class="yk">${q.map(x => `<li><b>${H(x[0])}</b><br>${H(x[1])}</li>`).join("")}</ol><button class="tm">${z("boshla")}</button>`, p = v || A.varaq(h);
+  if (v) { const q = $(".vq", v); $(".vi", v).innerHTML = h; q.classList.remove("tlq"); $(".yq", v).setAttribute("aria-label", z("yop")); q.scrollTop = 0; q.focus({ preventScroll: true }); }
+  $(".tm", p).onclick = () => A.orqaga(); S.yo = 1; A.saqla();
 }
 
 /* ---------- бош саҳифа ---------- */
@@ -82,5 +97,5 @@ A.sahifa_bosh = (joy, q) => {
 };
 
 A.korinish(); history.scrollRestoration = "manual"; history.replaceState({ c: 1 }, "");
-A.royxatlar().then(() => { ST.push({ n: "bosh" }); chiz(ST[0]); if (!S.yo) yol(); A.nusxa(true); });
+A.royxatlar().then(() => { ST.push({ n: "bosh" }); chiz(ST[0]); if (tilKerak()) tilSor(); else if (!S.yo) yol(); A.nusxa(true); });
 })();
