@@ -138,8 +138,8 @@ A.bezak = (s, k, b, yal) => {
   const bir = (a, z) => L.slice(a, z).map((c, i) => yal && (b.x || a + i !== k) ? A.yalang(c) : c).join("");
   const o = bir(0, k), m = bir(k, e), y = bir(e);
   /* Amiri: لَمُ каби сўз охирида «мим» шакли ҳаракатга боғлиқ, шунинг учун қора сўз устида рангли сўзнинг ҳаракат турган бурчаги (ebm).
-     رِك да ҳарф оралиғи ҳаракатга боғлиқ (ebk) */
-  const mim = !b.x && !y && (/[\u0650\u064D]/.test(m) ? /[لك]\u0651?\u0650م$/ : /[لك]\u0651?[\u064E\u064F\u0652]م$/).test(o), kaf = y[0] === "ك" && /[دذرزو]$/.test(A.yalang(o)) ? " ebk" : "";
+     رِك да ҳарф оралиғи ҳаракатга боғлиқ (ebk). «با» ҳаракатсиз бўлса лигатура бўлиб торайди (ebl) */
+  const mim = !b.x && !y && (/[\u0650\u064D]/.test(m) ? /[لك]\u0651?\u0650م$/ : /[لك]\u0651?[\u064E\u064F\u0652]م$/).test(o), kaf = y[0] === "ك" && /[دذرزو]$/.test(A.yalang(o)) ? " ebk" : m === "\u064B" && y === "ا" && /(^|[اأإدذرزو])[بتثنيئ]$/.test(A.yalang(o)) ? " ebl" : "";
   return b.x ? `<span class="eb ebx" data-h="${b.h}" data-u="${esc((L[k] === "ا" && !/ل[\u064B-\u0652]*$/.test(o) ? o : o.replace(/[\u064B-\u0652]+$/, "")) + A.yalang(m) + y)}" data-j="${o.length},${o.length + m.length}">${esc(o + m + y)}</span>`
     : `<span class="eb ${mim ? "ebm" + (m === "\u0650" || m === "\u064D" ? " ebp" : "") : "ebh" + kaf}" data-h="${b.h}" data-u="${esc(mim ? o + m : o + y)}">${esc(o + m + y)}</span>`;
 };

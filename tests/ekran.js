@@ -18,10 +18,11 @@ const xato = []; const X = s => { xato.push(s); };
   const surat = async (p, n) => { if (sur) { await p.waitForTimeout(250); await p.screenshot({ path: path.join(sur, n + ".png") }); } };
   const kichik = async (p, j) => { const d = await p.evaluate(() => [...document.querySelectorAll("button")].filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height < 43.5 && !b.matches(".mnb,.yul"); }).map(b => b.className + ":" + b.textContent.slice(0, 12))); if (d.length) X(`44px дан кичик тугма (${j}): ${d.slice(0, 4).join(", ")}`); };
   let kart = 0, mq = 0;
-  await Promise.all([["uz", "kun"], ["ru", "tun"], ["lat", "kun"]].map(async ([til, mavzu]) => {
+  /* дарслар ҳар тилда икки саҳифага бўлинади: ҳаммаси текширилади, вақти қисқаради */
+  await Promise.all([Promise.all([["uz", "kun"], ["ru", "tun"], ["lat", "kun"]].flatMap(a => [[...a, 0], [...a, 1]]).map(async ([til, mavzu, qism]) => {
     const p = await yangi(til, mavzu); await ens(p, "бош"); await kichik(p, "бош"); await surat(p, til + "-bosh");
     const dl = await p.evaluate(() => AK.tayyor());
-    for (const k of dl) {
+    for (const k of dl.filter((_, i) => i % 2 === qism)) {
       const [kt] = k.split("/"); await p.evaluate(k => AK.bor("dars", { k }), k); await p.waitForSelector(".mas"); await ens(p, k); await kichik(p, k); if (til !== "lat") await surat(p, til + "-matn");
       await p.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true)); await ens(p, k + " пардалар очиқ");
       if (til === "uz" && sur) await p.screenshot({ path: path.join(sur, "uz-toliq.png"), fullPage: true });
@@ -37,8 +38,8 @@ const xato = []; const X = s => { xato.push(s); };
       const qol = await p.evaluate(() => [...document.querySelectorAll(".asl, .shr, .jd, .ms, .th li")].filter(e => e.getClientRects().length && /[А-яЎўҚқҒғҲҳA-Za-z]/.test(e.innerText)).map(e => e.className + ": " + e.innerText.replace(/[\u0600-\u06FF\s]+/g, " ").slice(0, 60))); if (qol.length) X(`таржима ўчиқ, лекин ${qol.length} жойда қолди (${til}, ${k}): ${qol[0]}`);
       await p.click("[data-o=h]"); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(60);
       /* эъроб режими: ранг фақат эъроб белгисида, икки қават устма-уст, ҳарф ўрни ўлчанган */
-      (await p.evaluate(k => { const y = [], d = AK.DARS[k], q = document.createElement("span"); q.className = "olch"; q.dir = "rtl"; q.lang = "ar"; document.body.append(q); const en = (s, n) => { q.style.fontKerning = n ? "none" : "auto"; q.textContent = s; return q.getBoundingClientRect().width; };
-        document.querySelectorAll("#sahifa .s").forEach(x => { const t = d.G[x.dataset.g].W[x.dataset.s], b = AK.belgi(t), e = x.querySelector(".eb"); if (!!b !== !!e) return y.push("ранг: " + t.s); if (x.textContent !== t.s) y.push("сўз ўзгарди: " + t.s); if (!e) return; if (getComputedStyle(x).color === getComputedStyle(e, e.matches(".ebh") ? null : "::after").color) y.push("рангсиз: " + t.s); if (Math.abs(en(t.s, e.matches(".ebk")) - en(e.dataset.u, e.matches(".ebk"))) > .5) y.push("қаватлар тенг эмас: " + t.s); if (b.x && !/em$/.test(e.style.getPropertyValue("--o"))) y.push("ўлчанмаган: " + t.s); });
+      (await p.evaluate(k => { const y = [], d = AK.DARS[k], q = document.createElement("span"); q.className = "olch"; q.dir = "rtl"; q.lang = "ar"; document.body.append(q); const en = (s, n, l) => { q.style.fontKerning = n ? "none" : "auto"; q.style.fontFeatureSettings = l ? '"rlig" 0' : "normal"; q.textContent = s; return q.getBoundingClientRect().width; };
+        document.querySelectorAll("#sahifa .s").forEach(x => { const t = d.G[x.dataset.g].W[x.dataset.s], b = AK.belgi(t), e = x.querySelector(".eb"); if (!!b !== !!e) return y.push("ранг: " + t.s); if (x.textContent !== t.s) y.push("сўз ўзгарди: " + t.s); if (!e) return; if (getComputedStyle(x).color === getComputedStyle(e, e.matches(".ebh") ? null : "::after").color) y.push("рангсиз: " + t.s); if (Math.abs(en(t.s, e.matches(".ebk"), e.matches(".ebl")) - en(e.dataset.u, e.matches(".ebk"), e.matches(".ebl"))) > .5) y.push("қаватлар тенг эмас: " + t.s); if (b.x && !/em$/.test(e.style.getPropertyValue("--o"))) y.push("ўлчанмаган: " + t.s); });
         q.remove(); return y; }, k)).forEach(X);
       /* яширин замир матнда йўқ, эъроби феълининг карточкасида; маҳзуф сўз кўринади */
       (await p.evaluate(k => { const y = [], d = AK.DARS[k]; for (const g of Object.values(d.G)) for (const t of g.w) { const e = document.querySelector(`#sahifa .s[data-g="${g.id}"][data-s="${t.id}"]`); if (t.mz !== 2) { if (!e) y.push("сўз матнда йўқ: " + g.id + ":" + t.id); else if (t.mz && getComputedStyle(e).display === "none") y.push("маҳзуф сўз кўринмайди: " + g.id + ":" + t.id); continue; } if (e) y.push("яширин замир матнда: " + g.id + ":" + t.id); if (g.w.filter(x => AK.yashirin(g, x).includes(t)).length !== 1) y.push("яширин замир карточкада йўқ: " + g.id + ":" + t.id); } return y.map(s => k + " " + s); }, k)).forEach(X);
@@ -60,11 +61,12 @@ const xato = []; const X = s => { xato.push(s); };
           const r = j.querySelector(".mqn"); if (!r.classList.contains(togri ? "tg" : "xt")) y.push((togri ? "тўғри жавоб қабул қилинмади: " : "нотўғри жавоб ўтиб кетди: ") + nom); else if (!togri && !r.querySelector("p")) y.push("сабаб йўқ: " + nom); if (/undefined|NaN/.test(r.innerText)) y.push("изоҳ матни: " + nom); }
         j.remove(); return [n, y]; }, k); mq += m[0]; m[1].forEach(X);
     }
+    if (qism) return p.context().close(); await p.evaluate(() => AK.hammasi());
     /* эъроб ранги: ҳаракатсиз қават ҳарф шаклини ўзгартирмайди (акс ҳолда ҳарфнинг ўзи ҳам рангли чиқади) */
     if (til === "uz") (await p.evaluate(async () => {
       await document.fonts.load("80px Amiri", "با"); const W = 900, k = document.createElement("canvas"); k.width = W; k.height = 320; const x = k.getContext("2d", { willReadFrequently: true }), bor = new Set(), y = [];
       const r = (s, n) => { x.font = "80px Amiri"; x.fontKerning = n ? "none" : "auto"; x.direction = "rtl"; x.textAlign = "right"; x.clearRect(0, 0, W, 320); x.fillText(s, W - 60, 180); return x.getImageData(0, 0, W, 320).data; };
-      for (const d of Object.values(AK.DARS)) for (const g of Object.values(d.G)) for (const t of g.w) { const b = AK.belgi(t); if (b) for (const yal of [0, 1]) { const e = AK.el(AK.bezak(t.s, b.i, b, yal)), f = e.textContent, u = e.dataset.u; if (bor.has(f + u)) continue; bor.add(f + u); const n = e.matches(".ebk"), a = r(f, n).slice(), c = r(u, n); let q = 0; for (let i = 3; i < a.length; i += 4) if (c[i] > 160 && a[i] < 60) q++; if (q > 12) y.push("ҳарф шакли ўзгаради: " + f); } }
+      for (const d of Object.values(AK.DARS)) for (const g of Object.values(d.G)) for (const t of g.w) { const b = AK.belgi(t); if (b) for (const yal of [0, 1]) { const e = AK.el(AK.bezak(t.s, b.i, b, yal)), f = e.textContent, u = e.dataset.u; if (bor.has(f + u) || e.matches(".ebl")) continue; /* .ebl лигатурасиз чизилади, canvas буни билмайди: кенглиги юқорида текширилади */ bor.add(f + u); const n = e.matches(".ebk"), a = r(f, n).slice(), c = r(u, n); let q = 0; for (let i = 3; i < a.length; i += 4) if (c[i] > 160 && a[i] < 60) q++; if (q > 12) y.push("ҳарф шакли ўзгаради: " + f); } }
       return y; })).forEach(X);
     /* таржима ўчиқ бўлса ҳам қидирувдан очилган шарҳ кўринади, тугма уни яна ёпади */
     { await p.evaluate(k => { AK.S.tj = 0; AK.joyga(k + "|m-1 .shr"); }, dl[0]); await p.waitForSelector("#m-1 .shr.yon"); const s = () => p.evaluate(() => [0, 1].map(i => document.querySelector(`#m-${i} .shr`).getClientRects().length > 0).join()); if (await s() !== "false,true") X("қидирилган шарҳ: " + await s());
@@ -77,14 +79,14 @@ const xato = []; const X = s => { xato.push(s); };
     if (sur && til !== "lat") for (const [n, g, s, v] of [["1", "2a", "mufrad", "nahv"], ["2", "3a", "an", "nahv"], ["3", "4b", "yataatta", "sarf"], ["4", "2a", "lafz", "mano"]]) { await p.evaluate(([g, s, v]) => { const d = Object.values(AK.DARS)[0], G = d.G[g]; AK.kartochka(G, G.W[s], null, v); }, [g, s, v]); await surat(p, `${til}-kart${n}`); await p.goBack(); }
     if (sur && til === "uz") { for (const [n, t] of [["omil", "omil"], ["har", "har"], ["tar", "tar"], ["var", "var"], ["tart", "tart"]]) { await p.evaluate(t => { const d = Object.values(AK.DARS)[0]; AK.bor("sinovda", { r: [d.mashq.find(x => x.t === t)] }); }, t); if (n === "var") await p.locator(".vt button").nth(1).click(); await surat(p, "uz-mashq-" + n); await p.goBack(); } }
     await p.context().close();
-  }));
+  })),
   /* file:// ва биринчи очилиш */
-  { const p = await yangi("uz", "kun", "file://" + path.join(R, "index.html")); await p.click(".dv"); await p.waitForSelector(".mas"); await p.context().close(); }
-  { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); await c.route(/telegram\.org/, r => r.abort()); const p = await c.newPage(); await p.goto(uy); await p.waitForSelector(".yk"); await surat(p, "uz-yol"); await p.click(".vq .tm"); await p.click(".szl"); await p.waitForSelector(".soz"); await surat(p, "uz-sozlama"); await c.close(); }
+  (async () => { const p = await yangi("uz", "kun", "file://" + path.join(R, "index.html")); await p.click(".dv"); await p.waitForSelector(".mas"); await p.context().close(); })(),
+  (async () => { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); await c.route(/telegram\.org/, r => r.abort()); const p = await c.newPage(); await p.goto(uy); await p.waitForSelector(".yk"); await surat(p, "uz-yol"); await p.click(".vq .tm"); await p.click(".szl"); await p.waitForSelector(".soz"); await surat(p, "uz-sozlama"); await c.close(); })(),
   /* янги нусха: бир марта ўзи янгиланади */
-  { const c = await br.newContext(); await c.route(/telegram\.org/, r => r.abort()); await c.route(/nusxa\.js/, r => r.fulfill({ contentType: "text/javascript", body: 'window.AK_NUSXA="999"' })); const p = await c.newPage(); let n = 0; p.on("request", r => { if (r.isNavigationRequest()) n++; }); await p.goto(uy); await p.waitForSelector(".yangi", { timeout: 5000 }).catch(() => X("«Янгилаш» тугмаси чиқмади")); if (n !== 2 || !p.url().includes("v=999")) X("нусха янгиланиши: " + n + " " + p.url()); await c.close(); }
+  (async () => { const c = await br.newContext(); await c.route(/telegram\.org/, r => r.abort()); await c.route(/nusxa\.js/, r => r.fulfill({ contentType: "text/javascript", body: 'window.AK_NUSXA="999"' })); const p = await c.newPage(); let n = 0; p.on("request", r => { if (r.isNavigationRequest()) n++; }); await p.goto(uy); await p.waitForSelector(".yangi", { timeout: 5000 }).catch(() => X("«Янгилаш» тугмаси чиқмади")); if (n !== 2 || !p.url().includes("v=999")) X("нусха янгиланиши: " + n + " " + p.url()); await c.close(); })(),
   /* Telegram: орқага тугмаси, булутга сақлаш ва тиклаш (сохта WebApp) */
-  { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); let ombor = {}, tugma = "";
+  (async () => { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); let ombor = {}, tugma = "";
     await c.route(/telegram\.org/, r => r.fulfill({ contentType: "text/javascript", body: `window.Telegram={WebApp:{initData:"x",colorScheme:"dark",ready(){},expand(){},isVersionAtLeast(){return true},setHeaderColor(){},setBackgroundColor(){},onEvent(){},openLink(u){window.__l=u},HapticFeedback:{notificationOccurred(){}},BackButton:{onClick(f){window.__b=f},show(){window.__t("1")},hide(){window.__t("0")}},CloudStorage:{setItem(k,v,f){if(v.length>4096)throw Error("узун");window.__s(k,v).then(()=>f&&f(null,true))},getItem(k,f){window.__o(k).then(v=>f(null,v))},getItems(a,f){Promise.all(a.map(window.__o)).then(v=>f(null,Object.fromEntries(a.map((k,i)=>[k,v[i]]))))}}}}` }));
     await c.exposeFunction("__s", (k, v) => { ombor[k] = v; }); await c.exposeFunction("__o", k => ombor[k] || ""); await c.exposeFunction("__t", x => { tugma = x; });
     const p = await c.newPage(); p.on("pageerror", e => X("Telegram, JS хатоси: " + e.message)); await p.goto(uy); await p.click(".vq .tm"); await p.click(".dv"); await p.waitForSelector(".mas"); if (tugma !== "1") X("Telegram орқага тугмаси чиқмади");
@@ -96,7 +98,8 @@ const xato = []; const X = s => { xato.push(s); };
     /* бош саҳифадан «Дарслар»га: Telegram тугмаси ва саҳифадаги ‹ */
     await p.evaluate(() => window.__b()); await p.waitForURL(/tanlov\.html/).catch(() => X("Telegram тугмаси «Дарслар»га қайтармади")); await p.waitForFunction(() => document.querySelector(".kitob")); if (tugma !== "0") X("«Дарслар»да орқага тугмаси қолди");
     await p.goto(uy); await p.click(".orq"); await p.waitForURL(/tanlov\.html/).catch(() => X("‹ «Дарслар»га қайтармади")); await p.goto(uy); await p.waitForSelector(".kt");
-    await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800); const t = await p.evaluate(() => [AK.S.til, Object.keys(AK.S.m).length, Object.keys(localStorage)]); if (t[0] !== "ru" || t[1] < 300) X("булутдан тикланмади: " + t); await c.close(); }
+    await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800); const t = await p.evaluate(() => [AK.S.til, Object.keys(AK.S.m).length, Object.keys(localStorage)]); if (t[0] !== "ru" || t[1] < 300) X("булутдан тикланмади: " + t); await c.close(); })(),
+  ]);
   await br.close(); srv.close();
   console.log(`Карточка ${kart}, машқ синови ${mq}`); [...new Set(xato)].forEach(s => console.log("  ✗", s)); console.log(xato.length ? "ХАТО: " + xato.length : "Экран: ҳаммаси жойида"); process.exit(xato.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
