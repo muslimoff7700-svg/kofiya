@@ -181,6 +181,7 @@ const UN = { ب: "б", ت: "т", ث: "с", ج: "ж", ح: "ҳ", خ: "х", د: "д
 const UNR = { ج: "дж", ح: "х", ض: "д", غ: "г", ق: "к", ه: "х" };
 const UNK = { ح: "х", غ: "г", ق: "к", ه: "х" };
 A.oqil = a => {
+  if (/\s/.test(a)) return a.split(/\s+/).map(A.oqil).join(" ");
   const ru = S.til === "ru", ky = S.til === "ky", O = ru ? "а" : ky ? "аа" : "о", h = c => (ru && UNR[c]) || (ky && UNK[c]) || UN[c]; let r = "";
   if (/^الله/.test(A.yalang(a))) return ru ? "Аллах" : T(["Аллоҳ", "", "Аллах"]);
   let s = a, bosh = "";
