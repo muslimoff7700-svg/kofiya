@@ -31,6 +31,12 @@ kez(A.LG, "LG"); kez(A.IR, "IR"); kez(A.BG, "BG"); kez(A.JM, "JM"); kez(A.TUR, "
 for (const k in A.MN) { if (!A.MK[A.MN[k].k]) X("китоб йўқ:", k); kez(A.MN[k].t, "MN." + k); if (/[﴿﴾]|تعالى/.test(A.MN[k].ar)) X("иқтибосда оят:", k); }
 Object.values(A.DARS).forEach(d => kez(oddiy(d), d.k));
 
+/* 1в. Арабча кетма-кетлик ўнгдан: санаш «،», ўзгариш «←» билан; рафъ–насб–жарр жадвали o: 1 */
+{ const AH = "[\\u0600-\\u06FF]", YON = [new RegExp(AH + "\\**\\s*[,→]\\s*\\**" + AH), new RegExp("،[^,;:.()А-яЎўҚқҒғҲҳ]* (ва|ҳамда|ёки|и|или) " + AH)], kor = new Set();
+  const yur = (o, yol) => { if (typeof o === "string") { if (!/[А-я]/.test(o) && !/[,→]/.test(o)) return; YON.forEach(r => { const m = r.exec(o); if (m) X("арабча кетма-кетлик чапдан:", yol, "…" + o.slice(Math.max(0, m.index - 12), m.index + 24)); }); } else if (o && typeof o === "object" && !kor.has(o)) { kor.add(o); for (const k in o) yur(o[k], yol + "." + k); } };
+  ["LG", "IR", "BG", "JM", "MN", "ROYXAT", "KITOB", "DARS"].forEach(k => yur(A[k], k));
+  Object.values(A.DARS).forEach(d => d.masala.forEach((m, i) => { if (m.jadval && !m.jadval.o && ["рафъ", "насб", "жарр"].filter(h => m.jadval.b.some(x => x[0].includes(h))).length > 1) X("жадвал ўнгдан бошланмаган (o: 1):", d.k, i + 1); })); }
+
 /* 1а. Ҳар масалада шарҳ бор */
 Object.values(A.DARS).forEach(d => d.masala.forEach((m, i) => { if (!m.sharh || !m.sharh.length) X("шарҳ йўқ:", d.k || "", i + 1, m.n[0]); }));
 /* 1б. Ихтилофда ҳар қавлнинг манбаси бор */

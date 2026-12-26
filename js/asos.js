@@ -100,7 +100,8 @@ A.lat = s => s.replace(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g, (c, i) => {
 const T = A.T = x => x == null ? "" : typeof x === "string" ? x : S.til === "ru" ? x[1] : S.til === "lat" ? A.lat(x[0]) : x[0];
 const esc = A.esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const AR = "\\u0600-\\u06FF";
-const ARQ = new RegExp("[" + AR + "](?:[" + AR + " .…]*[" + AR + "…])?", "g");
+/* Кетма-кет арабча сўзлар (، ← = /) битта бўлак: ўнгдан чапга ўқилади */
+const ARQ = new RegExp("[" + AR + "](?:[" + AR + " .…←=/]*[" + AR + "…])?", "g");
 A.ar = (s, c) => `<bdi class="a${c ? " " + c : ""}" dir="rtl" lang="ar">${esc(s)}</bdi>`;
 /* Матн: арабча бўлаклар ажратилади, **қалин**, [манба калити] */
 A.H = (x, manbasiz) => esc(T(x)).split(/(\[[a-z]+_[a-z0-9_]+\])/i).map(b => {

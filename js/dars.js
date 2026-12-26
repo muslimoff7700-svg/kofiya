@@ -17,7 +17,8 @@ A.soz = (t, g) => {
 A.gap = (g, c) => `<p class="ar${c ? " " + c : ""}" dir="rtl" lang="ar" data-gap="${g.id}">${g.w.map(t => A.soz(t, g)).join("")}</p>`;
 
 const parda = (nom, ich) => ich ? `<details class="prd"><summary>${typeof nom === "string" ? z(nom) : H(nom)}</summary><div class="pi">${ich}</div></details>` : "";
-const jadval = j => j ? `<div class="jd tjy"><table><thead><tr>${j.b.map(x => `<th>${H(x)}</th>`).join("")}</tr></thead><tbody>${j.q.map(q => `<tr>${q.map((x, i) => i ? `<td>${H(x)}</td>` : `<th>${H(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+/* o: 1 — жадвал ўнгдан бошланади, катак ичидаги матн ўз йўналишида қолади */
+const jadval = j => { if (!j) return ""; const K = x => j.o ? `<bdi dir="ltr">${H(x)}</bdi>` : H(x); return `<div class="jd tjy"${j.o ? ' dir="rtl"' : ""}><table><thead><tr>${j.b.map(x => `<th>${K(x)}</th>`).join("")}</tr></thead><tbody>${j.q.map(q => `<tr>${q.map((x, i) => i ? `<td>${K(x)}</td>` : `<th>${K(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`; };
 A.farqHtml = f => `<div class="fq">${ar(f.s, "kat")}<dl><dt>${z("kitobda")}</dt><dd>${H(f.k)}</dd><dt>${z("ilovada")}</dt><dd>${H(f.i)}</dd><dt>${z("sabab")}</dt><dd>${H(f.n)}</dd></dl></div>`;
 
 function masala(m, d) {
