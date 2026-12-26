@@ -48,7 +48,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .s { cursor: pointer; border-radius: 4px; -webkit-tap-highlight-color: transparent; } .s:hover { background: var(--pn); } .s:active { background: var(--cz); }
 .s.mz { display: none; } .er .s.mz { display: inline; color: var(--xr); font-size: .78em; } .er .s.mz::before { content: "("; } .er .s.mz::after { content: ")"; }
 [data-h=r] { --rk: var(--rf); } [data-h=n] { --rk: var(--ns); } [data-h=j] { --rk: var(--jr); } [data-h=z] { --rk: var(--jz); } .rng [data-h] { color: var(--rk); }
-.eb { position: relative; white-space: nowrap; } .eb::after { content: attr(data-u); content: attr(data-u) / ""; position: absolute; top: 0; right: 0; line-height: normal; pointer-events: none; }
+.eb { position: relative; white-space: nowrap; unicode-bidi: isolate; } .eb::after { content: attr(data-u); content: attr(data-u) / ""; position: absolute; top: 0; right: 0; line-height: normal; pointer-events: none; }
 .ebh { color: var(--rk); } .ebh::after { color: var(--mt); } .mz .ebh::after { color: var(--xr); } .ebx::after { color: var(--rk); clip-path: inset(-1em var(--o, 100%) -1em var(--c, 0)); }
 .ebk { font-kerning: none; } .ebl { font-feature-settings: "rlig" 0; } .ebm::after { color: var(--rk); clip-path: polygon(-.5em -1em, .37em -1em, .37em .29em, -.5em .29em); } .ebp::after { clip-path: polygon(-.5em 1.4em, .47em 1.4em, .47em 3em, -.5em 3em); }
 .olch { position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap; font-size: 100px; line-height: normal; }
