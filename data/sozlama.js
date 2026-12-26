@@ -5,7 +5,7 @@ AK.UY = "tanlov.html";
 /* Тиллар: [калити, номи, html lang]. Қирғизчанинг матни til/ky/ да, фақат шу тилни танлаганда юкланади.
    TIL_DARS — ўша тилга таржима қилинган дарслар (til/ky/<китоб>/001.js); қолгани ўзбекча чиқади */
 AK.TILLAR = [["uz", "Ўзбекча", "uz-Cyrl"], ["lat", "Oʻzbekcha", "uz-Latn"], ["ru", "Русский", "ru"], ["ky", "Кыргызча", "ky"]];
-AK.TIL_DARS = { ky: ["kofiya/1", "kofiya/2", "kofiya/3", "kofiya/4", "kofiya/5", "kofiya/6", "kofiya/7", "kofiya/8", "kofiya/9", "kofiya/10", "kofiya/11", "kofiya/12", "kofiya/13", "kofiya/14", "kofiya/15", "kofiya/16", "kofiya/17", "kofiya/18", "kofiya/19", "kofiya/20", "kofiya/21", "kofiya/22", "kofiya/23"] };
+AK.TIL_DARS = { ky: ["kofiya/1", "kofiya/2", "kofiya/3", "kofiya/4", "kofiya/5", "kofiya/6", "kofiya/7", "kofiya/8", "kofiya/9", "kofiya/10", "kofiya/11", "kofiya/12", "kofiya/13", "kofiya/14", "kofiya/15", "kofiya/16", "kofiya/17", "kofiya/18", "kofiya/19", "kofiya/20", "kofiya/21", "kofiya/22", "kofiya/23", "kofiya/24"] };
 AK.NOM = { ar: "كُتُبُ الْعَرَبِيَّةِ", n: ["Араб тили китоблари", "Книги по арабскому языку"] };
 /* Ҳамма китобда учрайдиган машқ мавзулари (дарсга хоси дарс файлида, mavzu да) */
 AK.MAVZU = {
