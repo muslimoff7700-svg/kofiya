@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Дарслар</title>
+<title>Мифтоҳул баён</title>
+<link rel="icon" type="image/webp" href="rasm/logo.webp">
 <!-- Ботнинг меню тугмаси шу саҳифани очади. Янги китоб ёки видеодарс: пастдаги BOLIMLAR га бир қатор. -->
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Noto Sans", system-ui, sans-serif; }
 main { max-width: 680px; margin: 0 auto; padding: 24px 16px 40px; }
-h1 { margin: 0 0 16px; font: 600 24px/1.3 "Noto Serif", Georgia, serif; color: var(--red); }
+/* тепадаги логотип ва ном: ўлчами олдиндан берилган, расм юкланганда рўйхат сакрамайди */
+.bosh { text-align: center; }
+.bosh img { display: block; width: 140px; height: 140px; margin: 0 auto 8px; }
+h1 { margin: 0; font: 600 24px/1.3 "Noto Serif", Georgia, serif; }
+.bosh p { margin: 2px 0 0; color: var(--mut); font-size: 14px; }
 h2 { margin: 24px 0 10px; font: 600 18px/1.3 "Noto Serif", Georgia, serif; }
 .kitob { display: block; margin: 0 0 12px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: inherit; text-decoration: none; }
 a.kitob:active { border-color: var(--red); }
@@ -29,7 +34,7 @@ a.kitob:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 </style>
 </head>
 <body>
-<main><h1>Дарслар</h1><div id="royxat"></div></main>
+<main><header class="bosh"><img src="rasm/logo.webp" width="140" height="140" alt=""><h1>Мифтоҳул баён</h1><p>Араб тили дарслари</p></header><div id="royxat"></div></main>
 <script>
 /* tayyor: false бўлса, тугма босилмайди ва «тез кунда» деб туради */
 const BOLIMLAR = [
@@ -37,6 +42,7 @@ const BOLIMLAR = [
     { ar: "مَبْدَأُ الْقِرَاءَةِ", nom: "Мабдаъул қироат", izoh: "Ўқиш китоби", url: "https://muslimoff7700-svg.github.io/Qiroat/", tayyor: true },
     { ar: "الْكَافِيَةُ", nom: "Кофия", izoh: "Наҳв матни, Ибн ал-Ҳожиб", url: "https://muslimoff7700-svg.github.io/kofiya/", tayyor: true },
     { ar: "دُرُوسُ الْبَلَاغَةِ", nom: "Дурусул балоға", izoh: "Балоғат дарслари: маъоний, баён, бадиъ", url: "https://muslimoff7700-svg.github.io/Qiroat/?kitob=balogat", tayyor: true },
+    { ar: "عُنْوَانُ الْبَيَانِ", nom: "Унвонул баён", izoh: "Насиҳатлар, аш-Шабровий", url: "", tayyor: false },
   ] },
   { nom: "Видеодарслар", royxat: [
     { nom: "Мабдаъул қироат 1", izoh: "", url: "", tayyor: false },
