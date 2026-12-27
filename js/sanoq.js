@@ -6,7 +6,9 @@ window.sanoq = (function () {
   if (location.origin !== H) return function () {};
   function yubor(x) { f.contentWindow.postMessage(x, H); }
   function och() {
-    f = document.createElement("iframe"); f.hidden = true; f.src = "/kofiya/sanoq.html";
+    f = document.createElement("iframe"); f.title = "Саноқ"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.src = "/kofiya/sanoq.html";
+    /* hidden ёки display:none қилма: ойна ўлчами 0×0 бўлиб, Метрика ташрифни робот деб ўйлаши мумкин */
+    f.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;border:0;visibility:hidden;pointer-events:none;z-index:-1";
     f.onload = function () { tayyor = true; navbat.splice(0).forEach(yubor); };
     document.body.appendChild(f);
   }
