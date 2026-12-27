@@ -35,6 +35,7 @@ a.kitob:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 </head>
 <body>
 <main><header class="bosh"><img src="rasm/logo.webp" width="140" height="140" alt=""><h1>Мифтоҳул баён</h1><p>Араб тили дарслари</p></header><div id="royxat"></div></main>
+<script src="js/sanoq.js"></script>
 <script>
 /* tayyor: false бўлса, тугма босилмайди ва «тез кунда» деб туради */
 const BOLIMLAR = [
@@ -91,10 +92,12 @@ document.getElementById("royxat").innerHTML = BOLIMLAR.map((b) => `<section><h2>
 /* Бегона ҳавола (YouTube) Telegram ичида алоҳида очилади: шу ойнада очилса, ўқувчи ботга қайта олмай қолади */
 document.getElementById("royxat").addEventListener("click", (e) => {
   const a = e.target.closest("a.kitob");
+  if (a && !a.href.startsWith(OZIMIZ)) { const n = a.querySelector(".nom").textContent; if (window.sanoq) sanoq("/video/" + encodeURIComponent(n), "Видео: " + n); }
   if (!a || !TG || !TG.openLink || a.href.startsWith(OZIMIZ)) return;
   e.preventDefault();
   TG.openLink(a.href);
 });
+if (window.sanoq) sanoq("/kofiya/tanlov.html", "Дарслар");
 </script>
 </body>
 </html>
