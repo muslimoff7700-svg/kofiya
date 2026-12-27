@@ -9,6 +9,8 @@ function chiz(p) {
   A.jim(); const f = () => { sah.className = "p-" + p.n; A["sahifa_" + p.n](sah, p); scrollTo(0, p.y || 0); };
   const k = [p.k].filter(Boolean); if (k.length && !A.DARS[p.k]) { sah.innerHTML = `<p class="bosh2">…</p>`; A.yukla(p.k).then(() => sahifa() === p && f(), () => { sah.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button></header><p class="bosh2">${T(["Дарс юкланмади. Интернетни текшириб, қайта очинг.", "Урок не загрузился. Проверьте интернет и откройте снова.", "Сабак жүктөлгөн жок. Интернетти текшерип, кайра ачыңыз."])}</p>`; }); } else f();
   A.tgOrqa();
+  const bl = /^(bosh|dars)$/.test(p.n) ? "" : p.n; /* саноқ (Метрика): китоб/дарс/бўлим */
+  if (window.sanoq) sanoq(location.pathname.replace(/[^/]*$/, "") + [p.k, bl].filter(Boolean).join("/"), [(A.kitob((p.k || "").split("/")[0]) || A.KITOB[0]).qi[0], p.k && p.k.split("/")[1] + "-дарс", bl].filter(Boolean).join(" · "));
 }
 const eslab = () => { const p = sahifa(); if (p) p.y = scrollY; };
 A.bor = (n, a) => { while (ST.length && oxirgi().p) { oxirgi().p.remove(); ST.pop(); } document.body.classList.remove("qulf"); eslab(); const p = Object.assign({ n }, a); ST.push(p); history.pushState({ c: ST.length }, ""); chiz(p); return p; };

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Саноқ</title>
+<!-- Яндекс Метрика (ботдан неча киши фойдаланаётгани). Ҳисоблагич рақами фақат шу ерда: «Кофия», «Дарслар» саҳифаси
+     ва Qiroat репозиторийсидаги учала илова шу саҳифани яширин iframe да очади ва очилган бўлим манзилини postMessage билан беради.
+     Метрикани иловаларнинг ўзига қўйма: у саҳифа манзилини юборади, иловалар манзилида эса (#tgWebAppData…) ўқувчининг Telegram маълумоти бор. -->
+</head>
+<body>
+<script>
+(function () {
+  var ID = 115943385;
+  if (parent === window) return;
+  window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym.l = +new Date();
+  var s = document.createElement("script"); s.async = true; s.src = "https://mc.yandex.ru/metrika/tag.js"; document.head.appendChild(s);
+  /* defer — ўзи ҳеч нарса юбормайди, фақат hit; вебвизор ва босишлар харитаси ўчиқ */
+  window.ym(ID, "init", { defer: true, webvisor: false, clickmap: false, trackLinks: false, accurateTrackBounce: true });
+  addEventListener("message", function (e) {
+    var d = e.data;
+    if (e.origin !== location.origin || e.source !== parent || !d || typeof d.sanoq !== "string") return;
+    window.ym(ID, "hit", location.origin + d.sanoq, { title: String(d.nom || ""), referer: "" });
+  });
+})();
+</script>
+</body>
+</html>
