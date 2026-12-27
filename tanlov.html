@@ -45,7 +45,7 @@ const BOLIMLAR = [
     { ar: "عُنْوَانُ الْبَيَانِ", nom: "Унвонул баён", izoh: "Насиҳатлар, Шибровий", url: "https://muslimoff7700-svg.github.io/Qiroat/?kitob=unvon", tayyor: true },
   ] },
   { nom: "Видеодарслар", royxat: [
-    { nom: "Мабдаъул қироат 1", izoh: "", url: "", tayyor: false },
+    { nom: "Мабдаъул қироат 1", izoh: "", url: "https://www.youtube.com/playlist?list=PLAWJMKyrf09c", tayyor: true },
     { nom: "Мабдаъул қироат 2", izoh: "", url: "", tayyor: false },
     { nom: "Мабдаъул қироат 3", izoh: "", url: "", tayyor: false },
     { nom: "Мабдаун наҳв", izoh: "", url: "", tayyor: false },
@@ -88,6 +88,13 @@ function tugma(k) {
   return k.tayyor ? `<a class="${sinf}" href="${k.url}${k.url.startsWith(OZIMIZ) ? TG_HASH : ""}">${ich}</a>` : `<div class="${sinf} kutish" aria-disabled="true">${ich}</div>`;
 }
 document.getElementById("royxat").innerHTML = BOLIMLAR.map((b) => `<section><h2>${b.nom}</h2>${b.royxat.map(tugma).join("")}</section>`).join("");
+/* Бегона ҳавола (YouTube) Telegram ичида алоҳида очилади: шу ойнада очилса, ўқувчи ботга қайта олмай қолади */
+document.getElementById("royxat").addEventListener("click", (e) => {
+  const a = e.target.closest("a.kitob");
+  if (!a || !TG || !TG.openLink || a.href.startsWith(OZIMIZ)) return;
+  e.preventDefault();
+  TG.openLink(a.href);
+});
 </script>
 </body>
 </html>
