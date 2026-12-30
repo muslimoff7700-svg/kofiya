@@ -15,6 +15,8 @@ A.dars = (kalit, d) => {
     m.gap.concat(m.misol).forEach(g => { g.m = i; g.d = kalit; g.W = {}; g.w.forEach(t => { t.g = g.id; g.W[t.id] = t; }); d.G[g.id] = g; });
   });
   d.mashq.forEach(x => { x.d = kalit; x.id = kalit + "#" + xesh([x.t, x.g, x.w, x.x, x.l, x.z, x.n, x.a, x.s && x.s[0]].join("|")); });
+  /* es — саволнинг олдинги матни: ўзгарган машқнинг натижаси янги калитга ўтади */
+  d.mashq.forEach(x => { if (!x.es) return; const e = kalit + "#" + xesh([x.t, x.g, x.w, x.x, x.l, x.z, x.n, x.a, x.es].join("|")), M = (A.S || {}).m; if (M && M[e] && !M[x.id]) { M[x.id] = M[e]; delete M[e]; } });
   A.DARS[kalit] = d;
 };
 function xesh(s) { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); }
