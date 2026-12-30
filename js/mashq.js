@@ -100,21 +100,23 @@ function oyin(joy, sarl, r) {
 }
 A.sahifa_mashq = (joy, q) => { const d = A.DARS[q.k]; let r = q.x ? d.mashq.filter(x => x.id === q.x) : d.mashq.filter(x => !q.m || x.m === q.m); const yo = r.filter(x => !(S.m[x.id] && S.m[x.id].j)); r = yo.concat(r.filter(x => !yo.includes(x))); oyin(joy, H(q.m || q.x ? mavzu(r[0]) : A.Z.mashqlar), r); };
 
+/* Синов ва хатолар ҳар китобда алоҳида: q.kt — китоб калити, бошқа китобнинг саволи аралашмайди */
+const ust = q => q.kt ? `<p class="ust">${H(A.kitob(q.kt).qi)}</p>` : "";
 /* Синовлар: тайёр дарслардан аралаш 10 та */
 A.sahifa_sinov = (joy, q) => {
-  const h = A.tayyor(), tan = new Set(q.tan || h); q.tan = [...tan];
-  joy.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button><div><h1>${z("sinov")}</h1></div></header><p class="xr izz">${T(["Танланган дарслардан аралаш 10 та савол.", "10 вопросов вперемешку из выбранных уроков.", "Тандалган сабактардан аралаш 10 суроо."])}</p>
-    <ul class="mv">${h.map(k => { const b = A.band(k); return `<li><label><input type="checkbox" value="${k}" ${tan.has(k) ? "checked" : ""}><span>${H(A.kitob(k.split("/")[0]).qi)}, ${b.d}. ${H(b.n)}</span></label></li>`; }).join("")}</ul><button class="tm">${z("boshla")}</button>`;
+  const h = A.tayyor(q.kt), tan = new Set(q.tan || h); q.tan = [...tan];
+  joy.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button><div>${ust(q)}<h1>${z("sinov")}</h1></div></header><p class="xr izz">${T(["Танланган дарслардан аралаш 10 та савол.", "10 вопросов вперемешку из выбранных уроков.", "Тандалган сабактардан аралаш 10 суроо."])}</p>
+    <ul class="mv">${h.map(k => { const b = A.band(k); return `<li><label><input type="checkbox" value="${k}" ${tan.has(k) ? "checked" : ""}><span>${q.kt ? "" : H(A.kitob(k.split("/")[0]).qi) + ", "}${b.d}. ${H(b.n)}</span></label></li>`; }).join("")}</ul><button class="tm">${z("boshla")}</button>`;
   $$("input", joy).forEach(i => i.onchange = () => { i.checked ? tan.add(i.value) : tan.delete(i.value); q.tan = [...tan]; $(".tm", joy).disabled = !tan.size; });
   $(".tm", joy).onclick = () => Promise.all([...tan].map(A.yukla)).then(d => A.bor("sinovda", { r: A.aral(d.flatMap(x => x.mashq)).slice(0, 10) }));
 };
 A.sahifa_sinovda = (joy, q) => oyin(joy, z("sinov"), q.r);
 
 /* Хатолар таҳлили: мавзу бўйича */
-A.sahifa_xato = joy => {
-  const b = Object.values(A.DARS).flatMap(d => d.mashq).filter(x => S.m[x.id]), g = {}; b.forEach(x => { const n = mavzu(x), k = n[0]; (g[k] = g[k] || { n, j: 0, xt: 0, r: [] }); g[k].j++; g[k].xt += S.m[x.id].x; if (!S.m[x.id].j) g[k].r.push(x); });
+A.sahifa_xato = (joy, q) => {
+  const b = Object.values(A.DARS).filter(d => !q.kt || d.k.startsWith(q.kt + "/")).flatMap(d => d.mashq).filter(x => S.m[x.id]), g = {}; b.forEach(x => { const n = mavzu(x), k = n[0]; (g[k] = g[k] || { n, j: 0, xt: 0, r: [] }); g[k].j++; g[k].xt += S.m[x.id].x; if (!S.m[x.id].j) g[k].r.push(x); });
   const m = Object.values(g).filter(x => x.xt).sort((a, c) => c.r.length - a.r.length || c.xt - a.xt);
-  joy.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button><div><h1>${z("xatolar")}</h1></div></header>` + (m.length ? `<p class="xr izz">${T(["Энг кўп адашган мавзулар юқорида.", "Сверху темы, где ошибок больше всего.", "Эң көп жаңылган темалар жогоруда."])}</p><ul class="mv">${m.map((x, i) => `<li><button data-i="${i}" ${x.r.length ? "" : "disabled"}><span>${H(x.n)}<small>${T([`жами хато: ${x.xt}`, `всего ошибок: ${x.xt}`, `бардык ката: ${x.xt}`])}</small></span><span class="nat${x.r.length ? "" : " tl"}">${x.r.length ? T([`${x.r.length} та қайта`, `повторить: ${x.r.length}`, `кайталоо: ${x.r.length}`]) : z("togri")}</span></button></li>`).join("")}</ul>` : `<p class="bosh2">${T(["Ҳали хато йўқ. Машқ ечсангиз, адашган мавзуларингиз шу ерда чиқади.", "Ошибок пока нет. Здесь появятся темы, в которых вы ошиблись.", "Азырынча ката жок. Көнүгүү иштесеңиз, жаңылган темаларыңыз ушул жерде чыгат."])}</p>`);
-  $$(".mv button", joy).forEach(q => q.onclick = () => A.bor("sinovda", { r: m[+q.dataset.i].r.slice() }));
+  joy.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button><div>${ust(q)}<h1>${z("xatolar")}</h1></div></header>` + (m.length ? `<p class="xr izz">${T(["Энг кўп адашган мавзулар юқорида.", "Сверху темы, где ошибок больше всего.", "Эң көп жаңылган темалар жогоруда."])}</p><ul class="mv">${m.map((x, i) => `<li><button data-i="${i}" ${x.r.length ? "" : "disabled"}><span>${H(x.n)}<small>${T([`жами хато: ${x.xt}`, `всего ошибок: ${x.xt}`, `бардык ката: ${x.xt}`])}</small></span><span class="nat${x.r.length ? "" : " tl"}">${x.r.length ? T([`${x.r.length} та қайта`, `повторить: ${x.r.length}`, `кайталоо: ${x.r.length}`]) : z("togri")}</span></button></li>`).join("")}</ul>` : `<p class="bosh2">${T(["Ҳали хато йўқ. Машқ ечсангиз, адашган мавзуларингиз шу ерда чиқади.", "Ошибок пока нет. Здесь появятся темы, в которых вы ошиблись.", "Азырынча ката жок. Көнүгүү иштесеңиз, жаңылган темаларыңыз ушул жерде чыгат."])}</p>`);
+  $$(".mv button", joy).forEach(b => b.onclick = () => A.bor("sinovda", { r: m[+b.dataset.i].r.slice() }));
 };
 })();
