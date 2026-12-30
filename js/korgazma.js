@@ -4,7 +4,7 @@
 const A = AK, { H, T } = A;
 const rg = r => r == null ? "" : ` c${r}`;
 
-/* doira: маъно — доира. h: toliq — ҳаммаси, bolak — бир бўлаги, tashqi — ундан ташқаридаги, лекин боғлиқ нарса; ichki, kesish, alohida — икки тушунча: бири иккинчисининг ичида, кесишган, ажралган */
+/* doira: маъно — доира. h: toliq — ҳаммаси, bolak — бир бўлаги, tashqi — ундан ташқаридаги, лекин боғлиқ нарса; ichki, kesish, alohida — икки тушунча: бири иккинчисининг ичида, кесишган, ажралган; uch… — уч тушунча: ичма-ич (uch), кичиги ўртасида, каттаси четда (uchy), кичигининг бир қисми ўртасида (uchb), шу ҳолда каттаси четда (uchn) */
 const SHAKL = {
   toliq: `<circle class="tl" cx="50" cy="34" r="26"/>`,
   bolak: `<circle cx="50" cy="34" r="26"/><path class="tl" d="M50 34V8a26 26 0 0 1 22.5 39z"/>`,
@@ -12,6 +12,10 @@ const SHAKL = {
   ichki: `<circle cx="50" cy="34" r="30"/><circle class="tl" cx="50" cy="43" r="14"/>`,
   kesish: `<circle cx="38" cy="34" r="22"/><circle cx="62" cy="34" r="22"/><path class="tl" d="M50 15.6A22 22 0 0 1 50 52.4 22 22 0 0 1 50 15.6z"/>`,
   alohida: `<circle cx="27" cy="34" r="19"/><circle class="tl" cx="73" cy="34" r="19"/>`,
+  uch: `<circle cx="50" cy="34" r="32"/><circle cx="50" cy="41" r="22"/><circle class="tl" cx="50" cy="48" r="11"/>`,
+  uchy: `<circle cx="31" cy="34" r="25"/><circle class="tl" cx="31" cy="42" r="12"/><circle cx="80" cy="34" r="17"/>`,
+  uchb: `<circle cx="60" cy="34" r="32"/><circle cx="60" cy="38" r="19"/><circle class="tl" cx="32" cy="42" r="16"/>`,
+  uchn: `<circle cx="38" cy="32" r="21"/><circle class="tl" cx="24" cy="48" r="16"/><circle cx="82" cy="34" r="16"/>`,
 };
 const TR = {
   doira: k => `<ul class="dr">${k.q.map(q => `<li class="${rg(q.r)}"><svg viewBox="0 0 100 68" aria-hidden="true">${SHAKL[q.h]}</svg><b>${H(q.n)}</b><span>${H(q.i)}</span></li>`).join("")}</ul>`,
