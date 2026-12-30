@@ -1,7 +1,7 @@
 /* Кўргазма: дарс масаласидаги kz рўйхати (docs/format.md). Ранглар: r: 0–3 — тоифа ранги, ҳамма турида бир хил */
 (function () {
 "use strict";
-const A = AK, { H, T, z } = A;
+const A = AK, { H, T } = A;
 const rg = r => r == null ? "" : ` c${r}`;
 
 /* doira: маъно — доира. h: toliq — ҳаммаси, bolak — бир бўлаги, tashqi — ундан ташқаридаги, лекин боғлиқ нарса */
@@ -19,5 +19,5 @@ const TR = {
   oson: k => `<ul class="osn">${k.q.map(q => `<li><b>${H(q[0])}</b><dl>${q.slice(1).map((x, i) => `<div class="${rg(k.r && k.r[i])}"><dt>${H(k.b[i])}</dt><dd>${H(x)}</dd></div>`).join("")}</dl></li>`).join("")}</ul>`,
   jadval: k => A.jadval(k),
 };
-A.korgazma = m => (m.kz || []).map((k, i) => `<figure class="kz kz${i} tjy"><figcaption><span>${H(k.s)}</span>${k.oz ? `<small class="yo">${z("ozmis")}</small>` : ""}</figcaption>${TR[k.t](k)}</figure>`).join("");
+A.korgazma = m => (m.kz || []).map((k, i) => `<figure class="kz kz${i} tjy"><figcaption>${H(k.s)}</figcaption>${TR[k.t](k)}</figure>`).join("");
 })();
