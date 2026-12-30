@@ -1,4 +1,4 @@
-/* Экран текшируви: node tests/ekran.js [скриншот папкаси]. 390px, telegram.org блокланган */
+/* Экран текшируви: node tests/ekran.js [скриншот папкаси]. DARS="isoguji/1[2-7]" — фақат шу дарслар (тузатгандан кейин тез қайта текшириш учун). 390px, telegram.org блокланган */
 "use strict";
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs"), http = require("http");
 const R = path.join(__dirname, ".."), sur = process.argv[2]; if (sur) fs.mkdirSync(sur, { recursive: true });
@@ -21,7 +21,7 @@ const xato = []; const X = s => { xato.push(s); };
   /* дарслар ҳар тилда икки саҳифага бўлинади: ҳаммаси текширилади, вақти қисқаради */
   await Promise.all([Promise.all([["uz", "kun"], ["ru", "tun"], ["lat", "kun"], ["ky", "kun"]].flatMap(a => [[...a, 0], [...a, 1]]).map(async ([til, mavzu, qism]) => {
     const p = await yangi(til, mavzu); await ens(p, "бош"); await kichik(p, "бош"); await surat(p, til + "-bosh");
-    const dl = await p.evaluate(() => AK.tayyor());
+    const dl = (await p.evaluate(() => AK.tayyor())).filter(k => !process.env.DARS || new RegExp(process.env.DARS).test(k));
     for (const k of dl.filter((_, i) => i % 2 === qism)) {
       const [kt] = k.split("/"); await p.evaluate(k => AK.bor("dars", { k }), k); await p.waitForSelector(".mas"); await ens(p, k); await kichik(p, k); if (til !== "lat") await surat(p, til + "-matn");
       /* қирғизча: таржима қилинган дарсда ўзбекча қолмайди, қилинмаганида огоҳлантириш бор */
