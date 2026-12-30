@@ -63,6 +63,14 @@ TUR.yod = x => { const g = gap(x), t = g.W[x.w]; return { s: T(["Матнда қ
 const shakl = (t, l) => { const q = A.yalang(t.s), b = /^(ب)?ال/.exec(q); return (b ? b[0] : "") + A.yalang(l.a).replace(/^ال/, ""); };
 const boshi = g => g.w.filter(w => !w.mz).map(w => w.s + w.p).join(" ");
 TUR.davom = x => { const g = gap(x); return { s: T(["Кейин нима келади?", "Что идёт дальше?", "Андан кийин эмне келет?"]) + `<p class="ar" dir="rtl" lang="ar">${boshi(g)}</p>`, q: (j, k) => variantlar(j, x.v.map(i => [boshi(gap(x, i)), i === x.x ? 1 : [`Бу бошқа жойда: ${A.DARS[x.d].masala[gap(x, i).m].n[0]}, ${gap(x, i).t[0]}`, `Это в другом месте: ${A.DARS[x.d].masala[gap(x, i).m].n[1]}, ${gap(x, i).t[1]}`, `Бул башка жерде: ${A.ky(A.DARS[x.d].masala[gap(x, i).m].n)}, ${A.ky(gap(x, i).t)}`]]), k) }; };
+/* Ажратиш: r — [нарса, тоифа рақами, сабаб], q — тоифалар. Ҳар бири босилганда дарров текширилади */
+TUR.ajrat = x => ({ s: H(x.s), q: (j, k) => {
+  let qol = x.r.length, tg = 0; const xt = [], p = el(`<ul class="ajr">${x.r.map(r => `<li><p>${bor(r[0])}</p><div>${x.q.map((q, i) => `<button data-i="${i}">${H(q)}</button>`).join("")}</div></li>`).join("")}</ul>`); j.append(p);
+  $$("li", p).forEach((l, n) => $$("button", l).forEach(b => b.onclick = () => {
+    const r = x.r[n], ok = +b.dataset.i === r[1]; $$("button", l).forEach(y => { y.disabled = true; if (+y.dataset.i === r[1]) y.classList.add("tg"); }); if (ok) tg++; else { b.classList.add("xt"); xt.push(1); }
+    l.append(el(`<p class="ajs">${H(r[2])}</p>`)); if (!--qol) k(!xt.length, `<p>${tg} / ${x.r.length}${xt.length ? ". " + T(["Адашганингизнинг сабаби ўша қатор остида.", "Причина ошибки указана под строкой.", "Катаңыздын себеби ошол саптын астында."]) : ""}</p>`);
+  }));
+} });
 A.TUR_M = TUR;
 
 /* Битта машқ */
