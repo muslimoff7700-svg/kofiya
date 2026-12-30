@@ -85,6 +85,12 @@ const xato = []; const X = s => { xato.push(s); };
     if (sur && til === "uz") { for (const [n, t] of [["omil", "omil"], ["har", "har"], ["tar", "tar"], ["var", "var"], ["tart", "tart"]]) { await p.evaluate(t => { const d = Object.values(AK.DARS)[0]; AK.bor("sinovda", { r: [d.mashq.find(x => x.t === t)] }); }, t); if (n === "var") await p.locator(".vt button").nth(1).click(); await surat(p, "uz-mashq-" + n); await p.goBack(); } }
     await p.context().close();
   })),
+  /* синов ва хатолар: ҳар китобда фақат ўзиники */
+  (async () => { const p = await yangi("uz", "kun"), kt = await p.evaluate(() => AK.KITOB.map(b => b.k)); await p.evaluate(() => AK.hammasi().then(() => Object.values(AK.DARS).forEach(d => { AK.S.m[d.mashq[0].id] = { j: 0, x: 1, t: 1 }; })));
+    for (const k of kt) { await p.click(`[data-kt=${k}]`); await p.click("[data-n=sinov]"); await p.waitForSelector(".p-sinov input"); const b = await p.$$eval("input", a => a.map(i => i.value)); if (!b.length || b.some(x => !x.startsWith(k + "/"))) X("синовда бошқа китоб: " + k); await ens(p, "синов " + k); await surat(p, "sinov-" + k);
+      await p.click(".tm"); await p.waitForSelector(".p-sinovda .mq"); await p.goBack(); await p.waitForSelector(".p-sinov"); await p.goBack(); await p.waitForSelector(".kt");
+      const n = await p.evaluate(k => new Set(AK.tayyor(k).map(x => { const d = AK.DARS[x], m = d.mashq[0].m; return ((d.mavzu || {})[m] || AK.MAVZU[m])[0]; })).size, k); await p.click("[data-n=xato]"); await p.waitForSelector(".p-xato .mv button"); if (await p.locator(".mv button").count() !== n) X("хатоларда бошқа китоб: " + k); await surat(p, "xato-" + k); await p.goBack(); await p.waitForSelector(".kt"); }
+    await p.context().close(); })(),
   /* file:// ва биринчи очилиш */
   (async () => { const p = await yangi("uz", "kun", "file://" + path.join(R, "index.html")); await p.click(".dv"); await p.waitForSelector(".mas"); await p.context().close(); })(),
   (async () => { const c = await br.newContext({ viewport: { width: 390, height: 844 } }); await c.route(/telegram\.org/, r => r.abort()); const p = await c.newPage(); await p.goto(uy); await p.waitForSelector(".tlq"); await ens(p, "тил танлаш"); await kichik(p, "тил танлаш"); await surat(p, "uz-til"); await p.click(".tlq [data-x=uz]"); await p.waitForSelector(".yk"); await surat(p, "uz-yol"); await p.click(".vq .tm"); await p.waitForSelector(".qop", { state: "detached" });

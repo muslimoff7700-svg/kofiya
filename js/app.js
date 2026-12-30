@@ -96,7 +96,7 @@ A.sahifa_bosh = (joy, q) => {
     <section class="kt"><h2><bdi class="a" dir="rtl" lang="ar">${esc(b.ar)}</bdi>${H(b.n)}</h2><p class="xr">${H(b.mu)}</p>
       ${A.ROYXAT[b.k].map(x => x.bob ? `<h3>${H(x.bob)}</h3>` : `<button class="ds" ${x.t ? `data-dars="${b.k}/${x.d}"` : "disabled"}><span class="rq">${x.d}</span><span>${H(x.n)}</span>${ar(x.ar)}</button>`).join("")}</section>
     <nav class="ktp" aria-label="${T(["Китоблар", "Книги", "Китептер"])}">${A.KITOB.map(x => `<button data-kt="${x.k}" aria-pressed="${x === b}">${ar(x.ar)}<span>${H(x.qi)}</span></button>`).join("")}</nav>`;
-  $(".qt", joy).onclick = () => A.bor("qidiruv", {}); $$("[data-n]", joy).forEach(x => x.onclick = () => A.hammasi().then(() => A.bor(x.dataset.n, {})));
+  $(".qt", joy).onclick = () => A.bor("qidiruv", {}); $$("[data-n]", joy).forEach(x => x.onclick = () => { const kt = x.dataset.n === "takror" ? undefined : b.k; A.hammasi(kt).then(() => A.bor(x.dataset.n, { kt })); });
   $$("[data-kt]", joy).forEach(x => x.onclick = () => { q.kt = x.dataset.kt; A.sahifa_bosh(joy, q); scrollTo(0, 0); });
 };
 

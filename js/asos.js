@@ -36,8 +36,9 @@ A.tilYukla = kalit => { const t = S.til; return !A.TIL_DARS[t] ? Promise.resolve
 A.yukla = kalit => Promise.all([darsYukla(kalit), A.tilYukla(kalit)]).then(r => r[0]);
 A.royxatlar = () => Promise.all(A.KITOB.map(b => A.ROYXAT[b.k] ? 0 : new Promise(ok => A.skript("data/" + b.k + "/royxat.js?v=" + A.V, ok))));
 A.darslar = k => (A.ROYXAT[k] || []).filter(x => x.d);
-A.tayyor = () => A.KITOB.flatMap(b => A.darslar(b.k).filter(x => x.t).map(x => b.k + "/" + x.d));
-A.hammasi = () => Promise.all(A.tayyor().map(A.yukla));
+/* kt — китоб калити: берилса, фақат шу китоб дарслари */
+A.tayyor = kt => A.KITOB.filter(b => !kt || b.k === kt).flatMap(b => A.darslar(b.k).filter(x => x.t).map(x => b.k + "/" + x.d));
+A.hammasi = kt => Promise.all(A.tayyor(kt).map(A.yukla));
 A.band = kalit => { const [k, d] = kalit.split("/"); return A.darslar(k).find(x => String(x.d) === d); };
 A.kitob = k => A.KITOB.find(b => b.k === k);
 
