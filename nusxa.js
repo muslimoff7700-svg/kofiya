@@ -1,1 +1,1 @@
-window.AK_NUSXA = "65";
+window.AK_NUSXA = "68";

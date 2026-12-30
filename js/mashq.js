@@ -12,7 +12,7 @@ function variantlar(joy, v, jav, izoh) { /* v: [кўриниш, 1 | сабаб] 
   const u = el(`<div class="vt"></div>`); A.aral(v).forEach(([x, s]) => {
     const b = el(`<button>${bor(x)}</button>`); b._s = s; b.onclick = () => {
       $$("button", u).forEach(y => { y.disabled = true; if (y._s === 1) y.classList.add("tg"); }); if (s !== 1) b.classList.add("xt");
-      jav(s === 1, (s === 1 ? "" : `<p>${H(s)}</p>`) + (izoh ? `<p>${H(izoh)}</p>` : ""));
+      jav(s === 1, (s === 1 ? "" : `<p>${H(s)}</p>`) + (izoh && (s === 1 || H(izoh) !== H(s)) ? `<p>${H(izoh)}</p>` : ""));
     }; u.append(b);
   }); joy.append(u);
 }
