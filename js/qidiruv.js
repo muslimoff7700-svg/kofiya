@@ -14,11 +14,13 @@ function tuz() {
     d.masala.forEach(m => {
       const M = "m-" + m.i; iz(M, m.n);
       m.gap.concat(m.misol).forEach(g => { q("matn", { joy: d.k + "|g-" + g.id }, g.w.filter(w => !w.mz).map(w => w.s).join(" "), g.t, () => `${ar(g.w.filter(w => !w.mz).map(w => w.s + w.p).join(" "))}<br>${H(g.t)}`); if (g.iz) iz("g-" + g.id, g.iz); });
+      (m.kz || []).forEach((k, i) => { const joy = M + " .kz" + i, yig = (o, f) => { if (!o || typeof o !== "object") return; if (Array.isArray(o) && typeof o[0] === "string") return f(o); Object.values(o).forEach(v => yig(v, f)); }, hm = o => { const a = []; yig(o, x => a.push(x)); return [a.map(x => x[0]).join(" · "), a.map(x => x[1]).join(" · "), a.map(A.ky).join(" · ")]; };
+        iz(joy, k.s); if (k.t === "oson" || k.t === "qadam") k.q.forEach((q, n) => iz(`${joy} li:nth-child(${n + 1})`, hm(q))); else iz(joy, hm(k.q || k.d)); });
       m.sharh.forEach(x => iz(M + " .shr", x)); (m.chuqur || []).forEach((x, i) => iz(M + " .prd:last-of-type p:nth-child(" + (i + 1) + ")", x));
       (m.qayd || []).forEach((x, i) => iz(M + " .qd dd:nth-of-type(" + (i + 1) + ")", [x.a + " — " + x.t[0], x.a + " — " + x.t[1], x.a + " — " + A.ky(x.t)]));
       (m.ixtilof || []).forEach(x => iz(M + " .ix", [x.s[0] + " " + x.q.map(y => y[0][0] + ": " + y[1][0]).join(". "), x.s[1] + " " + x.q.map(y => y[0][1] + ": " + y[1][1]).join(". "), A.ky(x.s) + " " + x.q.map(y => A.ky(y[0]) + ": " + A.ky(y[1])).join(". ")]));
     });
-    d.mashq.forEach(x => { if (Array.isArray(x.s)) q("mashq", { mashq: x.id }, (x.s[0].match(/[\u0600-\u06FF ]+/g) || []).join(" ") + " " + [].concat(x.a || []).join(" "), x.s, () => H(x.s) + (x.a ? " " + ar(A.yalang(x.a[0])) : "")); });
+    d.mashq.forEach(x => { (x.t === "ajrat" ? x.r : []).forEach(r => q("mashq", { mashq: x.id }, (r[0][0].match(/[\u0600-\u06FF ]+/g) || []).join(" "), [0, 1, 2].map(i => (i === 2 ? A.ky(r[0]) + " " + A.ky(r[2]) : r[0][i] + " " + r[2][i])), () => H(r[0]))); if (Array.isArray(x.s)) q("mashq", { mashq: x.id }, (x.s[0].match(/[\u0600-\u06FF ]+/g) || []).join(" ") + " " + [].concat(x.a || []).join(" "), x.s, () => H(x.s) + (x.a ? " " + ar(A.yalang(x.a[0])) : "")); });
   });
 }
 function top(s) {

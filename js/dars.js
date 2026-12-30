@@ -18,7 +18,7 @@ A.gap = (g, c) => `<p class="ar${c ? " " + c : ""}" dir="rtl" lang="ar" data-gap
 
 const parda = (nom, ich) => ich ? `<details class="prd"><summary>${typeof nom === "string" ? z(nom) : H(nom)}</summary><div class="pi">${ich}</div></details>` : "";
 /* o: 1 — жадвал ўнгдан бошланади, катак ичидаги матн ўз йўналишида қолади */
-const jadval = j => { if (!j) return ""; const K = x => j.o ? `<bdi dir="ltr">${H(x)}</bdi>` : H(x); return `<div class="jd tjy"${j.o ? ' dir="rtl"' : ""}><table><thead><tr>${j.b.map(x => `<th>${K(x)}</th>`).join("")}</tr></thead><tbody>${j.q.map(q => `<tr>${q.map((x, i) => i ? `<td>${K(x)}</td>` : `<th>${K(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`; };
+const jadval = A.jadval = j => { if (!j) return ""; const K = x => j.o ? `<bdi dir="ltr">${H(x)}</bdi>` : H(x); return `<div class="jd tjy"${j.o ? ' dir="rtl"' : ""}><table><thead><tr>${j.b.map(x => `<th>${K(x)}</th>`).join("")}</tr></thead><tbody>${j.q.map(q => `<tr>${q.map((x, i) => i ? `<td>${K(x)}</td>` : `<th>${K(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`; };
 A.farqHtml = f => `<div class="fq">${ar(f.s, "kat")}<dl><dt>${z("kitobda")}</dt><dd>${H(f.k)}</dd><dt>${z("ilovada")}</dt><dd>${H(f.i)}</dd><dt>${z("sabab")}</dt><dd>${H(f.n)}</dd></dl></div>`;
 
 function masala(m, d) {
@@ -27,7 +27,7 @@ function masala(m, d) {
     <h2><span class="rq">${m.i + 1}</span>${H(m.n)}</h2>
     <div class="asl">${m.gap.map(g => `<div id="g-${g.id}">${A.gap(g)}<p class="tj">${H(g.t)}</p>${g.iz ? `<p class="iz tj">${H(g.iz)}</p>` : ""}</div>`).join("")}</div>
     <div class="shr tjy">${m.sharh.map(x => `<p>${H(x)}</p>`).join("")}</div>
-    ${jadval(m.jadval)}
+    ${A.korgazma(m)}${jadval(m.jadval)}
     ${parda(m.qn || "qayd", m.qayd && `<dl class="qd">${m.qayd.map(q => `<dt>${ar(q.a)}</dt><dd>${H(q.t)}</dd>`).join("")}</dl>`)}
     ${parda("misol", m.misol.length ? m.misol.map(mis).join("") : "")}
     ${parda("ixtilof", m.ixtilof && m.ixtilof.map(x => `<h3>${H(x.s)}</h3><ul class="ix">${x.q.map(q => `<li><b>${H(q[0])}</b> — ${H(q[1])} ${A.manbaTugma(q[2])}</li>`).join("")}</ul><p>${H(x.i)}</p>`).join(""))}

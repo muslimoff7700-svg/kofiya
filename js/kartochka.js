@@ -9,8 +9,8 @@ A.varaq = (html, c) => { /* ёзувни қайтаради; ёпиш app.js д�
   document.body.append(p); document.body.classList.add("qulf"); A.kir_varaq(p); $(".vq", p).focus({ preventScroll: true }); return p;
 };
 A.manbaOch = k => { const q = A.MN[k], b = A.MK[q.k];
-  const p = A.varaq(`<h2>${z("manba")}</h2><p class="mk">${H(b.n)}, ${A.betN(q.b)}</p><blockquote class="iq" dir="rtl" lang="ar">${esc(q.ar)}</blockquote><p>${H(q.t)}</p><button class="tm">${z("och")}</button>`);
-  $(".tm", p).onclick = () => A.havola(b.h(q.b));
+  const p = A.varaq(`<h2>${z("manba")}</h2><p class="mk">${H(b.n)}, ${A.betN(q.b)}</p><blockquote class="iq" dir="rtl" lang="ar">${esc(q.ar)}</blockquote><p>${H(q.t)}</p>${q.up || !b.h ? `<p class="xr">${q.up ? T(["Бу нашр онлайн йўқ. Тугма бошқа нашрнинг ўша жойини очади.", "Этого издания нет онлайн. Кнопка откроет то же место в другом издании.", "Бул басылма онлайн жок. Баскыч башка басылманын ошол жерин ачат."]) : T(["Бу нашр онлайн йўқ, матни босма саҳифадан олинди.", "Этого издания нет онлайн, текст взят с печатной страницы.", "Бул басылма онлайн жок, тексти басма беттен алынды."])}</p>` : ""}${b.h ? `<button class="tm">${q.up ? T(["Бошқа нашрда очиш", "Открыть в другом издании", "Башка басылмада ачуу"]) : z("och")}</button>` : ""}`);
+  if (b.h) $(".tm", p).onclick = () => A.havola(b.h(q.up || q.b));
 };
 
 /* Эъроб матни: "mub+r1" → арабча ва таржима */

@@ -67,6 +67,8 @@ Object.values(A.DARS).forEach(d => kez(oddiy(d), d.k));
 
 /* 1а. Ҳар масалада шарҳ бор */
 Object.values(A.DARS).forEach(d => d.masala.forEach((m, i) => { if (!m.sharh || !m.sharh.length) X("шарҳ йўқ:", d.k || "", i + 1, m.n[0]); }));
+/* 1а2. Кўргазма: тури маълум, сарлавҳаси бор, «осон» мисолнинг устунлари тўла */
+Object.values(A.DARS).forEach(d => d.masala.forEach((m, i) => (m.kz || []).forEach((k, n) => { const J = d.k + " " + (i + 1) + " kz" + n; if (!["doira", "daraxt", "qadam", "oson", "jadval"].includes(k.t)) X("кўргазма тури:", J, k.t); if (!k.s) X("кўргазма сарлавҳаси йўқ:", J); if (k.t === "oson" && k.q.some(q => q.length !== k.b.length + 1)) X("осон мисол устунлари:", J); })));
 /* 1б. Ихтилофда ҳар қавлнинг манбаси бор */
 Object.values(A.DARS).forEach(d => d.masala.forEach((m, i) => (m.ixtilof || []).forEach(x => x.q.forEach(q => { if (!A.MN[q[2]]) X("ихтилофда манба йўқ:", d.k || d.kalit || "", i + 1, q[0][0]); }))));
 
@@ -119,6 +121,7 @@ Object.values(A.DARS).forEach(d => d.mashq.forEach((x, i) => { msh++; const J = 
   if (x.t === "omil") { if (g.w.filter(t => !t.mz).length < 4) X("омил машқида танлов кам:", J); if (!g.W[x.w] || !x.x.every(k => g.W[k])) X("омил машқи:", J); else if (!g.W[x.w].n.some(n => x.x.includes(n.t))) X("омил боғланишга мос эмас:", J); }
   if (x.t === "yod") { const t = g.W[x.w]; if (!t) X("ёд машқи:", J); x.v.forEach(l => { if (!A.LG[l]) X("ёд варианти:", J, l); if (l === (t && t.l)) X("ёд варианти тўғри жавоб билан бир хил:", J); }); }
   if (x.t === "davom" && (!x.v.includes(x.x) || !x.v.every(k => d.G[k]))) X("давом машқи:", J);
+  if (x.t === "ajrat") { x.r.forEach(r => { if (!x.q[r[1]]) X("ажратиш тоифаси:", J, r[0]); if (!(Array.isArray(r[2]) && r[2][0] && r[2][1])) X("сабаб йўқ:", J, r[0]); }); if (new Set(x.r.map(r => r[1])).size < 2) X("ажратишда битта тоифа:", J); if (new Set(x.r.map(r => JSON.stringify(r[0]))).size !== x.r.length) X("ажратишда такрор:", J); }
   if (x.t === "xato" && (x.r.length !== x.w.length || x.v.some(v => v[0] === x.w[x.x]))) X("хато машқи:", J);
   if (x.t === "tus") { const f = (A.LG[x.l].tz || {})[x.z]; if (!f || !f.split(" ")[x.n]) X("туслаш машқи:", J); if (new Set(f.split(" ")).size < 4) X("туслаш варианти кам:", J); }
 })); 

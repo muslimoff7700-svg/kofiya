@@ -67,6 +67,16 @@ summary::after { content: "+"; margin-inline-start: auto; font-size: 20px; color
 .hv { color: var(--qz); min-height: 44px; } .hvy { color: var(--xr); display: block; padding: 8px 0; } .hvy i { font-size: 14px; }
 .fq dt, .kv dt { font-size: 13px; color: var(--xr); } .fq dd { margin-top: 2px; }
 
+/* кўргазма */
+.c0 { --rk: var(--rf); } .c1 { --rk: var(--ns); } .c2 { --rk: var(--jr); } .c3 { --rk: var(--jz); }
+.kz { margin: 20px 0 8px; } .kz figcaption { font: 600 15px/1.35 "Noto Serif", serif; color: var(--qz); margin-bottom: 8px; }
+.dr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .dr li { text-align: center; font-size: 14px; line-height: 1.4; min-width: 0; } .dr svg { display: block; width: 100%; max-width: 120px; margin: 0 auto 6px; color: var(--rk); } .dr .tl { fill: currentColor; } .dr b, .dr span { display: block; overflow-wrap: anywhere; } .dr b, .dx b { color: var(--rk, var(--mt)); } .dr span { color: var(--xr); }
+.dx, .dx ul { display: block; } .dx > li > ul { margin-left: 8px; } .dx ul { margin-left: 12px; } .dx div { padding: 5px 0; } .dx div span { display: block; color: var(--xr); font-size: 15px; } .dx ul > li { position: relative; padding-left: 20px; }
+.dx ul > li::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 17px; border-left: 1.5px solid var(--cz); border-bottom: 1.5px solid var(--cz); } .dx ul > li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.5px solid var(--cz); }
+.qdm { counter-reset: q; } .qdm li { counter-increment: q; position: relative; padding: 0 0 10px 32px; } .qdm li::before { content: counter(q); position: absolute; left: 0; top: -2px; color: var(--qz); font: 600 18px "Noto Serif", serif; } .qdm p { margin: 0 0 2px; } .qdm i { font-style: normal; color: var(--xr); margin-right: 6px; } .qdm .ha { color: var(--rk); font-weight: 600; } .qdm .ha i { font-weight: 400; }
+.osn li { padding: 10px 0; border-top: 1px solid var(--cz); } .osn li:last-child { border-bottom: 1px solid var(--cz); } .osn b { font-size: 17px; } .osn dl { margin-top: 2px; display: grid; grid-template-columns: fit-content(45%) 1fr; column-gap: 12px; font-size: 15px; } .osn dl div { display: contents; } .osn dt { color: var(--rk, var(--xr)); } .osn dd { margin: 0; }
+.ajr li { padding: 10px 0 12px; border-bottom: 1px solid var(--cz); } .ajr p { margin: 0 0 8px; } .ajr div { display: flex; gap: 6px; flex-wrap: wrap; } .ajr button { flex: 1 1 auto; text-align: center; font-size: 14px; border: 1px solid var(--cz); border-radius: 6px; padding: 4px 8px; } .ajr button:disabled { color: var(--xr); } .ajr .ajs { margin: 8px 0 0; font-size: 15px; color: var(--xr); }
+
 /* луғат */
 .amal { margin: 14px 0; } .kh { margin: 24px 0 4px; }
 .lg button { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--cz); flex-direction: row-reverse; } .lg .a { font-size: 24px; flex: none; }
