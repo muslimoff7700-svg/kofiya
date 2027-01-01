@@ -45,7 +45,7 @@ function chiz(joy) {
 
 function mano(lk, t) {
   const l = A.LG[lk]; if (!l) return "";
-  const ud = l.r ? Object.keys(A.LG).filter(x => x !== lk && A.LG[x].r === l.r) : [];
+  const ud = l.r ? Object.keys(A.LG).filter(x => x !== lk && A.LG[x].r === l.r && A.tarj(A.LG[x].m)) : [];
   const uch = []; Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => g.w.forEach(x => { if (x.l === lk && !x.mz) uch.push([g, x]); })));
   return `<p class="mn">${H(l.m)}</p><dl class="kv">
     <dt>${z("oqilish")}</dt><dd>${esc(l.oq ? T(l.oq) : A.oqil(l.a))}</dd>

@@ -8,7 +8,7 @@ const toza = s => s.replace(/\[[a-z]+_[a-z0-9_]+\]|\*\*/gi, "");
 function tuz() {
   IX = []; const q = (t, joy, arb, x, kor) => IX.push({ t, joy, a: A.tekis(arb || ""), m: x ? A.kir(toza(x[0] + " " + x[1] + (A.S.til === "ky" ? " " + A.ky(x) : ""))) : "", l: x ? A.kir(A.lat(toza(x[0])).toLowerCase()) : "", kor });
   A.KITOB.forEach(b => A.darslar(b.k).forEach(d => q("dars", d.t ? { dars: b.k + "/" + d.d } : null, d.ar, d.n, () => `${ar(d.ar)} ${d.d}. ${H(d.n)}${d.t ? "" : ` <i class="xr">(${z("tayyorlan")})</i>`}`)));
-  for (const k in A.LG) { const l = A.LG[k]; q("soz", { lug: k }, [l.a, l.k].filter(Boolean).join(" "), l.m, () => `${ar(l.a)} ${H(l.m)}`); }
+  for (const k in A.LG) { const l = A.LG[k]; if (A.tarj(l.m)) q("soz", { lug: k }, [l.a, l.k].filter(Boolean).join(" "), l.m, () => `${ar(l.a)} ${H(l.m)}`); }
   Object.values(A.DARS).forEach(d => {
     const iz = (joy, x) => q("izoh", { joy: d.k + "|" + joy }, (toza(x[0]).match(/[\u0600-\u06FF ]+/g) || []).join(" "), x, () => H(x, 1));
     d.masala.forEach(m => {
