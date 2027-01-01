@@ -49,6 +49,7 @@ A.sahifa_dars = (joy, q) => {
     <nav class="vr" role="tablist">${["matn", "lugat", "mashqlar"].map(x => `<button role="tab" data-v="${x}" aria-selected="${x === v}">${z(x)}</button>`).join("")}</nav><div class="ich"></div>`;
   const ich = $(".ich", joy);
   $$(".vr button", joy).forEach(x => x.onclick = () => { q.vy = q.vy || {}; q.vy[q.v || "matn"] = scrollY; q.v = x.dataset.v; A.jim(); A.sahifa_dars(joy, q); scrollTo(0, q.vy[q.v] || 0); });
+  if (A.S.til === "ru" && !d.masala[0].n[1]) ich.before(el(`<p class="xr izz">Урок пока не переведён на русский, показан на узбекском.</p>`));
   if (!A.tilBor(q.k)) ich.before(el(`<p class="xr izz">Бул сабак кыргызчага азырынча которула элек, өзбекче көрсөтүлөт.</p>`));
   if (v === "matn") matnVaraq(ich, d); else if (v === "lugat") lugatVaraq(ich, d); else A.mashqVaraq(ich, d);
 };
