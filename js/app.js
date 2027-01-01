@@ -10,7 +10,7 @@ function chiz(p) {
   const k = [p.k].filter(Boolean); if (k.length && !A.DARS[p.k]) { sah.innerHTML = `<p class="bosh2">…</p>`; A.yukla(p.k).then(() => sahifa() === p && f(), () => { sah.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button></header><p class="bosh2">${T(["Дарс юкланмади. Интернетни текшириб, қайта очинг.", "Урок не загрузился. Проверьте интернет и откройте снова.", "Сабак жүктөлгөн жок. Интернетти текшерип, кайра ачыңыз."])}</p>`; }); } else f();
   A.tgOrqa();
   const bl = /^(bosh|dars)$/.test(p.n) ? "" : p.n; /* саноқ (Метрика): китоб/дарс/бўлим */
-  if (window.sanoq) sanoq(location.pathname.replace(/[^/]*$/, "") + [p.k, bl].filter(Boolean).join("/"), [(A.kitob((p.k || "").split("/")[0]) || A.kitob(p.kt) || A.KITOB[0]).qi[0], p.k && p.k.split("/")[1] + "-дарс", bl].filter(Boolean).join(" · "));
+  if (window.sanoq) sanoq(location.pathname.replace(/[^/]*$/, "") + [p.k || (p.n === "bosh" && p.kt !== A.KITOB[0].k && p.kt), bl].filter(Boolean).join("/"), [(A.kitob((p.k || "").split("/")[0]) || A.kitob(p.kt) || A.KITOB[0]).qi[0], p.k && p.k.split("/")[1] + "-дарс", bl].filter(Boolean).join(" · "));
 }
 const eslab = () => { const p = sahifa(); if (p) p.y = scrollY; };
 A.bor = (n, a) => { while (ST.length && oxirgi().p) { oxirgi().p.remove(); ST.pop(); } document.body.classList.remove("qulf"); eslab(); const p = Object.assign({ n }, a); ST.push(p); history.pushState({ c: ST.length }, ""); chiz(p); return p; };
@@ -86,20 +86,18 @@ function yol(v) { /* v — очиқ варақ: тил танловидан ке
 
 /* ---------- бош саҳифа ---------- */
 A.sahifa_bosh = (joy, q) => {
-  const k = q.kt || (S.ox && S.ox.split("/")[0]) || A.KITOB[0].k, b = A.kitob(k) || A.KITOB[0], nv = A.navbat().length;
+  /* Ҳар китоб алоҳида илова каби: манзилдаги ?kitob= ники, бўлмаса биринчиси. Бошқа китобга «Дарслар» саҳифасидан ўтилади */
+  const b = A.kitob(q.kt) || A.KITOB[0], nv = A.navbat().length;
   /* «Давом эттириш» — шу китобнинг охирги очилган дарси, очилмаган бўлса биринчи тайёри */
   const ox1 = (S.ok && S.ok[b.k]) || (S.ox && S.ox.startsWith(b.k + "/") && S.ox), bor = ox1 && (A.band(ox1) || {}).t, ox = bor ? ox1 : A.tayyor().find(x => x.startsWith(b.k + "/")), od = ox && A.band(ox);
-  joy.innerHTML = `<header class="bosh bb">${A.UY ? `<button class="orq" aria-label="${z("orqa")}">‹</button>` : ""}<div><p class="nar" dir="rtl" lang="ar">${esc(A.NOM.ar)}</p><h1>${H(A.NOM.n)}</h1></div><button class="szl" aria-label="${z("sozlama")}">${A.B.soz}</button></header>
+  joy.innerHTML = `<header class="bosh bb">${A.UY ? `<button class="orq" aria-label="${z("orqa")}">‹</button>` : ""}<div><p class="nar" dir="rtl" lang="ar">${esc(b.ar)}</p><h1>${H(b.n)}</h1><p class="xr">${H(b.mu)}</p></div><button class="szl" aria-label="${z("sozlama")}">${A.B.soz}</button></header>
     <button class="qt">${z("qidir")}: ${T(["сўз, қоида, машқ", "слово, правило, упражнение", "сөз, эреже, көнүгүү"])}</button>
     ${od ? `<button class="dv" data-dars="${ox}"><span class="xr">${z(bor ? "davom" : "boshla")}</span>${ar(od.ar)}<span>${H(A.kitob(ox.split("/")[0]).qi)}, ${A.darsN(od.d)}: ${H(od.n)}</span></button>` : ""}
     <ul class="mv uch"><li><button data-n="takror"><span>${z("takror")}</span><span class="nat${nv ? " bor" : ""}">${nv || ""}</span></button></li><li><button data-n="sinov"><span>${z("sinov")}</span></button></li><li><button data-n="xato"><span>${z("xatolar")}</span></button></li></ul>
-    <section class="kt"><h2><bdi class="a" dir="rtl" lang="ar">${esc(b.ar)}</bdi>${H(b.n)}</h2><p class="xr">${H(b.mu)}</p>
-      ${A.ROYXAT[b.k].map(x => x.bob ? `<h3>${H(x.bob)}</h3>` : `<button class="ds" ${x.t ? `data-dars="${b.k}/${x.d}"` : "disabled"}><span class="rq">${x.d}</span><span>${H(x.n)}</span>${ar(x.ar)}</button>`).join("")}</section>
-    <nav class="ktp" aria-label="${T(["Китоблар", "Книги", "Китептер"])}">${A.KITOB.map(x => `<button data-kt="${x.k}" aria-pressed="${x === b}">${ar(x.ar)}<span>${H(x.qi)}</span></button>`).join("")}</nav>`;
-  $(".qt", joy).onclick = () => A.bor("qidiruv", {}); $$("[data-n]", joy).forEach(x => x.onclick = () => { const kt = x.dataset.n === "takror" ? undefined : b.k; A.hammasi(kt).then(() => A.bor(x.dataset.n, { kt })); });
-  $$("[data-kt]", joy).forEach(x => x.onclick = () => { q.kt = x.dataset.kt; A.sahifa_bosh(joy, q); scrollTo(0, 0); });
+    <section class="kt">${A.ROYXAT[b.k].map(x => x.bob ? `<h3>${H(x.bob)}</h3>` : `<button class="ds" ${x.t ? `data-dars="${b.k}/${x.d}"` : "disabled"}><span class="rq">${x.d}</span><span>${H(x.n)}</span>${ar(x.ar)}</button>`).join("")}</section>`;
+  $(".qt", joy).onclick = () => A.bor("qidiruv", { kt: b.k }); $$("[data-n]", joy).forEach(x => x.onclick = () => { const kt = x.dataset.n === "takror" ? undefined : b.k; A.hammasi(kt).then(() => A.bor(x.dataset.n, { kt })); });
 };
 
 A.korinish(); history.scrollRestoration = "manual"; history.replaceState({ c: 1 }, "");
-Promise.all([A.royxatlar(), A.tilYukla()]).then(() => { ST.push({ n: "bosh", kt: (A.kitob(new URLSearchParams(location.search).get("kitob")) || {}).k }); chiz(ST[0]); if (tilKerak()) tilSor(); else if (!S.yo) yol(); A.nusxa(true); });
+Promise.all([A.royxatlar(), A.tilYukla()]).then(() => { ST.push({ n: "bosh", kt: (A.kitob(new URLSearchParams(location.search).get("kitob")) || A.KITOB[0]).k }); chiz(ST[0]); if (tilKerak()) tilSor(); else if (!S.yo) yol(); A.nusxa(true); });
 })();

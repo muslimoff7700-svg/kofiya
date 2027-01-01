@@ -1,15 +1,16 @@
-/* Ҳамма китоб бўйича қидирув. Индекс биринчи очилганда тузилади */
+/* Очиқ китоб бўйича қидирув (kt; берилмаса — ҳамма китоб). Индекс саҳифа очилганда тузилади */
 (function () {
 "use strict";
 const A = AK, { $, $$, H, T, z, ar, esc } = A;
 const TR = { soz: ["Сўзлар", "Слова", "Сөздөр"], dars: ["Дарслар", "Уроки", "Сабактар"], matn: ["Матн", "Текст", "Текст"], izoh: ["Изоҳ ва қоидалар", "Пояснения и правила", "Түшүндүрмө жана эрежелер"], mashq: ["Машқлар", "Упражнения", "Көнүгүүлөр"] };
 let IX = null, son = 0;
 const toza = s => s.replace(/\[[a-z]+_[a-z0-9_]+\]|\*\*/gi, "");
-function tuz() {
+function tuz(kt) {
+  const DR = Object.values(A.DARS).filter(d => !kt || d.k.startsWith(kt + "/")), bor = kt && new Set(DR.flatMap(d => Object.values(d.G).flatMap(g => g.w.map(w => w.l))));
   IX = []; const q = (t, joy, arb, x, kor) => IX.push({ t, joy, a: A.tekis(arb || ""), m: x ? A.kir(toza(x[0] + " " + x[1] + (A.S.til === "ky" ? " " + A.ky(x) : ""))) : "", l: x ? A.kir(A.lat(toza(x[0])).toLowerCase()) : "", kor });
-  A.KITOB.forEach(b => A.darslar(b.k).forEach(d => q("dars", d.t ? { dars: b.k + "/" + d.d } : null, d.ar, d.n, () => `${ar(d.ar)} ${d.d}. ${H(d.n)}${d.t ? "" : ` <i class="xr">(${z("tayyorlan")})</i>`}`)));
-  for (const k in A.LG) { const l = A.LG[k]; if (A.tarj(l.m)) q("soz", { lug: k }, [l.a, l.k].filter(Boolean).join(" "), l.m, () => `${ar(l.a)} ${H(l.m)}`); }
-  Object.values(A.DARS).forEach(d => {
+  A.KITOB.filter(b => !kt || b.k === kt).forEach(b => A.darslar(b.k).forEach(d => q("dars", d.t ? { dars: b.k + "/" + d.d } : null, d.ar, d.n, () => `${ar(d.ar)} ${d.d}. ${H(d.n)}${d.t ? "" : ` <i class="xr">(${z("tayyorlan")})</i>`}`)));
+  for (const k in A.LG) { const l = A.LG[k]; if ((!bor || bor.has(k)) && A.tarj(l.m)) q("soz", { lug: k }, [l.a, l.k].filter(Boolean).join(" "), l.m, () => `${ar(l.a)} ${H(l.m)}`); }
+  DR.forEach(d => {
     const iz = (joy, x) => q("izoh", { joy: d.k + "|" + joy }, (toza(x[0]).match(/[\u0600-\u06FF ]+/g) || []).join(" "), x, () => H(x, 1));
     d.masala.forEach(m => {
       const M = "m-" + m.i; iz(M, m.n);
@@ -29,7 +30,7 @@ function top(s) {
   const bal = x => { const h = a ? x.a : lot ? x.l : x.m, n = a || k; return h === n ? 0 : (" " + h).includes(" " + n) ? 1 : 2; };
   return IX.filter(f).map(x => [bal(x), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 }
-A.top = s => { tuz(); return top(s); };
+A.top = (s, kt) => { tuz(kt); return top(s); };
 A.sahifa_qidiruv = (joy, q) => {
   joy.innerHTML = `<header class="bosh"><button class="orq" aria-label="${z("orqa")}">‹</button><label class="qm"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(T(["Арабча ёки маъноси", "По-арабски или значение", "Арабча же мааниси"]))}" aria-label="${z("qidir")}"></label></header><div class="qn"></div>`;
   const i = $("input", joy), n = $(".qn", joy), kor = () => {
@@ -38,6 +39,6 @@ A.sahifa_qidiruv = (joy, q) => {
     n.innerHTML = Object.keys(TR).map(t => { const a = r.filter(x => x.t === t); return a.length ? `<h2 class="kh">${T(TR[t])} <small>${a.length}</small></h2><ul class="qr">${a.slice(0, 30).map(x => `<li>${x.joy ? `<button data-q='${esc(JSON.stringify(x.joy))}'>${x.kor()}</button>` : `<div>${x.kor()}</div>`}</li>`).join("")}</ul>` : ""; }).join("");
     $$("[data-q]", n).forEach(b => b.onclick = () => { const o = JSON.parse(b.dataset.q); if (o.dars) A.bor("dars", { k: o.dars }); else if (o.lug) A.kartochka(null, null, o.lug); else if (o.mashq) A.bor("mashq", { k: o.mashq.split("#")[0], x: o.mashq }); else A.joyga(o.joy); });
   };
-  A.hammasi().then(() => { tuz(); i.value = q.s || ""; kor(); if (!q.s) i.focus(); else scrollTo(0, q.y || 0); i.oninput = kor; });
+  A.hammasi(q.kt).then(() => { tuz(q.kt); i.value = q.s || ""; kor(); if (!q.s) i.focus(); else scrollTo(0, q.y || 0); i.oninput = kor; });
 };
 })();
