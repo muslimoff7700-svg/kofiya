@@ -141,7 +141,7 @@ AK.dars("manor/17", {
       w("y2", "هُوَ", "huwa", "y_fo", "fo>shaa rj>man", { j: 3, mz: 2 }),
       w("kain", "كَائِنًا", "kain", "hol+n1", "hl>y2", { j: 3, mz: 1 }),
       w("min", "مِنْ", "min", "jar", "jr>kain", { j: 3, ix: u("Баён учун: «улар — қулларим», «баъзиси» эмас.") }),
-      w("abid", "عَبِيدِي", "abid", [["عَبِيدِ", "mj+j1y+muz"], ["ي", "z_iy"]], "mj>min", { j: 3, f: 1 }),
+      w("abid", "عَبِيدِي", "abid", [["عَبِيدِ", "mj+j1m+muz"], ["ي", "z_iy"]], "mj>min", { j: 3, f: 1 }),
       w("itq", "الْعِتْقَ", "itq", "mf+n1", "mf>shaa", { j: 3 }),
       w("fahuwa", "فَهُوَ", "huwa", [["فَ", "fa_j"], ["هُوَ", "z_mub"]], "jv>man rj>man", { j: 4 }),
       w("hur", "حُرٌّ", "hur", "xab+r1", "xb>fahuwa", { j: 4 }),
