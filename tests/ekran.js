@@ -12,7 +12,7 @@ const xato = []; const X = s => { xato.push(s); };
     const c = await br.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: sur ? 2 : 1, hasTouch: true }); await c.route(/telegram\.org/, r => r.abort());
     await c.addInitScript(([t, m]) => { if (!localStorage.getItem("arkitob.v1")) localStorage.setItem("arkitob.v1", JSON.stringify({ til: t, mavzu: m, yo: 1, tl: 1, u: 1 })); }, [til, mavzu]);
     const p = await c.newPage(); p.setDefaultTimeout(6000); p.on("pageerror", e => X(`JS хатоси (${til}): ${e.message}`)); p.on("console", m => { if (m.type() === "error" && !/telegram|ERR_FAILED/.test(m.text())) X("консоль: " + m.text()); });
-    await p.goto(url || uy); await p.waitForSelector(".kt"); return p;
+    await p.goto(url || uy, { timeout: 30000 }); await p.waitForSelector(".kt", { timeout: 30000 }); return p;
   };
   const ens = async (p, j) => { const d = await p.evaluate(() => { const w = document.documentElement.clientWidth, y = []; if (document.documentElement.scrollWidth > w) document.querySelectorAll("#sahifa *, .vq *").forEach(e => { const r = e.getBoundingClientRect(); if ((r.right > w + 1 || r.left < -1) && !e.closest(".jd")) y.push(e.tagName + "." + e.className); }); const v = document.querySelector(".vq"); if (v && v.scrollWidth > v.clientWidth) y.push("варақ " + v.scrollWidth); return y.slice(0, 3); }); if (d.length) X(`ён томонга сурилади (${j}): ${d.join(", ")}`); };
   const surat = async (p, n) => { if (sur) { await p.waitForTimeout(250); await p.screenshot({ path: path.join(sur, n + ".png") }); } };
