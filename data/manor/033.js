@@ -131,7 +131,7 @@ AK.dars("manor/33", {
       w("isbot", "لِإِثْبَاتِ", "isbot", [["لِ", "li"], ["إِثْبَاتِ", "mj+j1+muz"]], "jr>siqa"),
       w("nafaqa", "النَّفَقَةِ", "nafaqa", "mi+j1", "mi>isbot"),
       w("kain", "كَائِنَةٌ", "kain", "xabq+r1", "xb>ishara", { j: 1, mz: 1 }),
-      w("fihi", "وَفِيهِ", "fi", [["وَ", "va_a"], ["فِي", "jar"], ["هِ", "z_jy"]], "jr>kain rj>3a:qavlihi", { j: 1 }),
+      w("fihi", "وَفِيهِ", "fi", [["وَ", "va_a"], ["فِي", "jar"], ["هِ", "z_jk"]], "jr>kain rj>3a:qavlihi", { j: 1 }),
       w("ishara", "إِشَارَةٌ", "ishara", "mubm+r1", "mt>siqa", { j: 1 }),
       w("ila", "إِلَى", "ila", "jar", "jr>ishara", { j: 1 }),
       w("anna", "أَنَّ", "anna", "anna_ila", "", { j: 1 }),

@@ -77,7 +77,7 @@ AK.dars("manor/34", {
       w("an", "عَنِ", "an_", "jark", "jr>nahy"),
       w("tafif", "التَّأْفِيفِ", "tafif", "mj+j1", "mj>an"),
       w("yuqafu", "يُوقَفُ", "vaqafa", "fz_rm+r1", "hl>nahy", { j: 1, f: 0 }),
-      w("bihi", "بِهِ", "bi", [["بِ", "bi"], ["هِ", "z_jy"]], "jr>yuqafu rj>nahy", { j: 1 }),
+      w("bihi", "بِهِ", "bi", [["بِ", "bi"], ["هِ", "z_jk"]], "jr>yuqafu rj>nahy", { j: 1 }),
       w("ala", "عَلَى", "ala", "jar", "jr>yuqafu", { j: 1 }),
       w("hurma", "حُرْمَةِ", "hurma", "mj_nfl+j1+muz", "mj>ala nf>yuqafu", { j: 1 }),
       w("darb", "الضَّرْبِ", "darb", "mi+j1", "mi>hurma", { j: 1, p: "،", f: 1 }),
@@ -103,7 +103,7 @@ AK.dars("manor/34", {
     { id: "3a", t: u("У билан чиққан ҳукм ишора билан чиққан кабидир. Фақат қарши келганда эмас."),
       j: [["الثَّابِتُ بِهِ كَالثَّابِتِ …", "ist"]], w: [
       w("sabit", "وَالثَّابِتُ", "sobit", [["وَ", "va_i"], ["الثَّابِتُ", "mub+r1"]], "", { f: 2 }),
-      w("bihi", "بِهِ", "bi", [["بِ", "bi"], ["هِ", "z_jy"]], "jr>sabit rj>1a:dalola"),
+      w("bihi", "بِهِ", "bi", [["بِ", "bi"], ["هِ", "z_jk"]], "jr>sabit rj>1a:dalola"),
       w("kain", "كَائِنٌ", "kain", "xab+r1", "xb>sabit", { mz: 1 }),
       w("sabit2", "كَالثَّابِتِ", "sobit", [["كَ", "ka"], ["الثَّابِتِ", "mj+j1"]], "jr>kain"),
       w("ishara", "بِالْإِشَارَةِ", "ishara", [["بِ", "bi"], ["الْإِشَارَةِ", "mj+j1"]], "jr>sabit2"),
@@ -143,7 +143,7 @@ AK.dars("manor/34", {
     { id: "4a", t: u("У билан чиққан ҳукм торайтиришни қабул қилмайди."),
       j: [["الثَّابِتُ بِهِ لَا يَحْتَمِلُ …", "ist"], ["لَا يَحْتَمِلُ التَّخْصِيصَ", "xbr"]], w: [
       w("sabit", "وَالثَّابِتُ", "sobit", [["وَ", "va_i"], ["الثَّابِتُ", "mub+r1"]]),
-      w("bihi", "بِهِ", "bi", [["بِ", "bi"], ["هِ", "z_jy"]], "jr>sabit rj>1a:dalola"),
+      w("bihi", "بِهِ", "bi", [["بِ", "bi"], ["هِ", "z_jk"]], "jr>sabit rj>1a:dalola"),
       w("la", "لَا", "la", "la_n", "", { j: 1 }),
       w("yahtamilu", "يَحْتَمِلُ", "ihtamala", "fz_r+r1", "xb>sabit", { j: 1 }),
       w("y1", "هُوَ", "huwa", "y_fo", "fo>yahtamilu rj>sabit", { j: 1, mz: 2 }),
