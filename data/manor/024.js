@@ -153,7 +153,7 @@ AK.dars("manor/24", {
       w("iza", "إِذَا", "iza", "iza_z", "zf>3d:yusaddaqu"),
       w("qala", "قَالَ", "qala", "fm", "", { j: 1, p: ":" }),
       w("y1", "هُوَ", "huwa", "y_fo", "fo>qala", { j: 1, mz: 2, ix: u("Шу сўзни айтган одам, у матнда айтилмаган.") }),
-      w("in", "إِنِ", "in_", "in_sh", "", { j: 2 }),
+      w("in", "إِنِ", "in_", "in_shk", "", { j: 2 }),
       w("ishtaraytu", "اشْتَرَيْتُ", "ishtaro", [["اشْتَرَيْ", "fmsh"], ["تُ", "z_ta"]], "", { j: 2 }),
       w("abd", "عَبْدًا", "abd", "mf+n1", "mf>ishtaraytu", { j: 2 }),
       w("huva", "فَهُوَ", "huwa", [["فَ", "fa_j"], ["هُوَ", "z_mub"]], "rj>abd jv>in", { j: 3 }),

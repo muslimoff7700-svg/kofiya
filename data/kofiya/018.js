@@ -213,7 +213,7 @@ AK.dars("kofiya/18", {
       w("liannahuma", "لِأَنَّهُمَا", "anna", [["لِ", "li"], ["أَنَّ", "anna"], ["هُمَا", "z_anhum"]], "jr>tuqaddaroni rj>ma"),
       w("amilato", "عَمِلَتَا", "amila", [["عَمِلَتَ", "fmt"], ["ا", "z_ali"]], "xa>liannahuma rj>ma", { j: 2 }),
       w("nafy", "لِلنَّفْيِ", "nafy", [["لِ", "li"], ["لنَّفْيِ", "mj+j1"]], "jr>amilato", { j: 2, p: "،" }),
-      w("qad", "وَقَدِ", "qad", [["وَ", "va_h"], ["قَدِ", "qad"]], "hl>nafy", { j: 3 }),
+      w("qad", "وَقَدِ", "qad", [["وَ", "va_h"], ["قَدِ", "qadk"]], "hl>nafy", { j: 3 }),
       w("intaqada", "انْتَقَضَ", "intaqada", "fm", "", { j: 3 }),
       w("nafy2", "النَّفْيُ", "nafy", "fo+r1", "fo>intaqada", { j: 3 }),
       w("illa", "بِإِلَّا", "illa", [["بِ", "bi"], ["إِلَّا", "mj+j1hk"]], "jr>intaqada", { j: 3, p: "،" })] },

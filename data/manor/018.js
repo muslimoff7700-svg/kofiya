@@ -207,7 +207,7 @@ AK.dars("manor/18", {
       w("kain", "كَائِنًا", "kain", "nmm+n1", "mm>avjabat", { j: 3, mz: 1 }),
       w("kaza", "وَكَذَا", "kaza", [["وَ", "va_i"], ["كَ", "ka"], ["ذَا", "is_kz"]], "jr>kain", { j: 3, ix: u("«Сифатланган накра каби».") }),
       w("iza", "إِذَا", "iza", "iza_z", "zf>avjabat"),
-      w("daxalat", "دَخَلَتْ", "daxala", [["دَخَلَ", "fm"], ["تْ", "ta_sk"]], "", { j: 1 }),
+      w("daxalat", "دَخَلَتْ", "daxala", [["دَخَلَ", "fm"], ["تْ", "ta_ss"]], "", { j: 1 }),
       w("lom", "لَامُ", "lom", "fo+r1+muz", "fo>daxalat", { j: 1, ix: u("أَلْ даги лом.") }),
       w("tarif", "التَّعْرِيفِ", "tarif", "mi+j1", "mi>lom", { j: 1, f: 6 }),
       w("fima", "فِيمَا", "fi", [["فِي", "jar"], ["مَا", "mo_j"]], "jr>daxalat", { j: 1 }),

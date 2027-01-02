@@ -108,7 +108,7 @@ AK.dars("manor/23", {
       w("iza", "إِذَا", "iza", "iza_z", "zf>yastahiqqu"),
       w("kana", "كَانَ", "kana", "fmk", "", { j: 1 }),
       w("kain", "كَائِنًا", "kain", "xabk+n1", "xk>kana", { j: 1, mz: 1 }),
-      w("lahu", "لَهُ", "li", [["لَ", "li"], ["هُ", "z_jd"]], "jr>kain", { j: 1, ix: u("Замир васият қилувчига қайтади, у матнда айтилмаган.") }),
+      w("lahu", "لَهُ", "li", [["لَ", "la_jr"], ["هُ", "z_jd"]], "jr>kain", { j: 1, ix: u("Замир васият қилувчига қайтади, у матнда айтилмаган.") }),
       w("mutaq", "مُعْتَقٌ", "mutaq", "isk+r1", "ik>kana", { j: 1 }),
       w("vohid", "وَاحِدٌ", "wohid", "nt_r+r1", "nt>mutaq", { j: 1 }),
       w("yastahiqqu", "فَيَسْتَحِقُّ", "istahaqqa", [["فَ", "fa_j"], ["يَسْتَحِقُّ", "fz_r+r1"]], "jv>amma"),

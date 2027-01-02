@@ -206,7 +206,7 @@ AK.dars("isoguji/11", {
       w("la", "لَا", "la", "la_j", "", { j: 3 }),
       w("shay", "شَيْءَ", "shay", "is_l", "il>la", { j: 3 }),
       w("kain", "كَائِنًا", "kain", "nt_lf+n1", "nt>shay", { j: 3, mz: 1 }),
-      w("min", "مِنَ", "min", "jar", "jr>kain", { j: 3 }),
+      w("min", "مِنَ", "min", "jarf", "jr>kain", { j: 3 }),
       w("inson", "الْإِنْسَانِ", "inson", "mj+j1", "mj>min", { j: 3 }),
       w("hajar", "بِحَجَرٍ", "hajar", [["بِ", "bi_z"], ["حَجَرٍ", "xab_lz"]], "xl>la", { j: 3, p: ":" }),
       w("sadaqa2", "صَدَقَ", "sadaqa", "fm", "", { j: 4 }),
@@ -214,7 +214,7 @@ AK.dars("isoguji/11", {
       w("la2", "لَا", "la", "la_j", "", { j: 5 }),
       w("shay2", "شَيْءَ", "shay", "is_l", "il>la2", { j: 5 }),
       w("kain2", "كَائِنًا", "kain", "nt_lf+n1", "nt>shay2", { j: 5, mz: 1 }),
-      w("min2", "مِنَ", "min", "jar", "jr>kain2", { j: 5 }),
+      w("min2", "مِنَ", "min", "jarf", "jr>kain2", { j: 5 }),
       w("hajar2", "الْحَجَرِ", "hajar", "mj+j1", "mj>min2", { j: 5 }),
       w("inson2", "بِإِنْسَانٍ", "inson", [["بِ", "bi_z"], ["إِنْسَانٍ", "xab_lz"]], "xl>la2", { j: 5, p: "." })] }],
     sharh: [
