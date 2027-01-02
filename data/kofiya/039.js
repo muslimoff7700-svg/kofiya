@@ -143,7 +143,7 @@ AK.dars("kofiya/39", {
       w("kain", "كَائِنَانِ", "kain", "nt_r+ryt", "nt>isnon", { mz: 1 }),
       w("minha", "مِنْهَا", "min", [["مِنْ", "jar"], ["هَا", "z_js"]], "jr>kain rj>3a:masala"),
       w("mumtani", "مُمْتَنِعَانِ", "mumtani", "xab+ryt", "xb>isnon", { p: ":" }),
-      w("huma", "هُمَا", "huwa", "z_mub", "rj>isnon", { j: 1, mz: 1 }),
+      w("huma", "هُمَا", "huwa", "z_mubs", "rj>isnon", { j: 1, mz: 1 }),
       w("h1", "الْحَسَنُ وَجْهِهِ", "hasan2", "hk_x", "xb>huma", { j: 1, p: "،" }),
       w("h2", "الْحَسَنُ وَجْهٍ", "hasan2", "hk_rx", "mt>h1", { j: 1, p: "." })] },
     { id: "4c", t: ["حَسَنُ وَجْهِهِ ҳақида ихтилоф қилинган.", "О حَسَنُ وَجْهِهِ разошлись во мнениях."], j: [["اخْتُلِفَ فِي …", "ist"]], w: [
