@@ -145,7 +145,7 @@ AK.dars("manor/34", {
       w("sabit", "وَالثَّابِتُ", "sobit", [["وَ", "va_i"], ["الثَّابِتُ", "mub+r1"]]),
       w("bihi", "بِهِ", "bi", [["بِ", "bi"], ["هِ", "z_jy"]], "jr>sabit rj>1a:dalola"),
       w("la", "لَا", "la", "la_n", "", { j: 1 }),
-      w("yahtamilu", "يَحْتَمِلُ", "ihtamala", "fz_r+r1", "xa>sabit", { j: 1 }),
+      w("yahtamilu", "يَحْتَمِلُ", "ihtamala", "fz_r+r1", "xb>sabit", { j: 1 }),
       w("y1", "هُوَ", "huwa", "y_fo", "fo>yahtamilu rj>sabit", { j: 1, mz: 2 }),
       w("taxsis", "التَّخْصِيصَ", "taxsis", "mf+n1", "mf>yahtamilu", { j: 1, p: "؛" })] },
     { id: "4b", t: u("Чунки унинг умуми йўқ."),

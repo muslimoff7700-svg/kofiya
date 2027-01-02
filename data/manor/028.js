@@ -345,7 +345,7 @@ AK.dars("manor/28", {
     { id: "4f", t: u("Икки шогирди эса ҳукм мумкин бўлмаганда кўчма маънони инкор қиладилар."),
       j: [["هُمَا يُنْكِرَانِ …", "ist"], ["يُنْكِرَانِ الِاسْتِعَارَةَ …", "xbr"]], w: [
       w("huma", "وَهُمَا", "huma", [["وَ", "va_i"], ["هُمَا", "z_mubs"]], "rj>4a:qolaa", { f: 10 }),
-      w("yunkironi", "يُنْكِرَانِ", "ankara", [["يُنْكِرَ", "fz_r"], ["ا", "z_ali"], ["نِ", "r1n"]], "xa>huma rj>huma", { j: 1 }),
+      w("yunkironi", "يُنْكِرَانِ", "ankara", [["يُنْكِرَ", "fz_r"], ["ا", "z_ali"], ["نِ", "r1n"]], "xb>huma rj>huma", { j: 1 }),
       w("istiora", "الِاسْتِعَارَةَ", "istiora", "mf+n1", "mf>yunkironi", { j: 1 }),
       w("inda", "عِنْدَ", "inda", "zft+n1+muz", "zf>yunkironi", { j: 1 }),
       w("istihola", "اسْتِحَالَةِ", "istihola", "mi+j1+muz", "mi>inda", { j: 1 }),

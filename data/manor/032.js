@@ -59,7 +59,7 @@ AK.dars("manor/32", {
       w("alama", "بِعَلَامَةِ", "alama", [["بِ", "bi"], ["عَلَامَةِ", "mj+j1+muz"]], "jr>mazkur"),
       w("zukur", "الذُّكُورِ", "zakar", "mi+j1", "mi>alama"),
       w("indana", "عِنْدَنَا", "inda", [["عِنْدَ", "zfm+n1+muz"], ["نَا", "z_naj"]], "zf>yatanavalu", { j: 1, ix: u("Ҳанафийлар (матнда айтилмаган).") }),
-      w("yatanavalu", "يَتَنَاوَلُ", "tanovala", "fz_r+r1", "xa>jam", { j: 1 }),
+      w("yatanavalu", "يَتَنَاوَلُ", "tanovala", "fz_r+r1", "xb>jam", { j: 1 }),
       w("y1", "هُوَ", "huwa", "y_fo", "fo>yatanavalu rj>jam", { j: 1, mz: 2 }),
       w("zukur2", "الذُّكُورَ", "zakar", "mf+n1", "mf>yatanavalu", { j: 1 }),
       w("inos", "وَالْإِنَاثَ", "unso", [["وَ", "va_a"], ["الْإِنَاثَ", "mt_n+n1"]], "mt>zukur2", { j: 1 }),
@@ -283,7 +283,7 @@ AK.dars("manor/32", {
       j: [["كِنَايَاتُ الطَّلَاقِ سُمِّيَتْ …", "ist"], ["سُمِّيَتْ بِهَا مَجَازًا", "xbr"], ["كَانَتْ بَوَائِنَ", "ist"], ["اعْتَدِّي", "mhms"], ["اسْتَبْرِئِي رَحِمَكِ", "matf"], ["أَنْتِ وَاحِدَةٌ", "matf"]], w: [
       w("kinoyat", "وَكِنَايَاتُ", "kinoya", [["وَ", "va_i"], ["كِنَايَاتُ", "mub+r1+muz"]]),
       w("taloq", "الطَّلَاقِ", "taloq", "mi+j1", "mi>kinoyat"),
-      w("summiyat", "سُمِّيَتْ", "samma", [["سُمِّيَ", "fmm"], ["تْ", "ta_ss"]], "xa>kinoyat", { j: 1 }),
+      w("summiyat", "سُمِّيَتْ", "samma", [["سُمِّيَ", "fmm"], ["تْ", "ta_ss"]], "xb>kinoyat", { j: 1 }),
       w("y1", "هِيَ", "hiya", "y_nf", "nf>summiyat rj>kinoyat", { j: 1, mz: 2 }),
       w("biha", "بِهَا", "bi", [["بِ", "bi"], ["هَا", "z_js"]], "jr>summiyat rj>kinoyat", { j: 1, ix: u("«Киноя» деган ном билан.") }),
       w("majoz", "مَجَازًا", "majoz", "hol+n1", "hl>y1", { j: 1, ix: u("«Мажоз тарзида».") }),
