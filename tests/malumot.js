@@ -17,9 +17,11 @@ A.KITOB.forEach(b => { yukla(`data/${b.k}/royxat.js`); A.darslar(b.k).filter(x =
 const KR = "А-Яа-яЁёЎўҚқҒғҲҳӨөҮүҢң", LT = "A-Za-z", ARB = "\\u0621-\\u0652\\u0670";
 const aralash = [new RegExp(`[${KR}][${LT}]|[${LT}][${KR}]`), new RegExp(`[${ARB}][${KR}${LT}]|[${KR}${LT}][${ARB}]`)];
 /* A.UZB китоблари ҳозирча фақат ўзбекча: уларнинг дарси, рўйхати ва фақат ўшаларда ишлатилган луғат, эъроб, иқтибосда таржима сўралмайди */
+/* матндаги манба калитлари: [калит] ва "калит"; ҳар калитни матндан алоҳида қидиришдан анча тез */
+const mnKal = s => new Set((s.match(/\[\w+(?=\])|"\w+(?=")/g) || []).map(x => x.slice(1)).filter(k => Object.hasOwn(A.MN, k)));
 const BOSHQA = { LG: new Set(), IR: new Set(), MN: new Set() }, uzbK = k => A.UZB.includes(k);
 Object.values(A.DARS).filter(d => !uzbK(d.k.split("/")[0])).forEach(d => { Object.values(d.G).forEach(g => g.w.forEach(t => { if (t.l) BOSHQA.LG.add(t.l); t.e.concat((t.ikk || []).map(i => [i.a, i.e])).forEach(p => p[1].split("+").forEach(k => { BOSHQA.IR.add(k); if (A.IR[k]) BOSHQA.LG.add(A.IR[k].l); })); }));
-  const s = JSON.stringify({ ...d, G: 0 }); Object.keys(A.MN).forEach(k => { if (s.includes("[" + k + "]") || s.includes('"' + k + '"')) BOSHQA.MN.add(k); }); d.mashq.forEach(x => { if (x.l) BOSHQA.LG.add(x.l); if (x.t === "yod") x.v.forEach(l => BOSHQA.LG.add(l)); }); });
+  const s = JSON.stringify({ ...d, G: 0 }); mnKal(s).forEach(k => BOSHQA.MN.add(k)); d.mashq.forEach(x => { if (x.l) BOSHQA.LG.add(x.l); if (x.t === "yod") x.v.forEach(l => BOSHQA.LG.add(l)); }); });
 const uzbYol = y => { const [a, b] = y.split("."); return uzbK(a.split("/")[0]) || (a === "ROYXAT" && uzbK(b)) || (BOSHQA[a] ? !BOSHQA[a].has(b) : false); };
 let juft = 0; const arab = {};
 function kez(o, yol) {
@@ -57,7 +59,7 @@ Object.values(A.DARS).forEach(d => kez(oddiy(d), d.k));
       Object.values(d.G).forEach(g => { g.j.forEach(j => Q(A.JM[j[1]])); g.w.forEach(t => { lg.add(t.l); t.e.forEach(p => ir(p[1])); t.n.forEach(n => bg.add(n.k)); (t.ikk || []).forEach(i => { ir(i.e); if (i.n) bg.add(i.n.split(">")[0]); }); }); });
       bg.forEach(b => Q(A.BG[b])); d.mashq.forEach(x => { if (x.l) lg.add(x.l); if (x.t === "yod") x.v.forEach(l => lg.add(l)); });
       [...lg].filter(Boolean).forEach(l => { Q(A.LG[l]); if (A.LG[l].r) Object.values(A.LG).forEach(y => { if (y.r === A.LG[l].r) Q(y.m); }); });
-      const s = JSON.stringify({ ...d, G: 0 }); Object.keys(A.MN).forEach(m => { if (s.includes("[" + m + "]") || s.includes('"' + m + '"')) { Q(A.MN[m].t); Q(A.MK[A.MN[m].k]); } }); });
+      const s = JSON.stringify({ ...d, G: 0 }); mnKal(s).forEach(m => { Q(A.MN[m].t); Q(A.MK[A.MN[m].k]); }); });
     const uzb = new Set(); [["LG", A.LG], ["IR", A.IR], ["MN", A.MN]].forEach(([n, o]) => Object.keys(o).forEach(k => { if (!BOSHQA[n].has(k)) yig(o[k], s => uzb.add(s)); })); A.UZB.forEach(b => yig(A.ROYXAT[b], s => uzb.add(s)));
     kerak.forEach(s => { if (!A.TJ[s] && !uzb.has(s)) X("таржимаси йўқ (" + til + "):", s); });
     const teng = r => s => (s.match(r) || []).sort().join(" "), QR = [teng(/[\u0600-\u06FF]+/g), teng(/\[[a-z]+_[a-z0-9_]+\]/gi), teng(/\d+/g), teng(/\*\*|→/g)];
@@ -91,6 +93,9 @@ Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => {
     if (!g.j[t.j || 0]) X("жумла рақами:", T);
     if (t.e.map(p => p[0]).join("").replace(/ال?ـ/g, "") !== t.s && A.yalang(t.e.map(p => p[0]).join("")) !== A.yalang(t.s)) X("бўлаклар сўзга тенг эмас:", T);
     if (t.e.length > 1 && t.e.map(p => p[0]).join("") !== t.s) X("бўлак ҳаракати:", T, t.e.map(p => p[0]).join(""), t.s);
+    /* замирнинг ҳаракати ва ўрни эъробига мос бўлсин: لَكِنَّهُ даги هُ «сукунга мабний» эмас */
+    t.e.forEach(([s, k], i) => { if (!/^z_/.test(k) || !A.IR[k]) return; const a = A.IR[k].a, h = { "هُ": "الضَّمِّ", "هِ": "الْكَسْرِ", "هَا": "السُّكُونِ" }[s], q = (a.match(/«(ه[^»]+)»/) || [])[1], o = i && t.e[i - 1][1].split("+"), jr = o && /حَرْفُ جَرٍّ/.test((A.IR[o[0]] || {}).a);
+      if ((h && /مَبْنِيٌّ عَلَى/.test(a) && !a.includes("عَلَى " + h)) || (q && /^ه[ُِ]/.test(s) && q[1] !== s[1]) || (o && o.includes("muz") && !/مُضَافٌ إِلَيْهِ|اسْمُ/.test(a)) || (jr && /مُضَافٌ إِلَيْهِ/.test(a))) X("замир эъроби мос эмас:", T, s, k); });
     const E = t.e.concat((t.ikk || []).map(i => [i.a, i.e])); E.forEach(p => p[1].split("+").forEach(k => { ish.add(k); if (!A.IR[k]) X("эъроб калити йўқ:", T, k); else if (A.IR[k].l && !A.LG[A.IR[k].l]) X("эъроб → луғат:", k); }));
     t.n.concat((t.ikk || []).filter(i => i.n).map(i => ({ k: i.n.split(">")[0], t: i.n.split(">")[1] }))).forEach(n => { son[n.k] = (son[n.k] || 0) + 1; if (!A.BG[n.k]) X("боғланиш тури:", T, n.k); const q = A.nishon(g, n.t); if (!q) X("нишон йўқ:", T, n.t); else if (q.w === t) X("ўзига боғланган:", T); });
     /* вазифаси боғланишни талаб қилади */
@@ -108,7 +113,7 @@ Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => {
 Object.keys(A.IR).forEach(k => { if (!ish.has(k)) shub.push("ишлатилмаган эъроб: " + k); if (A.IR[k].q && !A.band(A.IR[k].q)) X("қоида дарси йўқ:", k); });
 const ishL = new Set(); Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => g.w.forEach(t => { ishL.add(t.l); t.e.forEach(p => p[1].split("+").forEach(k => A.IR[k] && ishL.add(A.IR[k].l))); }))); Object.keys(A.LG).forEach(k => { if (!ishL.has(k)) shub.push("ишлатилмаган сўз: " + k); if (!A.TUR[A.LG[k].t]) X("сўз тури:", k); });
 Object.values(A.DARS).forEach(d => d.boglik.forEach(k => { if (!A.band(k)) X("боғлиқ дарс йўқ:", k); }));
-{ const s = JSON.stringify(Object.values(A.DARS).map(d => ({ ...d, G: 0, mashq: 0, masala: d.masala.map(m => ({ ...m })) }))) + JSON.stringify(Object.values(A.DARS).flatMap(d => d.masala)); Object.keys(A.MN).forEach(k => { if (!s.includes(k)) shub.push("ишлатилмаган иқтибос: " + k); }); }
+{ const s = JSON.stringify(Object.values(A.DARS).map(d => ({ ...d, G: 0, mashq: 0, masala: d.masala.map(m => ({ ...m })) }))) + JSON.stringify(Object.values(A.DARS).flatMap(d => d.masala)); const soz = new Set(s.match(/\w+/g)); Object.keys(A.MN).forEach(k => { if (!soz.has(k) && !s.includes(k)) shub.push("ишлатилмаган иқтибос: " + k); }); }
 
 /* 3. Вазн: ўзак ҳарфлари ва тусланиш сони */
 for (const k in A.LG) { const l = A.LG[k]; if (l.tz && (l.tz.m.split(" ").length !== 14 || l.tz.z.split(" ").length !== 14 || l.tz.a.split(" ").length !== 5)) X("тусланиш сони:", k); }
@@ -118,6 +123,9 @@ A.KITOB.forEach(b => { const f = path.join(R, "docs/manba", b.k + ".json"); if (
   /* қавслар ноширники: улар иловада кўрсатилмайди */
   const sof = s => A.yalang(s).replace(/(^|\s)([وفك]) ?\(/g, "$1$2").replace(/[()]/g, "").replace(/\s+/g, " ").replace(/ ([،؛:.])/g, "$1").trim();
   A.darslar(b.k).filter(x => x.t).forEach(x => { const d = A.DARS[b.k + "/" + x.d], m = M.find(y => y.id === x.d); if (d.masala.length !== m.masala.length) X("масалалар сони:", d.k); d.masala.forEach((q, i) => { let bz = sof(q.gap.map(g => g.w.filter(t => !t.mz).map(t => t.s + t.p).join(" ")).join(" ")), as = sof(m.masala[i].t); (d.tuz || []).forEach(([e, y]) => { as = as.replace(e, y); }); if (bz !== as) { let n = 0; while (bz[n] === as[n]) n++; X("матн фарқ қилади:", d.k, i + 1, "\n   илова:", bz.slice(Math.max(0, n - 15), n + 25), "\n   манба:", as.slice(Math.max(0, n - 15), n + 25)); } if (q.n[0] !== m.masala[i].uz) X("масала номи:", d.k, i + 1); }); }); });
+
+/* أَنَّ масдарининг ўрни калитнинг ўзида: «anna» (лом билан жарр) ёнига «ms_…» қўшилса, икки ўрин чиқади */
+Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => g.w.forEach(t => { if (/"anna\w*\+ms_/.test(JSON.stringify(t))) X("масдарнинг ўрни икки марта (anna_mst каби калит керак):", d.k, g.id + ":" + t.id); })));
 
 /* 5. Машқлар */
 let msh = 0; const idlar = new Set();
@@ -130,7 +138,7 @@ Object.values(A.DARS).forEach(d => d.mashq.forEach((x, i) => { msh++; const J = 
   if (x.t === "davom" && (!x.v.includes(x.x) || !x.v.every(k => d.G[k]))) X("давом машқи:", J);
   if (x.t === "ajrat") { x.r.forEach(r => { if (!x.q[r[1]]) X("ажратиш тоифаси:", J, r[0]); if (!(Array.isArray(r[2]) && r[2][0] && (r[2][1] || uzbYol(J)))) X("сабаб йўқ:", J, r[0]); }); if (new Set(x.r.map(r => r[1])).size < 2) X("ажратишда битта тоифа:", J); if (new Set(x.r.map(r => JSON.stringify(r[0]))).size !== x.r.length) X("ажратишда такрор:", J); }
   if (x.t === "xato" && (x.r.length !== x.w.length || x.v.some(v => v[0] === x.w[x.x]))) X("хато машқи:", J);
-  if (x.t === "tus") { const f = (A.LG[x.l].tz || {})[x.z]; if (!f || !f.split(" ")[x.n]) X("туслаш машқи:", J); if (new Set(f.split(" ")).size < 4) X("туслаш варианти кам:", J); }
+  if (x.t === "tus") { const f = (A.LG[x.l].tz || {})[x.z]; if (!f || !f.split(" ")[x.n]) X("туслаш машқи:", J); else if (new Set(f.split(" ")).size < 4) X("туслаш варианти кам:", J); }
 })); 
 
 /* 6. Бир сўз — бир хил ҳаракат: охирги ҳаракатдан бошқа фарқлар кўрсатилади */
