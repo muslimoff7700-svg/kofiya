@@ -215,7 +215,7 @@ AK.dars("manor/32", {
       w("hatta", "حَتَّى", "hatta", "hatta_i", "", { j: 1 }),
       w("istagna", "اسْتَغْنَى", "istagna", "fmv", "", { j: 1, f: 8 }),
       w("y1", "هُوَ", "huwa", "y_fo", "fo>istagna rj>3a:sarih", { j: 1, mz: 2 }),
-      w("an", "عَنِ", "an", "jark", "jr>istagna", { j: 1 }),
+      w("an", "عَنِ", "an_", "jark", "jr>istagna", { j: 1 }),
       w("azima", "الْعَزِيمَةِ", "azima", "mj+j1", "mj>an", { j: 1, p: "." })] }],
     sharh: [
       u("**Қоида:** сариҳ сўзда «нимани ният қилдинг?» деб **сўралмайди**. Гапнинг ўзи етарли. [nur_niyatsiz32]"),
@@ -253,7 +253,7 @@ AK.dars("manor/32", {
     { id: "5b", t: u("Унинг ҳукми: у билан амал қилиш фақат ният ёки ҳолатнинг далолати билан вожиб бўлади."),
       j: [["حُكْمُهَا أَنْ …", "ist"], ["لَا يَجِبَ الْعَمَلُ بِهَا …", "sila"]], w: [
       w("hukmuha", "وَحُكْمُهَا", "hukm", [["وَ", "va_i"], ["حُكْمُ", "mub+r1+muz"], ["هَا", "z_is"]], "rj>5a:kinoya", { p: ":" }),
-      w("an", "أَنْ", "an_", "an_xb", "xb>hukmuha"),
+      w("an", "أَنْ", "an", "an_xb", "xb>hukmuha"),
       w("la", "لَا", "la", "la_n", "", { j: 1, f: 9 }),
       w("yajiba", "يَجِبَ", "vajaba", "fz_n+n1", "ns>an sl>an", { j: 1 }),
       w("amal", "الْعَمَلُ", "amal", "fo+r1", "fo>yajiba", { j: 1 }),

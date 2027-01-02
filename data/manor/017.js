@@ -56,7 +56,7 @@ AK.dars("manor/17", {
       j: [["الْعُمُومُ إِمَّا أَنْ يَكُونَ …", "ist"], ["يَكُونَ بِالصِّيغَةِ …", "siln"], ["(ذَلِكَ) كَرِجَالٍ …", "ist"]], w: [
       w("umum", "وَالْعُمُومُ", "umum", [["وَ", "va_i"], ["الْعُمُومُ", "mub+r1"]], "", { p: ":" }),
       w("imma", "إِمَّا", "imma", "imma"),
-      w("an", "أَنْ", "an_", "an_m+ms_x", "xb>umum"),
+      w("an", "أَنْ", "an", "an_m+ms_x", "xb>umum"),
       w("yakuna", "يَكُونَ", "kana", "fz_nk+n1", "ns>an", { j: 1 }),
       w("y1", "هُوَ", "huwa", "y_is", "ik>yakuna rj>umum", { j: 1, mz: 2 }),
       w("kain", "كَائِنًا", "kain", "xabk+n1", "xk>yakuna", { j: 1, mz: 1 }),
