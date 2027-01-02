@@ -162,7 +162,7 @@ AK.dars("manor/43", {
       w("kana", "كَانَ", "kana", "fshk"),
       w("y_kana", "هُوَ", "huwa", "y_is", "ik>kana rj>1a:roviy", { mz: 2 }),
       w("majhul", "مَجْهُولًا", "majhul", "xabk+n1", "xk>kana"),
-      w("bian", "بِأَنْ", "an", [["بِ", "bi"], ["أَنْ", "an_jb"]], "jr>majhul"),
+      w("bian", "بِأَنْ", "an", [["بِ", "bi"], ["أَنْ", "an_bi"]], "jr>majhul"),
       w("lam", "لَمْ", "lam", "lam", "", { j: 1 }),
       w("yuraf", "يُعْرَفْ", "arafa", "fz_zm", "jz>lam sl>bian", { j: 1 }),
       w("y_yuraf", "هُوَ", "huwa", "y_nf", "nf>yuraf rj>1a:roviy", { j: 1, mz: 2 }),
