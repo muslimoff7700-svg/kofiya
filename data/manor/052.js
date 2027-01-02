@@ -158,7 +158,7 @@ AK.dars("manor/52", {
       w("asbob", "بِأَسْبَابٍ", "sabab", [["بِ", "bi"], ["أَسْبَابٍ", "mj+j1"]], "jr>asoba", { j: 1 }),
       w("nuqilat", "نُقِلَتْ", "naqala", [["نُقِلَ", "fmm"], ["تْ", "ta_ss"]], "nt>asbob", { j: 3 }),
       w("y_nuqilat", "هِيَ", "hiya", "y_nf", "nf>nuqilat rj>asbob", { j: 3, mz: 2 }),
-      w("anhum", "عَنْهُمْ", "an_", [["عَنْ", "jar"], ["هُمْ", "z_jhm"]], "jr>nuqilat rj>man", { j: 3 }),
+      w("anhum", "عَنْهُمْ", "an_", [["عَنْ", "jar"], ["هُمْ", "z_jmm"]], "jr>nuqilat rj>man", { j: 3 }),
       w("nakuffa", "لِنَكُفَّ", "kaffa_t", [["لِ", "li_t"], ["نَكُفَّ", "fz_l+n1"]], "jr>taammul", { j: 4, f: 4 }),
       w("y_nakuffa", "نَحْنُ", "nahnu", "y_fov", "fo>nakuffa", { j: 4, mz: 2 }),
       w("anha", "عَنْهَا", "an_", [["عَنْ", "jar"], ["هَا", "z_js"]], "jr>nakuffa rj>asbob", { j: 4 }),
@@ -368,7 +368,7 @@ AK.dars("manor/52", {
   { n: u("Ҳукм гуручга ўтади"), b: 168, gap: [
     { id: "7a", t: u("Гуруч ва бошқа нарсаларни ҳам бир-бирига тенг, ўхшаш топдик."),
       j: [["وَجَدْنَا الْأَرُزَّ …", "ist"]], w: [
-      w("vajadna", "وَوَجَدْنَا", "vajada", [["وَ", "va_i"], ["وَجَدْ", "fmn"], ["نَا", "z_bina"]]),
+      w("vajadna", "وَوَجَدْنَا", "vajada", [["وَ", "va_i"], ["وَجَدْ", "fmn"], ["نَا", "z_naf"]]),
       w("aruzz", "الْأَرُزَّ", "aruzz", "mf+n1", "mf>vajadna"),
       w("gayr", "وَغَيْرَهُ", "gayr", [["وَ", "va_a"], ["غَيْرَ", "mt_n+n1+muz"], ["هُ", "z_id"]], "mt>aruzz rj>aruzz"),
       w("amsol", "أَمْثَالًا", "misl", "mf_2+n1", "mf>vajadna"),
@@ -431,7 +431,7 @@ AK.dars("manor/52", {
       w("ahl", "أَهْلِ", "ahl", "mj+j1+muz", "mj>min", { j: 5 }),
       w("kitob", "الْكِتَابِ", "kitob", "mi+j1", "mi>ahl", { j: 5 }),
       w("min2", "مِنْ", "min", "jar", "jr>axraja", { j: 4 }),
-      w("diyor", "دِيَارِهِمْ", "dor", [["دِيَارِ", "mj+j1+muz"], ["هِمْ", "z_hm"]], "mj>min2 rj>alladhina", { j: 4, ix: u("دَارٌ нинг кўплиги: دِيَارٌ.") }),
+      w("diyor", "دِيَارِهِمْ", "dor", [["دِيَارِ", "mj+j1+muz"], ["هِمْ", "z_himm"]], "mj>min2 rj>alladhina", { j: 4, ix: u("دَارٌ нинг кўплиги: دِيَارٌ.") }),
       w("avval", "لِأَوَّلِ", "avval", [["لِ", "li"], ["أَوَّلِ", "mj+j1+muz"]], "jr>axraja", { j: 4, f: 19 }),
       w("hashr", "الْحَشْرِ", "hashr", "mi+j1", "mi>avval", { p: ".", j: 4 })] },
     { id: "8b", t: u("Диёрдан чиқариш — ўлдириш каби жазо. Куфр эса бунга сабаб бўла олади."),

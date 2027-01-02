@@ -93,6 +93,9 @@ Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => {
     if (!g.j[t.j || 0]) X("жумла рақами:", T);
     if (t.e.map(p => p[0]).join("").replace(/ال?ـ/g, "") !== t.s && A.yalang(t.e.map(p => p[0]).join("")) !== A.yalang(t.s)) X("бўлаклар сўзга тенг эмас:", T);
     if (t.e.length > 1 && t.e.map(p => p[0]).join("") !== t.s) X("бўлак ҳаракати:", T, t.e.map(p => p[0]).join(""), t.s);
+    /* замирнинг ҳаракати ва ўрни эъробига мос бўлсин: لَكِنَّهُ даги هُ «сукунга мабний» эмас */
+    t.e.forEach(([s, k], i) => { if (!/^z_/.test(k) || !A.IR[k]) return; const a = A.IR[k].a, h = { "هُ": "الضَّمِّ", "هِ": "الْكَسْرِ", "هَا": "السُّكُونِ" }[s], q = (a.match(/«(ه[^»]+)»/) || [])[1], o = i && t.e[i - 1][1].split("+"), jr = o && /حَرْفُ جَرٍّ/.test((A.IR[o[0]] || {}).a);
+      if ((h && /مَبْنِيٌّ عَلَى/.test(a) && !a.includes("عَلَى " + h)) || (q && /^ه[ُِ]/.test(s) && q[1] !== s[1]) || (o && o.includes("muz") && !/مُضَافٌ إِلَيْهِ|اسْمُ/.test(a)) || (jr && /مُضَافٌ إِلَيْهِ/.test(a))) X("замир эъроби мос эмас:", T, s, k); });
     const E = t.e.concat((t.ikk || []).map(i => [i.a, i.e])); E.forEach(p => p[1].split("+").forEach(k => { ish.add(k); if (!A.IR[k]) X("эъроб калити йўқ:", T, k); else if (A.IR[k].l && !A.LG[A.IR[k].l]) X("эъроб → луғат:", k); }));
     t.n.concat((t.ikk || []).filter(i => i.n).map(i => ({ k: i.n.split(">")[0], t: i.n.split(">")[1] }))).forEach(n => { son[n.k] = (son[n.k] || 0) + 1; if (!A.BG[n.k]) X("боғланиш тури:", T, n.k); const q = A.nishon(g, n.t); if (!q) X("нишон йўқ:", T, n.t); else if (q.w === t) X("ўзига боғланган:", T); });
     /* вазифаси боғланишни талаб қилади */

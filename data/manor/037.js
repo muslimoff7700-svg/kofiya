@@ -162,7 +162,7 @@ AK.dars("manor/37", {
       w("wohid", "وَاحِدَةٍ", "wohid", "nt_j+j1", "nt>hodisa", { j: 1 }),
       w("imkon", "لِإِمْكَانِ", "imkon", [["لِ", "li"], ["إِمْكَانِ", "mj+j1+muz"]], "jr>yuhmalu", { f: 3 }),
       w("amal", "الْعَمَلِ", "amal", "mi+j1", "mi>imkon"),
-      w("bihima", "بِهِمَا", "bi", [["بِ", "bi"], ["هِمَا", "z_jhm"]], "jr>amal rj>mutlaq rj>muqayyad", { p: "،" }),
+      w("bihima", "بِهِمَا", "bi", [["بِ", "bi"], ["هِمَا", "z_jh"]], "jr>amal rj>mutlaq rj>muqayyad", { p: "،" }),
       w("illa", "إِلَّا", "illa", "illa_i"),
       w("an", "أَنْ", "an", "an_ms", "ms>yuhmalu", { ix: u("Барча ҳоллардан битта ҳол чиқариб ташланяпти.") }),
       w("yakuna", "يَكُونَا", "kana", [["يَكُونَ", "fz_nk+n5"], ["ا", "z_ka"]], "ns>an rj>mutlaq rj>muqayyad", { j: 2 }),

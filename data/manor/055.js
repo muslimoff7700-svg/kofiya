@@ -97,7 +97,7 @@ AK.dars("manor/55", {
       w("lamma", "وَلَمَّا", "lamma_z", [["وَ", "va_i"], ["لَمَّا", "lamma_h"]], "zf>qaddamna"),
       w("sorat", "صَارَتِ", "sora", "fmkt", "mi>lamma", { j: 1 }),
       w("illat", "الْعِلَّةُ", "illat", "isk+r1", "ik>sorat", { j: 1 }),
-      w("inda", "عِنْدَنَا", "inda", [["عِنْدَ", "zfm+n1+muz"], ["نَا", "z_bina"]], "zf>sorat", { j: 1, ix: u("Биз — ҳанафийлар.") }),
+      w("inda", "عِنْدَنَا", "inda", [["عِنْدَ", "zfm+n1+muz"], ["نَا", "z_naj"]], "zf>sorat", { j: 1, ix: u("Биз — ҳанафийлар.") }),
       w("illat2", "عِلَّةً", "illat", "xabk+n1", "xk>sorat", { j: 1, f: 1 }),
       w("asar", "بِأَثَرِهَا", "asar", [["بِ", "bi"], ["أَثَرِ", "mj+j1+muz"], ["هَا", "z_is"]], "jr>illat2 rj>illat", { j: 1 }),
       w("qaddamna", "قَدَّمْنَا", "qaddama", [["قَدَّمْ", "fmn"], ["نَا", "z_naf"]]),

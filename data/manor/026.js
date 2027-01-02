@@ -197,7 +197,7 @@ AK.dars("manor/26", {
       w("rajul", "رَجُلٍ", "rajul", "mj+j1", "mj>min", { j: 1 }),
       w("gayr", "بِغَيْرِ", "gayr", [["بِ", "bi"], ["غَيْرِ", "mj+j1+muz"]], "jr>zavvaja", { j: 1 }),
       w("izn", "إِذْنِ", "izn", "mi+j1+muz", "mi>gayr", { j: 1 }),
-      w("mavlo", "مَوْلَاهُمَا", "mavlo", [["مَوْلَا", "mi+j1a+muz"], ["هُمَا", "z_him"]], "mi>izn rj>amatayn", { j: 1, p: "،" }),
+      w("mavlo", "مَوْلَاهُمَا", "mavlo", [["مَوْلَا", "mi+j1a+muz"], ["هُمَا", "z_hum"]], "mi>izn rj>amatayn", { j: 1, p: "،" }),
       w("gayr2", "وَبِغَيْرِ", "gayr", [["وَ", "va_a"], ["بِ", "bi"], ["غَيْرِ", "mj+j1+muz"]], "jr>zavvaja mt>gayr", { j: 1 }),
       w("izn2", "إِذْنِ", "izn", "mi+j1+muz", "mi>gayr2", { j: 1 }),
       w("zavj", "الزَّوْجِ", "zavj", "mi+j1", "mi>izn2", { j: 1 }),

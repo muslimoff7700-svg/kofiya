@@ -217,7 +217,7 @@ AK.dars("kofiya/14", {
       w("kull", "كُلَّ", "kull", "mf+n1+muz", "mf>ijlidu", { j: 2 }),
       w("vohid", "وَاحِدٍ", "wohid", "mi+j1", "mi>kull", { j: 2 }),
       w("kain", "كَائِنٍ", "kain", "nt_j+j1", "nt>vohid", { j: 2, mz: 1 }),
-      w("minhuma", "مِنْهُمَا", "min", [["مِنْ", "jar"], ["هُمَا", "z_jh"]], "jr>kain rj>zoniya", { j: 2 }),
+      w("minhuma", "مِنْهُمَا", "min", [["مِنْ", "jar"], ["هُمَا", "z_jhu"]], "jr>kain rj>zoniya", { j: 2 }),
       w("faa", "الْفَاءُ", "faa", "mub+r1", "", { j: 3 }),
       w("kain2", "كَائِنَةٌ", "kain", "xabh+r1", "xb>faa", { j: 3, mz: 1 }),
       w("mana", "بِمَعْنَى", "mana", [["بِ", "bi"], ["مَعْنَى", "mj+j1a+muz"]], "jr>kain2", { j: 3 }),
