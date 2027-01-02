@@ -151,7 +151,7 @@ AK.dars("manor/21", {
       w("amma", "وَأَمَّا", "amma", [["وَ", "va_i"], ["أَمَّا", "amma"]]),
       w("mujmal", "الْمُجْمَلُ", "mujmal", "mub+r1", "", { p: ":" }),
       w("fama", "فَمَا", "ma", [["فَ", "fa_j"], ["مَا", "mo_mv"]], "xb>mujmal jv>amma", { ix: u("«Мо» — гап.") }),
-      w("izdahama", "ازْدَحَمَتْ", "izdahama", [["ازْدَحَمَ", "fm"], ["تْ", "ta_sk"]], "nt>fama", { j: 1 }),
+      w("izdahama", "ازْدَحَمَتْ", "izdahama", [["ازْدَحَمَ", "fm"], ["تْ", "ta_ss"]], "nt>fama", { j: 1 }),
       w("fihi", "فِيهِ", "fi", [["فِي", "jar"], ["هِ", "z_jk"]], "jr>izdahama rj>fama", { j: 1 }),
       w("maani", "الْمَعَانِي", "mana", "fo+r1y", "fo>izdahama", { j: 1, ix: u("Бир нечта маъно йиғилган, бирортаси устун эмас. [nur_mujmal21]") }),
       w("ishtabaha", "وَاشْتَبَهَ", "ishtabaha", [["وَ", "va_a"], ["اشْتَبَهَ", "fm"]], "mt>izdahama", { j: 2 }),
