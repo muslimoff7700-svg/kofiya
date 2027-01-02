@@ -70,7 +70,7 @@ AK.dars("manor/53", {
       w("asl", "الْأَصْلِ", "asl", "mj+j1", "mj>fi", { ix: u("Бу ерда: «одатда, аслида».") }),
       w("malula", "مَعْلُولَةٌ", "malul", "xab+r1", "xb>usul"),
       w("illa", "إِلَّا", "illa", "illa_i", "", { ix: u("Узилган истисно: «лекин» маъносида.") }),
-      w("annahu", "أَنَّهُ", "anna", [["أَنَّ", "anna+ms_ms"], ["هُ", "z_shan2"]], "ms>malula"),
+      w("annahu", "أَنَّهُ", "anna", [["أَنَّ", "anna_mst"], ["هُ", "z_shan2"]], "ms>malula"),
       w("la", "لَا", "la", "la_j", "", { j: 1 }),
       w("budd", "بُدَّ", "budd", "is_l", "il>la", { j: 1 }),
       w("kain", "كَائِنٌ", "kain", "xabl", "xl>budd", { j: 1, mz: 1 }),

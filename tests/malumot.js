@@ -124,6 +124,9 @@ A.KITOB.forEach(b => { const f = path.join(R, "docs/manba", b.k + ".json"); if (
   const sof = s => A.yalang(s).replace(/(^|\s)([وفك]) ?\(/g, "$1$2").replace(/[()]/g, "").replace(/\s+/g, " ").replace(/ ([،؛:.])/g, "$1").trim();
   A.darslar(b.k).filter(x => x.t).forEach(x => { const d = A.DARS[b.k + "/" + x.d], m = M.find(y => y.id === x.d); if (d.masala.length !== m.masala.length) X("масалалар сони:", d.k); d.masala.forEach((q, i) => { let bz = sof(q.gap.map(g => g.w.filter(t => !t.mz).map(t => t.s + t.p).join(" ")).join(" ")), as = sof(m.masala[i].t); (d.tuz || []).forEach(([e, y]) => { as = as.replace(e, y); }); if (bz !== as) { let n = 0; while (bz[n] === as[n]) n++; X("матн фарқ қилади:", d.k, i + 1, "\n   илова:", bz.slice(Math.max(0, n - 15), n + 25), "\n   манба:", as.slice(Math.max(0, n - 15), n + 25)); } if (q.n[0] !== m.masala[i].uz) X("масала номи:", d.k, i + 1); }); }); });
 
+/* أَنَّ масдарининг ўрни калитнинг ўзида: «anna» (лом билан жарр) ёнига «ms_…» қўшилса, икки ўрин чиқади */
+Object.values(A.DARS).forEach(d => Object.values(d.G).forEach(g => g.w.forEach(t => { if (/"anna\w*\+ms_/.test(JSON.stringify(t))) X("масдарнинг ўрни икки марта (anna_mst каби калит керак):", d.k, g.id + ":" + t.id); })));
+
 /* 5. Машқлар */
 let msh = 0; const idlar = new Set();
 Object.values(A.DARS).forEach(d => d.mashq.forEach((x, i) => { msh++; const J = d.k + " машқ " + (i + 1); if (idlar.has(x.id)) X("такрор машқ id:", J); idlar.add(x.id);
@@ -135,7 +138,7 @@ Object.values(A.DARS).forEach(d => d.mashq.forEach((x, i) => { msh++; const J = 
   if (x.t === "davom" && (!x.v.includes(x.x) || !x.v.every(k => d.G[k]))) X("давом машқи:", J);
   if (x.t === "ajrat") { x.r.forEach(r => { if (!x.q[r[1]]) X("ажратиш тоифаси:", J, r[0]); if (!(Array.isArray(r[2]) && r[2][0] && (r[2][1] || uzbYol(J)))) X("сабаб йўқ:", J, r[0]); }); if (new Set(x.r.map(r => r[1])).size < 2) X("ажратишда битта тоифа:", J); if (new Set(x.r.map(r => JSON.stringify(r[0]))).size !== x.r.length) X("ажратишда такрор:", J); }
   if (x.t === "xato" && (x.r.length !== x.w.length || x.v.some(v => v[0] === x.w[x.x]))) X("хато машқи:", J);
-  if (x.t === "tus") { const f = (A.LG[x.l].tz || {})[x.z]; if (!f || !f.split(" ")[x.n]) X("туслаш машқи:", J); if (new Set(f.split(" ")).size < 4) X("туслаш варианти кам:", J); }
+  if (x.t === "tus") { const f = (A.LG[x.l].tz || {})[x.z]; if (!f || !f.split(" ")[x.n]) X("туслаш машқи:", J); else if (new Set(f.split(" ")).size < 4) X("туслаш варианти кам:", J); }
 })); 
 
 /* 6. Бир сўз — бир хил ҳаракат: охирги ҳаракатдан бошқа фарқлар кўрсатилади */
